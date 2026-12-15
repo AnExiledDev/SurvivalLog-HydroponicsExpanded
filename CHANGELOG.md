@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.17
+
+- Fixed: UninstallPrep stopped working on Survival Log 1.1.22650.
+- Made for Survival Log 1.1.22650.
+
 ## 0.1.16
 
 - The mod no longer checks the game's tables every second. It checks them only after the game loads them or you change a setting.
