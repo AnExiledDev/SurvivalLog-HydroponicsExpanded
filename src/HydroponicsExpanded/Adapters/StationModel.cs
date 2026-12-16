@@ -74,7 +74,7 @@ internal static class StationModel
 
         _log = log;
 
-        hooks.Patch(typeof(StationModel), typeof(BattleResource), "LoadPrefabWithFallback", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
+        hooks.Patch(typeof(StationModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(StationModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
         hooks.Patch(typeof(StationModel), typeof(AgentModel), "OnPlantCreateVisual", new[] { typeof(string), typeof(int) }, postfix: nameof(SeatsForThePlant), consequence: ifMissed);
     }

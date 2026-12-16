@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.18
+
+- Made for Survival Log 1.2.24311.
+
 ## 0.1.17
 
 - Fixed: UninstallPrep stopped working on Survival Log 1.1.22650.

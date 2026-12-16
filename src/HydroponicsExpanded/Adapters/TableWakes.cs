@@ -25,10 +25,10 @@ internal static class TableWakes
     {
         const string consequence = "the stations' rows are checked every second instead";
 
-        var isPlaced = hooks.Patch(typeof(TableWakes), typeof(ConfigManager._Initialize_d__256), "MoveNext", postfix: nameof(AfterStep), consequence: consequence);
+        var isPlaced = hooks.Patch(typeof(TableWakes), typeof(ConfigManager._Initialize_d__288), "MoveNext", postfix: nameof(AfterStep), consequence: consequence);
 
-        isPlaced &= hooks.Patch(typeof(TableWakes), typeof(ConfigManager._EnsureDualLanguageLoaded_d__361), "MoveNext", postfix: nameof(AfterStep), consequence: consequence);
-        isPlaced &= hooks.Patch(typeof(TableWakes), typeof(ConfigManager._LoadFurnitureDyeable_d__358), "MoveNext", postfix: nameof(AfterStep), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(TableWakes), typeof(ConfigManager._EnsureDualLanguageLoaded_d__579), "MoveNext", postfix: nameof(AfterStep), consequence: consequence);
+        isPlaced &= hooks.Patch(typeof(TableWakes), typeof(ConfigManager._LoadFurnitureDyeable_d__437), "MoveNext", postfix: nameof(AfterStep), consequence: consequence);
 
         if (!isPlaced) IsPolling = true;
     }
