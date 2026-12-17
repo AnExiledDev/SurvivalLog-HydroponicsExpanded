@@ -25,8 +25,8 @@ internal sealed class StationTables
 {
     private const double RetrySeconds = 1;
 
-    // The six row tables, the shop lists, and the two languages.
-    private const int Watched = 9;
+    // The six row tables, the shop lists, the two languages and the global settings.
+    private const int Watched = 10;
 
     private readonly Action<string> _log;
     private readonly IntPtr[] _seen = new IntPtr[Watched];
@@ -188,6 +188,7 @@ internal sealed class StationTables
         var kinds = written.Select(done => done.Kind).ToList();
 
         Step("shop lists", () => AddToShops(tables.Shops, written.Select(done => (done.Kind, done.Settings.ShopStock)).ToList()));
+        Step("Change Water name", () => AddToHydroPots(tables.Globals, kinds));
         ShopStock.Restock(written.Select(done => (done.Kind.Ids.Furniture, done.Settings.ShopStock)).ToList());
         KeepReveals(recipes, kinds);
         RecipeTriggers.MarkDue();
@@ -296,6 +297,32 @@ internal sealed class StationTables
             Claims.AddedTo(Plugin.Guid, nameof(Config_ShopFurniture), id, nameof(Config_ShopFurniture.ItemIdList), stocked.Select(station => station.Id));
             Claims.AddedTo(Plugin.Guid, nameof(Config_ShopFurniture), id, nameof(Config_ShopFurniture.ItemCountList), stocked.Select(station => station.Count));
         }
+    }
+
+    /// <summary>
+    /// Puts the stations' plant rows on the game's Plant_HydroPots list, so the game calls their tilling Change Water
+    /// like the Large one's. The game keeps the list it read from that row, so that copy is emptied to be read again.
+    /// </summary>
+    private void AddToHydroPots(Il2CppDictionary.Dictionary<string, Config_GlobalSetting>? globals, IReadOnlyList<StationKind> kinds)
+    {
+        if (globals == null || !globals.TryGetValue(HydroPots.Key, out var row) || row == null)
+        {
+            _log($"the game has no {HydroPots.Key} setting, so the stations' tilling keeps the name Tilling");
+
+            return;
+        }
+
+        var plants = kinds.Select(kind => kind.Ids.Plant).ToList();
+
+        if (HydroPots.With(row.Params3, StationRows.LargePlant, plants) is { } list)
+        {
+            row.Params3 = list;
+            HydroPotNaming._hydroPotCache = null;
+            _log($"the stations' tilling is called Change Water ({HydroPots.Key} is now {list})");
+        }
+
+        if (HydroPots.Parse(row.Params3).IsSupersetOf(plants))
+            Claims.AddedTo(Plugin.Guid, nameof(Config_GlobalSetting), HydroPots.Key, nameof(Config_GlobalSetting.Params3), plants);
     }
 
     /// <summary>
@@ -499,6 +526,7 @@ internal sealed class StationTables
             Actions = config._Config_Action_Dict;
             Effects = config._Config_Effect_Dict;
             Shops = config._Config_ShopFurniture_Dict;
+            Globals = config._Config_GlobalSetting_Dict;
         }
 
         public Il2CppDictionary.Dictionary<int, Config_Item>? Items { get; }
@@ -508,6 +536,7 @@ internal sealed class StationTables
         public Il2CppDictionary.Dictionary<int, Config_Action>? Actions { get; }
         public Il2CppDictionary.Dictionary<int, Config_Effect>? Effects { get; }
         public Il2CppDictionary.Dictionary<int, Config_ShopFurniture>? Shops { get; }
+        public Il2CppDictionary.Dictionary<string, Config_GlobalSetting>? Globals { get; }
 
         /// <summary>Whether all six row tables are loaded. The others are optional: without one, its step is skipped.</summary>
         public bool HasRows => IsLoaded(Items) && IsLoaded(Furniture) && IsLoaded(Plants) && IsLoaded(Recipes) && IsLoaded(Actions) && IsLoaded(Effects);
@@ -523,6 +552,7 @@ internal sealed class StationTables
             into[6] = Pointer(Shops);
             into[7] = english.Pointer;
             into[8] = chinese.Pointer;
+            into[9] = Pointer(Globals);
         }
 
         private static bool IsLoaded<T>(Il2CppDictionary.Dictionary<int, T>? table) => table != null && table.Count > 0;

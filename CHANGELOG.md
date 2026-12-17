@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.19
+
+- Made for Survival Log 1.2.24330.
+- The Small and Medium stations now show Change Water instead of Tilling, like the Large one.
+
 ## 0.1.18
 
 - Made for Survival Log 1.2.24311.
