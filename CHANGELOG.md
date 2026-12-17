@@ -4,6 +4,7 @@
 
 - Made for Survival Log 1.2.24330.
 - The Small and Medium stations now show Change Water instead of Tilling, like the Large one.
+- Fixed: with this mod installed, the game loaded its tables over and over, about once a second. That wasted CPU and filled the log.
 
 ## 0.1.18
 
