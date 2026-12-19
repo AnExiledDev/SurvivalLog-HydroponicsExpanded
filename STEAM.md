@@ -1,0 +1,76 @@
+Title: Hydroponics Expanded (BepInEx mod)
+Preview: images/hydroponics-expanded-steam.png
+Required items: Exiled's Toolkit (3857695440). SteamCMD cannot set it; add it on the item page.
+
+Description (Steam BBCode):
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
+[img]https://sldb.core-directive.com/media/steam/save/3-remove-with-care.png?v=2[/img]
+
+[h2]Before you subscribe[/h2]
+[list]
+[*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.28.0 or later. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] is optional, and lets you change the settings in game.[/*]
+[*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
+[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later, subscribing installs this mod and unsubscribing removes it. Without it, you install it by hand, and the guide shows how. Before you unsubscribe, read Uninstall below.[/*]
+[*]Made for Survival Log 1.2.24330. A game update can break it until the mod is updated.[/*]
+[/list]
+
+Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the game's Hydroponic Station (Large) a new look to match.
+
+[h2]Features[/h2]
+[list]
+[*][b]Two new stations:[/b] The Small holds one small plant and fits the Plant Grow Box (Small)'s spot. The Medium holds two small plants or one medium plant and fits the Plant Grow Box (Medium)'s spot.[/*]
+[*][b]Like the Large one:[/b] While powered, the grow lights make plants grow 50% faster, keep them warm, and keep pests, weeds and dryness away.[/*]
+[*][b]A new Large:[/b] A new model and icon that match. One setting brings the old look back.[/*]
+[*][b]Pots that fit the crop:[/b] A medium or large plant gets one big pot, so it grows in the middle instead of over the bay walls.[/*]
+[*][b]Unlock, craft or buy:[/b] Planting level 3 unlocks the Small and level 4 the Medium. Craft them at the workbench, or buy them at flowerpot shops before the disaster.[/*]
+[*][b]Fully configurable:[/b] Power, growth boost, materials, refunds, shop price and stock. You can dye them too.[/*]
+[/list]
+
+[h2]What it touches[/h2]
+Nothing outside the game folder, no internet.
+
+[h2]Uninstall[/h2]
+The game saves each station as the grow box of the same size, so a save still loads without the mod. Station packages in bags and storage would be lost, so do this first:
+[olist]
+[*]Turn on UninstallPrep, on the Mods screen or in the config file.[/*]
+[*]Load your save. Every station package becomes the grow box package of the same size.[/*]
+[*]Save. Do this for each save you want to keep, then quit and delete HydroponicsExpanded.dll from BepInEx\plugins.[/*]
+[/olist]
+
+[h2]Links[/h2]
+[url=https://github.com/AnExiledDev/SurvivalLog-HydroponicsExpanded]Source code (MIT)[/url] | [url=https://www.nexusmods.com/survivallog/mods/144]Nexus page[/url] | [url=https://discord.gg/pDrQtqbZgb]Modding Discord[/url]
+For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
+
+[hr][/hr]
+[h2]简体中文[/h2]
+[list]
+[*]这是一个 BepInEx 模组。请先按[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.28.0 或更高版本。[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 可选，装了可以在游戏里修改设置。[/*]
+[*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
+[*]游戏里装了 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本时，订阅会自动安装本模组，取消订阅会自动移除。没装的话需要手动安装，教程里有做法。取消订阅前，请先看下面的「卸载」。[/*]
+[*]适用于 Survival Log 1.2.24330。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[/list]
+
+水培扩展新增小型和中型全光谱水培站，并给游戏里的全光谱水培站（大）换上与之相配的新模型。
+
+[h2]主要功能[/h2]
+[list]
+[*][b]两种新水培站：[/b]小型可种一株小型植物，占用植物灯培育箱（小）的位置。中型可种两株小型植物或一株中型植物，占用植物灯培育箱（中）的位置。[/*]
+[*][b]和大型的一样：[/b]通电时，植物灯让植物长得快一半，还能保暖，并防止虫害、杂草和干旱。[/*]
+[*][b]新的大型水培站：[/b]换上相配的模型和图标。一个设置就能换回原来的样子。[/*]
+[*][b]花盆随作物变化：[/b]中型和大型植物用一个大花盆，作物长在正中，不会压在隔板上。[/*]
+[*][b]解锁、制作或购买：[/b]种植等级 3 级解锁小型，4 级解锁中型。可以在工作台制作，也能在灾难前的花盆商店买到。[/*]
+[*][b]全部可调：[/b]耗电、生长加速、材料、拆除返还、商店价格和库存都能设置，还可以染色。[/*]
+[/list]
+
+[h2]会用到什么[/h2]
+不会访问游戏目录以外的任何地方，不联网。
+
+[h2]卸载[/h2]
+游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。但背包和储物里的水培站包裹会丢失，所以请先这样做：
+[olist]
+[*]在「模组」界面或配置文件里打开 UninstallPrep。[/*]
+[*]读取存档。所有水培站包裹会变成同尺寸的植物灯培育箱包裹。[/*]
+[*]存档。每个想保留的存档都这样做一遍，然后退出游戏，从 BepInEx\plugins 中删除 HydroponicsExpanded.dll。[/*]
+[/olist]
