@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
 
 /// <summary>One of the game's eight dyes: its colour slot (1 to 8), the dye item, and its name as the packages carry it.</summary>
-public sealed record Dye(int Slot, int Item, string En, string Zh)
+public sealed record Dye(int Slot, int Item, Phrase Name)
 {
     /// <summary>The colour the dye shader draws, from <see cref="Paint.GameDyes"/>.</summary>
     public DyeColour Colour => Paint.GameDyes[Slot - 1];
@@ -22,14 +23,14 @@ public static class Dyes
 {
     public static readonly IReadOnlyList<Dye> All = new Dye[]
     {
-        new(1, 20363, "Sage Green", "鼠尾草绿"),
-        new(2, 20364, "Terracotta", "陶土橙"),
-        new(3, 20365, "Cream Yellow", "奶油黄"),
-        new(4, 20366, "Dusk Blue", "暮蓝"),
-        new(5, 20368, "Cherry Blossom", "樱花粉"),
-        new(6, 20367, "Oat White", "燕麦白"),
-        new(7, 20369, "Mist Purple", "雾紫"),
-        new(8, 20370, "Ochre Red", "赭红"),
+        new(1, 20363, Texts.DyeColours.SageGreen),
+        new(2, 20364, Texts.DyeColours.Terracotta),
+        new(3, 20365, Texts.DyeColours.CreamYellow),
+        new(4, 20366, Texts.DyeColours.DuskBlue),
+        new(5, 20368, Texts.DyeColours.CherryBlossom),
+        new(6, 20367, Texts.DyeColours.OatWhite),
+        new(7, 20369, Texts.DyeColours.MistPurple),
+        new(8, 20370, Texts.DyeColours.OchreRed),
     };
 
     public static bool IsDye(int item) => All.Any(dye => dye.Item == item);
@@ -71,17 +72,15 @@ public static class Dyes
     public static string Key(StationKind kind, Dye dye, string part) => kind.Key($"{part}_D{dye.Slot}");
 
     /// <summary>The names the coloured rows point at: "Sage Green Hydroponic Station (Small) Package" and its unpack lines.</summary>
-    public static IReadOnlyList<Text> Texts(StationKind kind, Dye dye)
+    public static IReadOnlyList<Text> Lines(StationKind kind, Dye dye)
     {
-        var package = kind.Texts.First(text => text.Key == kind.Key("Package"));
-        var en = $"{dye.En} {package.En}";
-        var zh = dye.Zh + package.Zh;
+        var package = Texts.DyedPackage.With(dye.Name, kind.Title);
 
         return new[]
         {
-            new Text(Key(kind, dye, "Package"), en, zh),
-            new Text(Key(kind, dye, "Unpack"), "Unpack " + en, "拆封 " + zh),
-            new Text(Key(kind, dye, "Unpacking"), $"Unpacking {en}...", $"拆封 {zh}中…"),
+            new Text(Key(kind, dye, "Package"), package),
+            new Text(Key(kind, dye, "Unpack"), Texts.Unpack.With(package)),
+            new Text(Key(kind, dye, "Unpacking"), Texts.Unpacking.With(package)),
         };
     }
 
@@ -90,7 +89,7 @@ public static class Dyes
     {
         var ids = Ids(kind.Ids, dye);
         var stock = StockIds(kind, dye);
-        var texts = Texts(kind, dye);
+        var lines = Lines(kind, dye);
         var recipe = materials.Append(dye.Item).ToArray();
 
         return new[]
@@ -98,8 +97,8 @@ public static class Dyes
             new RowPlan(Table.Recipe, ids.Recipe, stock.Recipe, new[]
             {
                 new RowField("ID", ids.Recipe),
-                new RowField("ShopName", texts[0].Key),
-                new RowField("ShopName_Local", texts[0].Zh),
+                new RowField("ShopName", lines[0].Key),
+                new RowField("ShopName_Local", lines[0].Zh),
                 new RowField("ProductID", new[] { ids.Item }),
                 new RowField("MaterialList", recipe),
                 new RowField("perfect_item_id", recipe),
@@ -107,8 +106,8 @@ public static class Dyes
             new RowPlan(Table.Item, ids.Item, stock.Item, new[]
             {
                 new RowField("ID", ids.Item),
-                new RowField("ItemName", texts[0].Key),
-                new RowField("ItemName_Local", texts[0].Zh),
+                new RowField("ItemName", lines[0].Key),
+                new RowField("ItemName_Local", lines[0].Zh),
                 new RowField("TargetFurnitureID", ids.Furniture),
                 new RowField("UseAction", ids.Action),
                 new RowField("WebIcon", WebIcon(kind, dye)),
@@ -116,10 +115,10 @@ public static class Dyes
             new RowPlan(Table.Action, ids.Action, stock.Action, new[]
             {
                 new RowField("ID", ids.Action),
-                new RowField("Name", texts[1].Key),
-                new RowField("Name_Local", texts[1].Zh),
-                new RowField("NameDoing", texts[2].Key),
-                new RowField("NameDoing_Local", texts[2].Zh),
+                new RowField("Name", lines[1].Key),
+                new RowField("Name_Local", lines[1].Zh),
+                new RowField("NameDoing", lines[2].Key),
+                new RowField("NameDoing_Local", lines[2].Zh),
                 new RowField("WebIcon", WebIcon(kind, dye)),
                 new RowField("EffectConfigID", ids.Effect),
             }),

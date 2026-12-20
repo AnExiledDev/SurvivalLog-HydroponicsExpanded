@@ -1,3 +1,4 @@
+using ExiledToolkit.Kit;
 using HydroponicsExpanded.Core;
 using Xunit;
 
@@ -44,7 +45,8 @@ public class MaterialListTests
     {
         Assert.False(MaterialList.TryParse(text, out var materials, out var problem));
         Assert.Empty(materials);
-        Assert.NotEmpty(problem);
+        Assert.NotEmpty(problem.En);
+        Assert.NotEmpty(problem.Zh);
     }
 
     [Fact]
@@ -69,7 +71,7 @@ public class MaterialListTests
         var (materials, problem) = MaterialList.Choose(" ", Station, AnyItem, NoOtherRecipe, NothingTaken);
 
         Assert.Equal(Fallback, materials);
-        Assert.Equal("The list is empty, so the station keeps its default materials.", problem!.English);
+        Assert.Equal("The list is empty, so the station keeps its default materials.", problem!.Reason.En);
     }
 
     [Fact]
@@ -87,7 +89,8 @@ public class MaterialListTests
         var (materials, problem) = MaterialList.Choose("20373:1, 99999:1", Station, id => id != 99999, NoOtherRecipe, NothingTaken);
 
         Assert.Equal(Fallback, materials);
-        Assert.Equal("The game has no item 99999, so the station keeps its default materials.\n游戏里没有物品 99999，水培站会改用默认材料。", problem!.Player);
+        Assert.Equal("The game has no item 99999, so the station keeps its default materials.", problem!.Reason.En);
+        Assert.Equal("游戏里没有物品 99999，水培站会改用默认材料。", problem.Reason.Zh);
     }
 
     // The game files recipes by their materials, so a list another recipe already uses would hide one of the two.
@@ -98,16 +101,16 @@ public class MaterialListTests
 
         Assert.Equal(Fallback, materials);
         Assert.Contains("recipe 42", problem!.Log);
-        Assert.StartsWith("A recipe the game already has takes exactly these materials.", problem.English);
+        Assert.StartsWith("A recipe the game already has takes exactly these materials.", problem.Reason.En);
     }
 
     [Fact]
     public void AStockRecipesMaterialsAreRefusedWithWhatItMakes()
     {
-        var (materials, problem) = MaterialList.Choose("20373:1", Station, AnyItem, _ => 42, NothingTaken, id => id == 42 ? ("Plant Grow Box (Small) Package", "植物灯培育箱（小）包裹") : null);
+        var (materials, problem) = MaterialList.Choose("20373:1", Station, AnyItem, _ => 42, NothingTaken, id => id == 42 ? new Phrase("Plant Grow Box (Small) Package", "植物灯培育箱（小）包裹") : null);
 
         Assert.Equal(Fallback, materials);
-        Assert.StartsWith("The game's Plant Grow Box (Small) Package recipe takes exactly these materials.", problem!.English);
+        Assert.StartsWith("The game's Plant Grow Box (Small) Package recipe takes exactly these materials.", problem!.Reason.En);
     }
 
     [Fact]
@@ -117,7 +120,7 @@ public class MaterialListTests
         var (materials, problem) = MaterialList.Choose("20373:2, 20104:1", Station, AnyItem, NoOtherRecipe, taken);
 
         Assert.Equal(Fallback, materials);
-        Assert.StartsWith("The Hydroponic Station (Medium) already takes exactly these materials.", problem!.English);
+        Assert.StartsWith("The Hydroponic Station (Medium) already takes exactly these materials.", problem!.Reason.En);
     }
 
     // Returns: blank follows ReturnPercent, "none" gives nothing, a list is used as written, even items the recipe lacks.
@@ -145,7 +148,8 @@ public class MaterialListTests
         Assert.Equal(new[] { 20004, 20004 }, unread);
         Assert.Contains("not written as item id:count", unreadWhy!.Log);
         Assert.Equal(new[] { 20004, 20004 }, missing);
-        Assert.Equal("The game has no item 99999, so taking the station down gives back its Return percent share.\n游戏里没有物品 99999，拆除时改按「Return percent」返还。", missingWhy!.Player);
+        Assert.Equal("The game has no item 99999, so taking the station down gives back its Return percent share.", missingWhy!.Reason.En);
+        Assert.Equal("游戏里没有物品 99999，拆除时改按「Return percent」返还。", missingWhy.Reason.Zh);
     }
 
     [Fact]

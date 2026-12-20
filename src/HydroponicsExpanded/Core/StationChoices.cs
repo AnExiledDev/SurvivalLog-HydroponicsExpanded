@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
 
@@ -24,7 +25,7 @@ public static class StationChoices
     /// <param name="settings">Each station's settings, in the order of <see cref="StationRows.All"/>.</param>
     /// <param name="recipeUsing">The id of a stock recipe made of these materials in any order, or null.</param>
     /// <param name="recipeName">The name of what a stock recipe makes, in both languages, when it can be found.</param>
-    public static IReadOnlyList<StationChoice> Of(IReadOnlyList<StationSettings> settings, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, Func<int, (string English, string Chinese)?>? recipeName = null)
+    public static IReadOnlyList<StationChoice> Of(IReadOnlyList<StationSettings> settings, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, Func<int, Phrase?>? recipeName = null)
     {
         var chosen = new List<StationChoice>();
 
@@ -45,11 +46,11 @@ public static class StationChoices
         return chosen;
     }
 
-    /// <summary>Why the station cannot use the list in this setting, "English\nChinese", or "" when it can.</summary>
-    public static string Problem(IReadOnlyList<StationChoice> choices, string section, string key) => Find(choices, section) is not { } choice ? "" : key switch
+    /// <summary>Why the station cannot use the list in this setting, in the player's language, or "" when it can.</summary>
+    public static string Problem(IReadOnlyList<StationChoice> choices, string section, string key, bool isChinese) => Find(choices, section) is not { } choice ? "" : key switch
     {
-        MaterialsKey => choice.MaterialsProblem?.Player ?? "",
-        ReturnsKey => choice.ReturnsProblem?.Player ?? "",
+        MaterialsKey => choice.MaterialsProblem?.Reason.Pick(isChinese) ?? "",
+        ReturnsKey => choice.ReturnsProblem?.Reason.Pick(isChinese) ?? "",
         _ => "",
     };
 
@@ -57,10 +58,8 @@ public static class StationChoices
     public static string Blank(IReadOnlyList<StationChoice> choices, string section, string key) =>
         key == ReturnsKey && Find(choices, section) is { } choice ? MaterialList.Pairs(choice.Share) : "";
 
-    public static string BlankNote(IReadOnlyList<StationChoice> choices, string section, string key) =>
-        key == ReturnsKey && Find(choices, section) is { } choice
-            ? $"Follows Return percent: {choice.Percent}% of the materials.\n按「Return percent」返还材料的 {choice.Percent}%。"
-            : "";
+    public static string BlankNote(IReadOnlyList<StationChoice> choices, string section, string key, bool isChinese) =>
+        key == ReturnsKey && Find(choices, section) is { } choice ? Texts.ReturnsNotes.Blank.Say(isChinese, choice.Percent) : "";
 
     private static StationChoice? Find(IReadOnlyList<StationChoice> choices, string section) => choices.FirstOrDefault(choice => choice.Kind.Section == section);
 }

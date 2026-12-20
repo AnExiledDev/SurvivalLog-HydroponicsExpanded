@@ -128,7 +128,7 @@ public class StationRowsTests
     public void EveryTextKeyHasEnglishAndChineseAndEachLocalFieldMatchesItsKey(string size)
     {
         var plan = Plan(Kind(size));
-        var texts = plan.Texts.ToDictionary(text => text.Key);
+        var texts = plan.Lines.ToDictionary(text => text.Key);
 
         foreach (var row in plan.Rows)
         {
@@ -141,7 +141,7 @@ public class StationRowsTests
             }
         }
 
-        Assert.All(plan.Texts, text =>
+        Assert.All(plan.Lines, text =>
         {
             Assert.False(string.IsNullOrWhiteSpace(text.En));
             Assert.False(string.IsNullOrWhiteSpace(text.Zh));
@@ -151,7 +151,7 @@ public class StationRowsTests
     [Fact]
     public void NoTextKeyIsUsedTwice()
     {
-        var keys = StationRows.All.SelectMany(kind => kind.Texts).Select(text => text.Key).ToList();
+        var keys = StationRows.All.SelectMany(kind => kind.Lines).Select(text => text.Key).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }

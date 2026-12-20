@@ -68,11 +68,12 @@ public class DyesTests
     [Fact]
     public void APackageIsNamedForItsColour()
     {
-        var texts = Dyes.Texts(StationRows.Medium, Dyes.All[3]);
+        var lines = Dyes.Lines(StationRows.Medium, Dyes.All[3]);
 
-        Assert.Equal("Dusk Blue Hydroponic Station (Medium) Package", texts[0].En);
-        Assert.Equal("暮蓝全光谱水培站（中）包裹", texts[0].Zh);
-        Assert.Equal("Unpack Dusk Blue Hydroponic Station (Medium) Package", texts[1].En);
+        Assert.Equal("Dusk Blue Hydroponic Station (Medium) Package", lines[0].En);
+        Assert.Equal("暮蓝全光谱水培站（中）包裹", lines[0].Zh);
+        Assert.Equal("Unpack Dusk Blue Hydroponic Station (Medium) Package", lines[1].En);
+        Assert.Equal("拆封 暮蓝全光谱水培站（中）包裹", lines[1].Zh);
     }
 
     [Fact]

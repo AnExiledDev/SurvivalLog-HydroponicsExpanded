@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
 
@@ -19,8 +19,12 @@ public sealed record StationSettings(int PowerCost, float GrowthBoost, string Ma
 /// </summary>
 public sealed record StationKind
 {
+    public Phrase Title { get; init; }
+
+    public Phrase Description { get; init; }
+
     /// <summary>The English name, for the log.</summary>
-    public string Name { get; init; } = "";
+    public string Name => Title.En;
 
     /// <summary>"Small" or "Medium": the middle of each text key, HydroponicsExpanded_Small_Name.</summary>
     public string Size { get; init; } = "";
@@ -60,8 +64,6 @@ public sealed record StationKind
 
     public StationSettings Defaults { get; init; } = new(0, 0f, "", 0, 0);
 
-    /// <summary>The names and descriptions its rows point at.</summary>
-    public IReadOnlyList<Text> Texts { get; init; } = Array.Empty<Text>();
 
     /// <summary>Where the web UI finds the icon, written the way the game writes its own (from a page two folders below WebUI).</summary>
     public string WebIcon => "../../" + StationRows.WebIconFolder + "/" + IconFile;
@@ -71,5 +73,21 @@ public sealed record StationKind
     /// <summary>Its section of the settings, SmallStation or MediumStation.</summary>
     public string Section => Size + "Station";
 
-    public string ChineseName => Texts.First(text => text.Key == Key("Name")).Zh;
+    /// <summary>The names and descriptions its rows point at, under their text keys.</summary>
+    public IReadOnlyList<Text> Lines
+    {
+        get
+        {
+            var package = Texts.Package.With(Title);
+
+            return new[]
+            {
+                new Text(Key("Package"), package),
+                new Text(Key("Name"), Title),
+                new Text(Key("Des"), Description),
+                new Text(Key("Unpack"), Texts.Unpack.With(package)),
+                new Text(Key("Unpacking"), Texts.Unpacking.With(package)),
+            };
+        }
+    }
 }

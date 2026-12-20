@@ -15,11 +15,11 @@ namespace HydroponicsExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.hydroponicsexpanded";
-    private const string Version = "0.1.19";
+    private const string Version = "0.1.20";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.28.0";
+    private const string ToolkitVersion = ">=0.33.0";
 
     public override void Load()
     {
@@ -103,7 +103,7 @@ public sealed class Plugin : BasePlugin
     {
         var section = kind.Section;
         var name = kind.Name;
-        var chinese = kind.ChineseName;
+        var chinese = kind.Title.Zh;
         var defaults = kind.Defaults;
         var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={MaterialList.MostKinds}", $"ModManager.MaxCount={MaterialList.MostOfOne}" };
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
 
@@ -20,9 +21,20 @@ public sealed record RowField(string Name, object Value);
 /// <summary>A row to add: a copy of the stock row <paramref name="CopyFrom"/> under <paramref name="Id"/>, with these fields changed.</summary>
 public sealed record RowPlan(Table Table, int Id, int CopyFrom, IReadOnlyList<RowField> Fields);
 
-public sealed record Text(string Key, string En, string Zh);
+/// <summary>A text key the rows point at, and the line written under it in each language.</summary>
+public sealed record Text(string Key, FilledPhrase Line)
+{
+    public Text(string key, Phrase phrase)
+        : this(key, phrase.With())
+    {
+    }
 
-public sealed record StationPlan(IReadOnlyList<RowPlan> Rows, IReadOnlyList<Text> Texts);
+    public string En => Line.En;
+
+    public string Zh => Line.Zh;
+}
+
+public sealed record StationPlan(IReadOnlyList<RowPlan> Rows, IReadOnlyList<Text> Lines);
 
 /// <summary>What the game's tables hold at one id, as far as writing our rows is concerned.</summary>
 public enum Slot
@@ -66,7 +78,8 @@ public static class StationRows
 
     public static readonly StationKind Small = new()
     {
-        Name = "Hydroponic Station (Small)",
+        Title = Texts.Small.Name,
+        Description = Texts.Small.Description,
         Size = "Small",
         // Far above the game's ids (1.1.20151: item 70152, furniture 90291, recipe 1703, plant row 21), and clear of
         // Wind Power's 910000 range.
@@ -84,21 +97,12 @@ public static class StationRows
         SaveMarker = "HydroponicsExpanded.Station.Small:",
         // The Large Station draws 6 for four plants; one plant draws a quarter of that, rounded up.
         Defaults = new StationSettings(PowerCost: 2, GrowthBoost: 0.5f, Materials: "20102:1, 20104:1, 20210:1, 20361:1", ShopPrice: 60, ShopStock: 2),
-        Texts = new[]
-        {
-            new Text("HydroponicsExpanded_Small_Package", "Hydroponic Station (Small) Package", "全光谱水培站（小）包裹"),
-            new Text("HydroponicsExpanded_Small_Name", "Hydroponic Station (Small)", "全光谱水培站（小）"),
-            new Text("HydroponicsExpanded_Small_Des",
-                "A small hydroponic growing station with full-spectrum lighting that can grow one small plant. Crops require no manual care throughout their growth cycle.",
-                "使用全光谱灯的小型水培种植站，可种一株小型植物，作物生长全程无需人工照料。"),
-            new Text("HydroponicsExpanded_Small_Unpack", "Unpack Hydroponic Station (Small) Package", "拆封 全光谱水培站（小）包裹"),
-            new Text("HydroponicsExpanded_Small_Unpacking", "Unpacking Hydroponic Station (Small) Package...", "拆封 全光谱水培站（小）包裹中…"),
-        },
     };
 
     public static readonly StationKind Medium = new()
     {
-        Name = "Hydroponic Station (Medium)",
+        Title = Texts.Medium.Name,
+        Description = Texts.Medium.Description,
         Size = "Medium",
         Ids = new RowIds(Item: 920002, Furniture: 920002, Plant: 922, Recipe: 9202, Action: 100920002, Effect: 100920002),
         Stock = new RowIds(Item: 14068, Furniture: 60007, Plant: 18, Recipe: LargeRecipe, Action: 100014068, Effect: 100014068),
@@ -114,16 +118,6 @@ public static class StationRows
         SaveMarker = "HydroponicsExpanded.Station.Medium:",
         // Half the Large Station's 6, for half its plants.
         Defaults = new StationSettings(PowerCost: 3, GrowthBoost: 0.5f, Materials: "20102:1, 20104:1, 20210:2, 20361:1", ShopPrice: 100, ShopStock: 2),
-        Texts = new[]
-        {
-            new Text("HydroponicsExpanded_Medium_Package", "Hydroponic Station (Medium) Package", "全光谱水培站（中）包裹"),
-            new Text("HydroponicsExpanded_Medium_Name", "Hydroponic Station (Medium)", "全光谱水培站（中）"),
-            new Text("HydroponicsExpanded_Medium_Des",
-                "A medium hydroponic growing station with full-spectrum lighting that can grow two small plants or one medium plant. Crops require no manual care throughout their growth cycle. If growing small plants, the entire station must be filled at once.",
-                "使用全光谱灯的中型水培种植站，可种两株小型植物或一株中型植物，作物生长全程无需人工照料。若选小型植物，需一次种满整个水培站。"),
-            new Text("HydroponicsExpanded_Medium_Unpack", "Unpack Hydroponic Station (Medium) Package", "拆封 全光谱水培站（中）包裹"),
-            new Text("HydroponicsExpanded_Medium_Unpacking", "Unpacking Hydroponic Station (Medium) Package...", "拆封 全光谱水培站（中）包裹中…"),
-        },
     };
 
     public static readonly IReadOnlyList<StationKind> All = new[] { Small, Medium };
@@ -143,7 +137,9 @@ public static class StationRows
         var unpack = kind.Key("Unpack");
         var unpacking = kind.Key("Unpacking");
 
-        string Zh(string key) => kind.Texts.First(text => text.Key == key).Zh;
+        var lines = kind.Lines;
+
+        string Zh(string key) => lines.First(line => line.Key == key).Zh;
 
         var rows = new[]
         {
@@ -205,7 +201,7 @@ public static class StationRows
             }),
         };
 
-        return new StationPlan(rows, kind.Texts);
+        return new StationPlan(rows, lines);
     }
 
     /// <summary>

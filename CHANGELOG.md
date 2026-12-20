@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.20
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.
+- If you play with a community translation pack, the stations and their packages now show their names and descriptions. Before, you could see text keys in their place.
+- In Chinese, the Mod Manager note for a list that can't be read now says what is wrong with it, like the English one does.
+- Fixed a broken sentence in the Mod Manager note for a dye in a station's materials.
+
 ## 0.1.19
 
 - Made for Survival Log 1.2.24330.

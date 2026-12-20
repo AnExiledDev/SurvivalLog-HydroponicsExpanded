@@ -1,16 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
 
-/// <summary>Why a list from the settings cannot be used: a line for the log, and the reason for the player in both languages.</summary>
-public sealed record MaterialProblem(string Log, string English, string Chinese)
-{
-    /// <summary>"English\nChinese", the way the Mod Manager reads a reason.</summary>
-    public string Player => English + "\n" + Chinese;
-}
+/// <summary>Why a list from the settings cannot be used: a line for the log, and the reason to show the player.</summary>
+public sealed record MaterialProblem(string Log, FilledPhrase Reason);
 
 /// <summary>
 /// A recipe's materials as the player writes them in the settings, id:count pairs ("20004:4, 20104:2"), and as the
@@ -24,16 +22,16 @@ public static class MaterialList
     public const int MostOfOne = 99;
 
     /// <summary>The materials in <paramref name="text"/>, or why it cannot be read.</summary>
-    public static bool TryParse(string? text, out int[] materials, out string problem)
+    public static bool TryParse(string? text, out int[] materials, [NotNullWhen(false)] out FilledPhrase? problem)
     {
         materials = Array.Empty<int>();
-        problem = "";
+        problem = null;
 
         var pairs = (text ?? "").Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries).Select(pair => pair.Trim()).Where(pair => pair.Length > 0).ToList();
 
         if (pairs.Count == 0)
         {
-            problem = "it lists no materials";
+            problem = Texts.ListProblems.Empty.With();
 
             return false;
         }
@@ -47,14 +45,14 @@ public static class MaterialList
 
             if (parts.Length != 2 || !int.TryParse(parts[0].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var id) || !int.TryParse(parts[1].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var count))
             {
-                problem = $"'{pair}' is not written as item id:count";
+                problem = Texts.ListProblems.NotAPair.With(pair);
 
                 return false;
             }
 
             if (id <= 0 || count < 1 || count > MostOfOne)
             {
-                problem = $"'{pair}' needs an item id above 0 and a count from 1 to {MostOfOne}";
+                problem = Texts.ListProblems.OutOfRange.With(pair, MostOfOne);
 
                 return false;
             }
@@ -65,7 +63,7 @@ public static class MaterialList
 
             if (counts[id] > MostOfOne)
             {
-                problem = $"item {id} is listed {counts[id]} times, more than {MostOfOne}";
+                problem = Texts.ListProblems.TooManyOfOne.With(id, counts[id], MostOfOne);
 
                 return false;
             }
@@ -73,7 +71,7 @@ public static class MaterialList
 
         if (order.Count > MostKinds)
         {
-            problem = $"it lists {order.Count} different materials, more than the {MostKinds} a recipe can show";
+            problem = Texts.ListProblems.TooManyKinds.With(order.Count, MostKinds);
 
             return false;
         }
@@ -91,32 +89,25 @@ public static class MaterialList
     /// </summary>
     /// <param name="taken">Each other station's materials, and whether they are its default, kept for it in case it falls back.</param>
     /// <param name="recipeName">The name of what a stock recipe makes, in both languages, when it can be found.</param>
-    public static (int[] Materials, MaterialProblem? Problem) Choose(string? text, StationKind kind, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, IEnumerable<(StationKind Kind, IReadOnlyList<int> Materials, bool IsDefault)> taken, Func<int, (string English, string Chinese)?>? recipeName = null)
+    public static (int[] Materials, MaterialProblem? Problem) Choose(string? text, StationKind kind, Func<int, bool> isItem, Func<IReadOnlyList<int>, int?> recipeUsing, IEnumerable<(StationKind Kind, IReadOnlyList<int> Materials, bool IsDefault)> taken, Func<int, Phrase?>? recipeName = null)
     {
         var standard = Standard(kind.Defaults.Materials);
-        const string keeps = "so the station keeps its default materials.";
-        const string keepsZh = "水培站会改用默认材料。";
-        const string noSharing = "Two recipes cannot take the same materials, so this station keeps its default materials.";
-        const string noSharingZh = "两个配方不能用完全相同的材料，这台水培站会改用默认材料。";
 
-        MaterialProblem Problem(string log, string english, string chinese) => new($"the materials '{text}' cannot be used: {log}", english, chinese);
+        MaterialProblem Problem(string log, FilledPhrase reason) => new($"the materials '{text}' cannot be used: {log}", reason);
 
-        if (string.IsNullOrWhiteSpace(text)) return (standard, Problem("it lists no materials", "The list is empty, " + keeps, "材料清单是空的，" + keepsZh));
+        if (string.IsNullOrWhiteSpace(text)) return (standard, Problem("it lists no materials", Texts.MaterialsNotes.Empty.With()));
 
-        if (!TryParse(text, out var materials, out var problem)) return (standard, Problem(problem, $"The list cannot be read ({problem}), " + keeps, "这份清单无法读取，" + keepsZh));
+        if (!TryParse(text, out var materials, out var problem)) return (standard, Problem(problem.En, Texts.MaterialsNotes.Unreadable.With(problem)));
 
-        if (materials.Distinct().FirstOrDefault(id => !isItem(id)) is var missing and > 0) return (standard, Problem($"the game has no item {missing}", $"The game has no item {missing}, " + keeps, $"游戏里没有物品 {missing}，" + keepsZh));
+        if (materials.Distinct().FirstOrDefault(id => !isItem(id)) is var missing and > 0) return (standard, Problem($"the game has no item {missing}", Texts.MaterialsNotes.NoSuchItem.With(missing)));
 
-        if (materials.FirstOrDefault(Dyes.IsDye) is var dye and > 0)
-            return (standard, Problem($"item {dye} is a dye, and picking a colour adds one when crafting", "A dye cannot be one of the materials: picking a colour adds one when crafting. " + keeps, "染料不能作为材料：制作时选颜色会自动加上一份。" + keepsZh));
+        if (materials.FirstOrDefault(Dyes.IsDye) is var dye and > 0) return (standard, Problem($"item {dye} is a dye, and picking a colour adds one when crafting", Texts.MaterialsNotes.Dye.With()));
 
         if (recipeUsing(materials) is int other)
         {
-            var made = recipeName?.Invoke(other);
-            var english = made is { } name ? $"The game's {name.English} recipe takes exactly these materials. " : "A recipe the game already has takes exactly these materials. ";
-            var chinese = made is { } same ? $"游戏里{same.Chinese}的配方用的正是这些材料。" : "游戏里已有配方用的正是这些材料。";
+            var reason = recipeName?.Invoke(other) is { } made ? Texts.MaterialsNotes.RecipeUses.With(made) : Texts.MaterialsNotes.SomeRecipeUses.With();
 
-            return (standard, Problem($"recipe {other} already uses them", english + noSharing, chinese + noSharingZh));
+            return (standard, Problem($"recipe {other} already uses them", reason));
         }
 
         var key = StationRows.MaterialKey(materials);
@@ -126,8 +117,8 @@ public static class MaterialList
             if (StationRows.MaterialKey(list) != key) continue;
 
             return isDefault
-                ? (standard, Problem($"they are the {station.Name}'s default materials", $"These are the {station.Name}'s default materials, which it keeps in case its own list cannot be used. " + noSharing, $"这是{station.ChineseName}的默认材料，要留给它备用。" + noSharingZh))
-                : (standard, Problem($"the {station.Name} already uses them", $"The {station.Name} already takes exactly these materials. " + noSharing, $"{station.ChineseName}已经用了完全相同的材料。" + noSharingZh));
+                ? (standard, Problem($"they are the {station.Name}'s default materials", Texts.MaterialsNotes.OtherDefault.With(station.Title)))
+                : (standard, Problem($"the {station.Name} already uses them", Texts.MaterialsNotes.OtherUses.With(station.Title)));
         }
 
         return (materials, null);
@@ -144,16 +135,14 @@ public static class MaterialList
     public static (int[] Back, MaterialProblem? Problem) Returns(string? text, IReadOnlyList<int> materials, int percent, Func<int, bool> isItem)
     {
         var share = GivenBack(materials, percent);
-        const string falls = "so taking the station down gives back its Return percent share.";
-        const string fallsZh = "拆除时改按「Return percent」返还。";
 
         if (string.IsNullOrWhiteSpace(text)) return (share, null);
 
         if (text.Trim().Equals(NoItems, StringComparison.OrdinalIgnoreCase)) return (Array.Empty<int>(), null);
 
-        if (!TryParse(text, out var back, out var problem)) return (share, new MaterialProblem($"the returns '{text}' cannot be used: {problem}", $"The list cannot be read ({problem}), " + falls, "这份清单无法读取，" + fallsZh));
+        if (!TryParse(text, out var back, out var problem)) return (share, new MaterialProblem($"the returns '{text}' cannot be used: {problem.En}", Texts.ReturnsNotes.Unreadable.With(problem)));
 
-        if (back.Distinct().FirstOrDefault(id => !isItem(id)) is var missing and > 0) return (share, new MaterialProblem($"the returns '{text}' cannot be used: the game has no item {missing}", $"The game has no item {missing}, " + falls, $"游戏里没有物品 {missing}，" + fallsZh));
+        if (back.Distinct().FirstOrDefault(id => !isItem(id)) is var missing and > 0) return (share, new MaterialProblem($"the returns '{text}' cannot be used: the game has no item {missing}", Texts.ReturnsNotes.NoSuchItem.With(missing)));
 
         return (back, null);
     }

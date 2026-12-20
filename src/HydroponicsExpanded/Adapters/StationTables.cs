@@ -26,7 +26,7 @@ internal sealed class StationTables
     private const double RetrySeconds = 1;
 
     // The six row tables, the shop lists, the two languages and the global settings.
-    private const int Watched = 10;
+    private const int Watched = 11;
 
     private readonly Action<string> _log;
     private readonly IntPtr[] _seen = new IntPtr[Watched];
@@ -56,10 +56,9 @@ internal sealed class StationTables
         if (!_gate.IsDue(now, TableWakes.IsPolling ? (int)now : TableWakes.Count)) return;
 
         var config = GameSingleton.Existing<ConfigManager>();
-        var english = config?.customCache?.EnglishLanguageMap;
-        var chinese = config?.customCache?.ChineseLanguageMap;
+        var text = GameText.Of(config);
 
-        if (config == null || english == null || chinese == null) return;
+        if (config == null || text == null) return;
 
         var isDyeableStale = KeepDyeable(config);
 
@@ -67,7 +66,7 @@ internal sealed class StationTables
 
         if (!tables.HasRows) return;
 
-        tables.Pointers(_seen, english, chinese);
+        tables.Pointers(_seen, text);
 
         var settings = CurrentSettings.Current;
         var isNewLook = CurrentSettings.NewLook;
@@ -85,7 +84,7 @@ internal sealed class StationTables
         _seen.CopyTo(_applied, 0);
         _appliedSettings = settings;
         _appliedNewLook = isNewLook;
-        Write(config, tables, english, chinese, settings);
+        Write(config, tables, text, settings);
         Step("Large Station look", () => SetLargeLook(tables, isNewLook));
 
         // A plant growing in a station worked out its growth time when it was planted; a new growth boost reaches it now.
@@ -117,7 +116,7 @@ internal sealed class StationTables
         if (count > 0) _log($"{count} stations' plants brought up to the new growth boost");
     }
 
-    private void Write(ConfigManager config, Tables tables, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese, IReadOnlyList<StationSettings> settings)
+    private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<StationSettings> settings)
     {
         var views = new Dictionary<Table, ITableView>
         {
@@ -164,7 +163,7 @@ internal sealed class StationTables
                 continue;
             }
 
-            SetTexts(plan.Texts, english, chinese);
+            WriteLines(text, plan.Lines);
 
             var refused = new List<string>();
 
@@ -172,7 +171,7 @@ internal sealed class StationTables
 
             foreach (var reason in refused) _log($"{kind.Name} field not set: {reason}");
 
-            WriteDyed(kind, materials, views, recipes, english, chinese);
+            WriteDyed(kind, materials, views, recipes, text);
             written.Add((kind, wanted, materials));
         }
 
@@ -205,27 +204,27 @@ internal sealed class StationTables
     /// Writes a station's coloured packages, one for each dye whose grow box rows are there to copy. A dye that cannot
     /// be written is left out and the others still are: the plain station works without them.
     /// </summary>
-    private void WriteDyed(StationKind kind, int[] materials, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    private void WriteDyed(StationKind kind, int[] materials, Dictionary<Table, ITableView> views, Il2CppDictionary.Dictionary<int, Config_ProductionList> recipes, GameText text)
     {
         var skipped = new List<string>();
 
         foreach (var dye in Dyes.All)
         {
-            var plan = new StationPlan(Dyes.Rows(kind, dye, materials), Dyes.Texts(kind, dye));
+            var plan = new StationPlan(Dyes.Rows(kind, dye, materials), Dyes.Lines(kind, dye));
             var problems = StationRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list));
 
             if (problems.Count > 0)
             {
-                skipped.Add($"{dye.En} ({string.Join("; ", problems)})");
+                skipped.Add($"{dye.Name.En} ({string.Join("; ", problems)})");
 
                 continue;
             }
 
-            SetTexts(plan.Texts, english, chinese);
+            WriteLines(text, plan.Lines);
 
             foreach (var row in plan.Rows)
             foreach (var reason in views[row.Table].Write(row, _ours))
-                _log($"{dye.En} {kind.Name} field not set: {reason}");
+                _log($"{dye.Name.En} {kind.Name} field not set: {reason}");
         }
 
         if (skipped.Count > 0) _log($"the {kind.Name} cannot be crafted in these colours: {string.Join(", ", skipped)}");
@@ -478,13 +477,10 @@ internal sealed class StationTables
         return null;
     }
 
-    private static void SetTexts(IEnumerable<Text> texts, Il2CppDictionary.Dictionary<string, string> english, Il2CppDictionary.Dictionary<string, string> chinese)
+    /// <summary>Writes each line into the English, Chinese and pack tables, and the one the game shows.</summary>
+    private static void WriteLines(GameText text, IEnumerable<Text> lines)
     {
-        foreach (var text in texts)
-        {
-            english[text.Key] = text.En;
-            chinese[text.Key] = text.Zh;
-        }
+        foreach (var line in lines) text.Write(line.Key, line.Line);
     }
 
     private static string MaterialText(IEnumerable<int> materials) => string.Join(", ", materials.GroupBy(id => id).Select(group => $"{group.Key}:{group.Count()}"));
@@ -541,8 +537,10 @@ internal sealed class StationTables
         /// <summary>Whether all six row tables are loaded. The others are optional: without one, its step is skipped.</summary>
         public bool HasRows => IsLoaded(Items) && IsLoaded(Furniture) && IsLoaded(Plants) && IsLoaded(Recipes) && IsLoaded(Actions) && IsLoaded(Effects);
 
-        public void Pointers(IntPtr[] into, Il2CppObjectBase english, Il2CppObjectBase chinese)
+        public void Pointers(IntPtr[] into, GameText text)
         {
+            var (english, chinese, pack) = text.Pointers;
+
             into[0] = Pointer(Items);
             into[1] = Pointer(Furniture);
             into[2] = Pointer(Plants);
@@ -550,9 +548,10 @@ internal sealed class StationTables
             into[4] = Pointer(Actions);
             into[5] = Pointer(Effects);
             into[6] = Pointer(Shops);
-            into[7] = english.Pointer;
-            into[8] = chinese.Pointer;
+            into[7] = english;
+            into[8] = chinese;
             into[9] = Pointer(Globals);
+            into[10] = pack;
         }
 
         private static bool IsLoaded<T>(Il2CppDictionary.Dictionary<int, T>? table) => table != null && table.Count > 0;
