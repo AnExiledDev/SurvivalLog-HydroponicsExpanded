@@ -17,16 +17,19 @@ Description (Steam BBCode):
 [*]Made for Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [/list]
 
-Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the game's Hydroponic Station (Large) a new look to match.
+Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the game's Hydroponic Station (Large) a new look to match. It also adds the Grow Rack, a planter you upgrade with materials.
 
 [h2]Features[/h2]
 [list]
+[*][b]The Grow Rack:[/b] Starts as one bed of soil with 4 spaces. Click it and pick Upgrade to improve it. Each upgrade changes how it looks.[/*]
+[*][b]12 upgrades:[/b] Two more layers, better soil, lights, heat, sprinklers, a pest lamp and an arm that pulls weeds. A full rack has 12 spaces, enough for three large plants, and uses 15 power.[/*]
+[*][b]Keep your upgrades:[/b] Packing or moving a rack keeps them. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Two new stations:[/b] The Small holds one small plant and fits the Plant Grow Box (Small)'s spot. The Medium holds two small plants or one medium plant and fits the Plant Grow Box (Medium)'s spot.[/*]
 [*][b]Like the Large one:[/b] While powered, the grow lights make plants grow 50% faster, keep them warm, and keep pests, weeds and dryness away.[/*]
 [*][b]A new Large:[/b] A new model and icon that match. One setting brings the old look back.[/*]
 [*][b]Pots that fit the crop:[/b] A medium or large plant gets one big pot, so it grows in the middle instead of over the bay walls.[/*]
 [*][b]Unlock, craft or buy:[/b] Planting level 3 unlocks the Small and level 4 the Medium. Craft them at the workbench, or buy them at flowerpot shops before the disaster.[/*]
-[*][b]Fully configurable:[/b] Power, growth boost, materials, refunds, shop price and stock. You can dye them too.[/*]
+[*][b]Fully configurable:[/b] Power, growth boost, materials, refunds, shop price and stock, and what each upgrade costs and does. You can dye the stations too.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -36,7 +39,7 @@ Nothing outside the game folder, no internet.
 The game saves each station as the grow box of the same size, so a save still loads without the mod. Station packages in bags and storage would be lost, so do this first:
 [olist]
 [*]Turn on UninstallPrep, on the Mods screen or in the config file.[/*]
-[*]Load your save. Every station package becomes the grow box package of the same size.[/*]
+[*]Load your save. Every station package becomes the grow box package of the same size. Grow Racks become Hydroponic Stations (Large) and lose their upgrades.[/*]
 [*]Save. Do this for each save you want to keep, then quit and delete HydroponicsExpanded.dll from BepInEx\plugins.[/*]
 [/olist]
 

@@ -24,7 +24,7 @@ public sealed class RackTests
         WriteRows = _ => true,
     };
 
-    private static UpgradeLevels With(params (string Track, int Steps)[] tracks) =>
+    internal static UpgradeLevels With(params (string Track, int Steps)[] tracks) =>
         Set.With(tracks.Select(track => new KeyValuePair<string, int>(track.Track, track.Steps)));
 
     private static UpgradeLevels Full => Set.With(Set.Tracks.Select(track => new KeyValuePair<string, int>(track.Id, track.Steps.Count)));

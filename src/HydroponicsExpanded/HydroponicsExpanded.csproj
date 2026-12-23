@@ -26,6 +26,7 @@
     <Reference Include="$(Interop)\Il2CppSystem.Core.dll" Private="false" />
     <Reference Include="$(Interop)\UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="$(Interop)\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.ImageConversionModule.dll" Private="false" />
     <Reference Include="$(Interop)\AOT.dll" Private="false" />
     <Reference Include="$(ToolkitDll)" Private="false" />
   </ItemGroup>
@@ -38,12 +39,15 @@
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_Hydroponic_M.png" LogicalName="UI_Item_Icon_Hydroponic_M.png" />
     <EmbeddedResource Include="..\..\assets\HydroponicStationLarge.glb" LogicalName="HydroponicStationLarge.glb" />
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_Hydroponic_L.png" LogicalName="UI_Item_Icon_Hydroponic_L.png" />
+    <EmbeddedResource Include="..\..\assets\GrowRack.glb" LogicalName="GrowRack.glb" />
+    <EmbeddedResource Include="..\..\assets\UI_Item_Icon_GrowRack.png" LogicalName="UI_Item_Icon_GrowRack.png" />
+    <EmbeddedResource Include="..\..\assets\rack-picture\*.png" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->
   <ItemGroup>
     <AssemblyMetadata Include="ModManager.Name" Value="Hydroponics Expanded&#10;水培扩展" />
-    <AssemblyMetadata Include="ModManager.Description" Value="Adds Small and Medium Hydroponic Stations that grow crops with no care, like the Large one, and gives the Large a new look to match.&#10;新增小型和中型水培站，和大型水培站一样无需照料即可种植作物，并给大型水培站换上相配的新模型。" />
+    <AssemblyMetadata Include="ModManager.Description" Value="Adds Small and Medium Hydroponic Stations that grow crops with no care, like the Large one, and gives the Large a new look to match. Also adds the Grow Rack, a planter you upgrade with materials.&#10;新增小型和中型水培站，和大型水培站一样无需照料即可种植作物，并给大型水培站换上相配的新模型。还新增立体种植架，可以用材料一步步升级。" />
     <AssemblyMetadata Include="ModManager.Author" Value="AnExiledDev" />
     <AssemblyMetadata Include="ModManager.Category" Value="Gameplay" />
     <AssemblyMetadata Include="ModManager.GameVersion" Value="1.2.24806" />

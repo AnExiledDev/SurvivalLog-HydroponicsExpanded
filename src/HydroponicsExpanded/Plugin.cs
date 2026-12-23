@@ -74,6 +74,7 @@ public sealed class Plugin : BasePlugin
         ShopStock.Apply(hooks);
         RackUpgrades.Apply(hooks);
         StationModel.Apply(hooks, message => Log.LogInfo(message));
+        RackModel.Apply(hooks, message => Log.LogError(message));
 
         StationTicker.Log = message => Log.LogError(message);
         UninstallPrep.Log = message => Log.LogInfo(message);
@@ -89,6 +90,7 @@ public sealed class Plugin : BasePlugin
 
             tables.Tick(now);
             UninstallPrep.Tick(now);
+            RackModel.Animate();
         };
         AddComponent<StationTicker>();
         Log.LogInfo($"Hydroponics Expanded {Version} loaded");

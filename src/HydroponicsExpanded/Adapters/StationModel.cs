@@ -37,20 +37,20 @@ internal static class StationModel
 
     // How far under the bar's lowest face the light sources go, so they light the plants and not the bar's inside.
     private const float LampBelowBar = 0.05f;
-    private const string PlantLightName = "Plant_Light";
+    internal const string PlantLightName = "Plant_Light";
 
     /// <summary>The stock watering can and its splash, which the game shows while a player waters the pot.</summary>
     private const string WateringName = "WateringFX";
 
-    private const string PlantSpotsPrefix = "PlantPos";
+    internal const string PlantSpotsPrefix = "PlantPos";
 
     /// <summary>The game's anchors for a plant that fills several spots, which it hangs among the spots.</summary>
-    private const string PlantAnchorPrefix = "PlantAnchor_";
+    internal const string PlantAnchorPrefix = "PlantAnchor_";
 
     /// <summary>The model's bay seats, one group per plant size: Seats_1 a pot per bay, Seats_2 and Seats_4 one big pot.</summary>
     private const string SeatsPrefix = "Seats_";
     private static readonly int[] SeatSizes = { 1, 2, 4 };
-    private const float HeadBarAboveTop = 0.2f;
+    internal const float HeadBarAboveTop = 0.2f;
 
     /// <summary>Where the model's water bays are: each bay centre this far from the middle, each pot top this high.</summary>
     private const float BayOffset = 0.4525f;
@@ -61,6 +61,7 @@ internal static class StationModel
 
     private static readonly Look[] Looks = StationRows.Stations.Select(kind => new Look(kind.Name, kind.ResName, kind.StockPrefab, kind.ModelFile))
         .Append(new Look("Hydroponic Station (Large)", StationRows.LargeResName, StationRows.LargeStockPrefab, StationRows.LargeModelFile))
+        .Append(new Look(Rack.Kind.Name, Rack.Kind.ResName, Rack.Kind.StockPrefab, Rack.Kind.ModelFile))
         .ToArray();
 
     private static Action<string> _log = _ => { };
@@ -186,7 +187,9 @@ internal static class StationModel
             return null;
         }
 
-        look.Model ??= Glb.Read(Resource(look.ModelFile), Movers);
+        var isRack = look.ResName == Rack.Kind.ResName;
+
+        look.Model ??= isRack ? RackModel.Read() : Glb.Read(Resource(look.ModelFile), Movers);
 
         if (_holder == null || _holder.WasCollected)
         {
@@ -198,7 +201,11 @@ internal static class StationModel
         var copy = Object.Instantiate(stock, _holder.transform);
 
         copy.name = look.ResName;
-        Build(copy, look, look.Model);
+        _log($"building the {look.Name} on {look.StockPath}");
+
+        if (isRack) RackModel.Build(copy, look.Model, _log);
+        else Build(copy, look, look.Model);
+
         look.Template = copy;
 
         return copy;
@@ -207,42 +214,8 @@ internal static class StationModel
     private static void Build(GameObject copy, Look look, Model model)
     {
         var root = copy.transform;
-        var watering = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(part => part.name == WateringName);
-        var renderers = copy.GetComponentsInChildren<MeshRenderer>(true);
-        var stockMaterial = renderers.Where(renderer => !IsUnder(renderer.transform, watering)).Select(renderer => renderer.sharedMaterial).FirstOrDefault(material => material != null);
-        var layer = renderers.Length > 0 ? renderers[0].gameObject.layer : copy.layer;
-
-        _log($"building the {look.Name} on {look.StockPath}: {renderers.Length} mesh renderers, layer {layer}, shader {(stockMaterial == null ? "none" : stockMaterial.shader.name)}");
-
-        if (stockMaterial == null) throw new InvalidOperationException("the stock prefab has no material to copy");
-
-        // The stock meshes go, but for the watering can the game shows while a player waters it; everything else on the
-        // prefab stays, so the game finds what it looks for.
-        var kept = new List<MeshRenderer>();
-
-        foreach (var renderer in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-            if (!IsUnder(renderer.transform, watering)) Object.DestroyImmediate(renderer);
-
-        foreach (var renderer in renderers)
-        {
-            if (IsUnder(renderer.transform, watering))
-            {
-                kept.Add(renderer);
-
-                continue;
-            }
-
-            var filter = renderer.GetComponent<MeshFilter>();
-
-            Object.DestroyImmediate(renderer);
-
-            if (filter != null) Object.DestroyImmediate(filter);
-        }
-
-        foreach (var filter in copy.GetComponentsInChildren<MeshFilter>(true))
-            if (!IsUnder(filter.transform, watering) && filter.GetComponent<MeshRenderer>() == null) Object.DestroyImmediate(filter);
-
-        var materials = model.Materials.Select(material => MakeMaterial(stockMaterial, material, model.Images)).ToArray();
+        var (stockMaterial, layer, watering, kept) = Strip(copy);
+        var materials = model.Materials.Select(material => MakeMaterial(stockMaterial, material, material.Image is int image ? MakeTexture(material.Name, Png.Decode(model.Images[image])) : Texture2D.whiteTexture)).ToArray();
         var ours = new GameObject(ModelName);
         var scale = root.lossyScale;
 
@@ -276,12 +249,7 @@ internal static class StationModel
 
         if (animator != null)
         {
-            var list = new Il2CppSystem.Collections.Generic.List<MeshRenderer>();
-
-            foreach (var renderer in made.Concat(kept)) list.Add(renderer);
-
-            animator.Renderers = list;
-            animator.Skinneds = new Il2CppSystem.Collections.Generic.List<SkinnedMeshRenderer>();
+            SetRenderers(animator, made.Concat(kept));
 
             if (animator.HeadBar != null)
             {
@@ -298,6 +266,51 @@ internal static class StationModel
         SetDyes(copy, look.Name, model, materials, made);
 
         _log($"{look.Name} model built: {model.TriangleCount} triangles, {made.Count} meshes, {model.Materials.Count} materials");
+    }
+
+    /// <summary>
+    /// Takes the stock furniture's meshes off the copy and gives back what ours needs from it: its material, its render
+    /// layer, and the watering can that stays.
+    /// </summary>
+    internal static (Material Stock, int Layer, Transform? Watering, List<MeshRenderer> Kept) Strip(GameObject copy)
+    {
+        var root = copy.transform;
+        var watering = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(part => part.name == WateringName);
+        var renderers = copy.GetComponentsInChildren<MeshRenderer>(true);
+        var stockMaterial = renderers.Where(renderer => !IsUnder(renderer.transform, watering)).Select(renderer => renderer.sharedMaterial).FirstOrDefault(material => material != null);
+        var layer = renderers.Length > 0 ? renderers[0].gameObject.layer : copy.layer;
+
+        _log($"the stock prefab has {renderers.Length} mesh renderers, layer {layer}, shader {(stockMaterial == null ? "none" : stockMaterial.shader.name)}");
+
+        if (stockMaterial == null) throw new InvalidOperationException("the stock prefab has no material to copy");
+
+        // The stock meshes go, but for the watering can the game shows while a player waters it; everything else on the
+        // prefab stays, so the game finds what it looks for.
+        var kept = new List<MeshRenderer>();
+
+        foreach (var renderer in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            if (!IsUnder(renderer.transform, watering)) Object.DestroyImmediate(renderer);
+
+        foreach (var renderer in renderers)
+        {
+            if (IsUnder(renderer.transform, watering))
+            {
+                kept.Add(renderer);
+
+                continue;
+            }
+
+            var filter = renderer.GetComponent<MeshFilter>();
+
+            Object.DestroyImmediate(renderer);
+
+            if (filter != null) Object.DestroyImmediate(filter);
+        }
+
+        foreach (var filter in copy.GetComponentsInChildren<MeshFilter>(true))
+            if (!IsUnder(filter.transform, watering) && filter.GetComponent<MeshRenderer>() == null) Object.DestroyImmediate(filter);
+
+        return (stockMaterial, layer, watering, kept);
     }
 
     /// <summary>
@@ -378,7 +391,7 @@ internal static class StationModel
         _log(moved.Count == 0 ? $"the {look.Name}'s light sources all hang under its grow light already" : $"the {look.Name}'s light sources moved to {underBar:0.00} m, under its grow light: {string.Join(", ", moved)} m");
     }
 
-    private static bool IsUnder(Transform part, Transform? parent)
+    internal static bool IsUnder(Transform part, Transform? parent)
     {
         if (parent == null) return false;
 
@@ -392,7 +405,7 @@ internal static class StationModel
     /// A holder for each separate part of the model (the lit parts) at its own origin, hung on the part it belongs to.
     /// The body's meshes hang straight on the model.
     /// </summary>
-    private static Dictionary<string, Transform> Pivots(Transform model, Model source, int layer)
+    internal static Dictionary<string, Transform> Pivots(Transform model, Model source, int layer)
     {
         var holders = new Dictionary<string, Transform> { [Glb.BodyName] = model };
 
@@ -411,7 +424,18 @@ internal static class StationModel
         return holders;
     }
 
-    private static MeshRenderer MakeMesh(Transform parent, string name, ModelMesh source, Material material, int layer)
+    /// <summary>The meshes the game lights up when a player points at the furniture.</summary>
+    internal static void SetRenderers(ModelAnimator animator, IEnumerable<MeshRenderer> renderers)
+    {
+        var list = new Il2CppSystem.Collections.Generic.List<MeshRenderer>();
+
+        foreach (var renderer in renderers) list.Add(renderer);
+
+        animator.Renderers = list;
+        animator.Skinneds = new Il2CppSystem.Collections.Generic.List<SkinnedMeshRenderer>();
+    }
+
+    internal static MeshRenderer MakeMesh(Transform parent, string name, ModelMesh source, Material material, int layer, bool hasNormalMap = false)
     {
         var piece = new GameObject(name) { layer = layer };
 
@@ -426,6 +450,9 @@ internal static class StationModel
         mesh.uv = source.Uvs.Select(uv => new UnityEngine.Vector2(uv.X, uv.Y)).ToArray();
         mesh.triangles = source.Triangles;
         mesh.RecalculateBounds();
+
+        if (hasNormalMap) mesh.RecalculateTangents();
+
         mesh.UploadMeshData(true);
 
         piece.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -511,7 +538,7 @@ internal static class StationModel
         _log($"{name} dyes: {entries.Count} painted materials on {shader.name}, {colours.Count} colours each");
     }
 
-    private static Material MakeMaterial(Material stock, ModelMaterial source, IReadOnlyList<byte[]> images)
+    internal static Material MakeMaterial(Material stock, ModelMaterial source, Texture texture)
     {
         var material = new Material(stock) { name = ModelName + "_" + source.Name };
 
@@ -519,8 +546,6 @@ internal static class StationModel
             if (material.HasProperty(map)) material.SetTexture(map, null);
 
         foreach (var keyword in new[] { "_NORMALMAP", "_METALLICSPECGLOSSMAP", "_OCCLUSIONMAP", "_EMISSION", "_DETAIL_MULX2", "_SPECGLOSSMAP" }) material.DisableKeyword(keyword);
-
-        Texture texture = source.Image is int image ? MakeTexture(source.Name, Png.Decode(images[image])) : Texture2D.whiteTexture;
 
         foreach (var map in new[] { "_BaseMap", "_MainTex" })
         {
@@ -582,7 +607,7 @@ internal static class StationModel
         return texture;
     }
 
-    private static void Fit(BoxCollider collider, UnityEngine.Vector3 worldMin, UnityEngine.Vector3 worldMax)
+    internal static void Fit(BoxCollider collider, UnityEngine.Vector3 worldMin, UnityEngine.Vector3 worldMax)
     {
         var min = new UnityEngine.Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
         var max = new UnityEngine.Vector3(float.MinValue, float.MinValue, float.MinValue);
@@ -604,9 +629,9 @@ internal static class StationModel
         for (var i = 0; i < 8; i++) yield return new UnityEngine.Vector3((i & 1) == 0 ? a.x : b.x, (i & 2) == 0 ? a.y : b.y, (i & 4) == 0 ? a.z : b.z);
     }
 
-    private static UnityEngine.Vector3 Divide(UnityEngine.Vector3 v, UnityEngine.Vector3 by) => new(v.x / by.x, v.y / by.y, v.z / by.z);
+    internal static UnityEngine.Vector3 Divide(UnityEngine.Vector3 v, UnityEngine.Vector3 by) => new(v.x / by.x, v.y / by.y, v.z / by.z);
 
-    private static UnityEngine.Vector3 Unity(Numerics.Vector3 v) => new(v.X, v.Y, v.Z);
+    internal static UnityEngine.Vector3 Unity(Numerics.Vector3 v) => new(v.X, v.Y, v.Z);
 
     /// <summary>One station's model: where the game asks for it, the stock prefab it is built on, and the copy once built.</summary>
     private sealed class Look

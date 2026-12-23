@@ -48,9 +48,18 @@ internal static class RackUpgrades
         Yours = Texts.Rack.Yours,
         Stats = levels => Rack.Stats(levels, settings),
         WriteRows = levels => WriteRows(levels),
+        Picture = RackPicture.Picture,
+        Shown = RackPicture.Shown,
         Changed = Changed,
         SavesAsStock = () => UninstallPrep.IsOn,
     };
+
+    /// <summary>The upgrades of the rack on this furniture row, or null for other furniture.</summary>
+    public static UpgradeLevels? LevelsOf(int furnitureRow) => _set?.LevelsOf(furnitureRow);
+
+    public static UpgradeSet? Upgrades => _set;
+
+    public static UpgradeLevels? NoUpgrades => _set?.Base;
 
     public static bool IsRack(int plantRow) => _set?.LevelsOf(plantRow) != null;
 
@@ -84,6 +93,8 @@ internal static class RackUpgrades
 
     private static void Changed(long instanceId, UpgradeLevels before, UpgradeLevels after)
     {
+        RackModel.Refresh(instanceId, after);
+
         var agent = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(instanceId);
 
         if (agent == null || AgentTools.GetAgentComponent<PlantComponent>(agent) is not { } plant) return;

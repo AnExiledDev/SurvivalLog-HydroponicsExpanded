@@ -7,9 +7,11 @@ using System.Text.Json;
 
 namespace HydroponicsExpanded.Core;
 
-/// <summary>A material as the model file gives it. <see cref="Image"/> indexes <see cref="Model.Images"/>.</summary>
-/// <summary>A material as the file gives it. Emissive is the linear glow colour, already times its strength; zero for none.</summary>
-public sealed record ModelMaterial(string Name, Vector4 BaseColor, float Metallic, float Roughness, int? Image, Vector3 Emissive = default);
+/// <summary>
+/// A material as the model file gives it. Emissive is the linear glow colour, already times its strength; zero for none.
+/// The pictures are indexes into <see cref="Model.Images"/>: its colour, its metal and gloss, its normals and its glow.
+/// </summary>
+public sealed record ModelMaterial(string Name, Vector4 BaseColor, float Metallic, float Roughness, int? Image, Vector3 Emissive = default, int? Surface = null, int? Normals = null, int? Glow = null);
 
 /// <summary>Every triangle of one part that uses one material, ready for a Unity mesh.</summary>
 public sealed record ModelMesh(int Material, Vector3[] Positions, Vector3[] Normals, Vector2[] Uvs, int[] Triangles);
@@ -21,7 +23,7 @@ public sealed record ModelMesh(int Material, Vector3[] Positions, Vector3[] Norm
 /// </summary>
 public sealed record ModelPart(string Name, Vector3 Pivot, Vector3 Axis, string? Parent, IReadOnlyList<ModelMesh> Meshes);
 
-/// <summary>A model in Unity's axes: +Y up, left-handed, 1 unit = 1 m. <see cref="Images"/> are the png files as stored.</summary>
+/// <summary>A model in Unity's axes: +Y up, left-handed, 1 unit = 1 m. <see cref="Images"/> are the picture files as stored.</summary>
 public sealed record Model(IReadOnlyList<ModelPart> Parts, IReadOnlyList<ModelMaterial> Materials, IReadOnlyList<byte[]> Images)
 {
     public int TriangleCount => Parts.Sum(part => part.Meshes.Sum(mesh => mesh.Triangles.Length / 3));
@@ -84,7 +86,7 @@ public sealed record Model(IReadOnlyList<ModelPart> Parts, IReadOnlyList<ModelMa
 
 /// <summary>
 /// Reads a binary glTF (.glb) as three.js's exporter writes it: triangle meshes with positions, normals and one set of
-/// uvs, png textures inside the file, and node transforms as matrices or as translation, rotation and scale.
+/// uvs, pictures inside the file, and node transforms as matrices or as translation, rotation and scale.
 /// </summary>
 public static class Glb
 {
@@ -204,13 +206,16 @@ public static class Glb
             var metallic = 1f;
             var roughness = 1f;
             int? image = null;
+            int? surface = null;
 
             if (material.TryGetProperty("pbrMetallicRoughness", out var pbr))
             {
                 if (pbr.TryGetProperty("baseColorFactor", out var c)) color = new Vector4(c[0].GetSingle(), c[1].GetSingle(), c[2].GetSingle(), c[3].GetSingle());
                 if (pbr.TryGetProperty("metallicFactor", out var m)) metallic = m.GetSingle();
                 if (pbr.TryGetProperty("roughnessFactor", out var r)) roughness = r.GetSingle();
-                if (pbr.TryGetProperty("baseColorTexture", out var texture) && textures.ValueKind == JsonValueKind.Array && textures[texture.GetProperty("index").GetInt32()].TryGetProperty("source", out var source)) image = source.GetInt32();
+                
+                image = ImageOf(pbr, "baseColorTexture");
+                surface = ImageOf(pbr, "metallicRoughnessTexture");
             }
 
             var emissive = Vector3.Zero;
@@ -219,10 +224,13 @@ public static class Glb
 
             if (material.TryGetProperty("extensions", out var extensions) && extensions.TryGetProperty("KHR_materials_emissive_strength", out var strength) && strength.TryGetProperty("emissiveStrength", out var s)) emissive *= s.GetSingle();
 
-            materials.Add(new ModelMaterial(name, color, metallic, roughness, image, emissive));
+            materials.Add(new ModelMaterial(name, color, metallic, roughness, image, emissive, surface, ImageOf(material, "normalTexture"), ImageOf(material, "emissiveTexture")));
         }
 
         return materials;
+
+        int? ImageOf(JsonElement holder, string key) =>
+            holder.TryGetProperty(key, out var texture) && textures.ValueKind == JsonValueKind.Array && textures[texture.GetProperty("index").GetInt32()].TryGetProperty("source", out var source) ? source.GetInt32() : null;
     }
 
     private static List<byte[]> Images(JsonElement root, byte[] bin)

@@ -29,6 +29,7 @@ internal static class StationIcon
             foreach (var kind in StationRows.All) Messages.Enqueue(Place(folder, kind));
 
             Messages.Enqueue(PlaceLarge(folder));
+            Messages.Enqueue(PlacePicture(Path.Combine(folder, RackPicture.Folder)));
         });
     }
 
@@ -77,6 +78,21 @@ internal static class StationIcon
         catch (Exception ex)
         {
             return $"the {name}'s icon could not be written, so it shows without one: {ex.Message}";
+        }
+    }
+
+    /// <summary>The drawings the upgrade screen puts the Grow Rack's picture together from.</summary>
+    private static string PlacePicture(string folder)
+    {
+        try
+        {
+            var written = RackPicture.Files.Count(file => Write(folder, file, StationModel.Resource(file)));
+
+            return written == 0 ? "the Grow Rack's drawings are in place" : $"{written} of the Grow Rack's drawings were written";
+        }
+        catch (Exception ex)
+        {
+            return $"the Grow Rack's drawings could not be written, so the upgrade screen may show it without a picture: {ex.Message}";
         }
     }
 
