@@ -163,7 +163,7 @@ public class MaterialListTests
     [InlineData("Small")]
     public void EachStationsDefaultParses(string size)
     {
-        Assert.NotEmpty(MaterialList.Standard(StationRows.All.Single(kind => kind.Size == size).Defaults.Materials));
+        Assert.NotEmpty(MaterialList.Standard(StationRows.Stations.Single(kind => kind.Size == size).Defaults.Materials));
     }
 
     // Taking a station down gives back about half of its materials by default, like the game's furniture: half of

@@ -1,13 +1,16 @@
 Name: Hydroponics Expanded
-Summary: Adds Small and Medium Hydroponic Stations that grow one or two plants with no care, like the game's Large one, and gives the Large a matching new model. Each has its own model and icon, can be dyed, and is crafted next to the Large or bought in flowerpot shops. Power, growth, materials and prices are settings, and one setting makes removal safe.
+Summary: Adds the Grow Rack, a planter you upgrade layer by layer with materials, plus Small and Medium Hydroponic Stations that need no care. The game's Large station gets a matching new model. Craft them or buy them in the flowerpot shops. Costs, power, growth and prices are settings, and one setting makes the mod safe to remove.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
 
-Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Log, and gives the game's Hydroponic Station (Large) a new look to match.
+Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Log, and gives the game's Hydroponic Station (Large) a new look to match. It also adds the Grow Rack, a planter you upgrade with materials.
 
 [size=5]Main features[/size]
 [list]
+[*][b]The Grow Rack[/b]: a planter that starts as one bed of soil with 4 spaces. Click it and pick Upgrade to improve it. Each upgrade changes how it looks.[/*]
+[*][b]12 upgrades[/b]: two more layers, for 12 spaces and room for three large plants. Three kinds of soil, up to 75% faster growth. Lights, heat, sprinklers, a pest lamp and an arm that pulls weeds. The upgrade screen shows what each one costs, what you have and what it changes.[/*]
+[*][b]Keep your upgrades[/b]: packing or moving a rack keeps them, and taking it down gives back a share of what they cost. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Two new stations[/b]: the Hydroponic Station (Small) holds one small plant and fits the Plant Grow Box (Small)'s spot. The Hydroponic Station (Medium) holds two small plants or one medium plant and fits the Plant Grow Box (Medium)'s spot. Each has its own model and icon.[/*]
 [*][b]Like the Large one[/b]: while powered, the full-spectrum grow lights make plants grow faster (50% by default), keep them warm, and keep pests, weeds and dryness away, so crops need no care until harvest. Without power the lights go out and the plants get none of that.[/*]
 [*][b]A new Large[/b]: the game's Hydroponic Station (Large) gets a new model and icon that match the new stations. One setting gives it back its old look.[/*]
@@ -17,7 +20,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Lo
 [*][b]Shops[/b]: before the disaster, the flowerpot shops that sell a grow box also sell the station of the same size. By default each one has 2 for sale, the Small for 60 and the Medium for 100.[/*]
 [*][b]Settings[/b]: for the Small and Medium, you set their power, growth boost, materials, what they give back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a station would give back more than its recipe costs.[/*]
 [*][b]Dye them[/b]: craft a station in any of the game's 8 colours, or dye it later like other furniture. The orange frame takes the colour. The tubs, steel and water stay as they are.[/*]
-[*][b]Safe to remove[/b]: the game saves each station as the grow box of the same size, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. Station packages in bags and storage become grow box packages, so nothing is lost. Then save, quit and delete HydroponicsExpanded.dll.[/*]
+[*][b]Safe to remove[/b]: the game saves each station as the grow box of the same size, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. Station packages in bags and storage become grow box packages. Grow Racks become Hydroponic Stations (Large), and their upgrades are lost. Then save, quit and delete HydroponicsExpanded.dll.[/*]
 [*][b]English and Chinese[/b]: every name and description comes in both.[/*]
 [/list]
 
@@ -26,6 +29,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Lo
 [*]Small: one small plant, uses 2 power, 60 in the shops.[/*]
 [*]Medium: two small plants or one medium plant, uses 3 power, 100 in the shops.[/*]
 [*]Large: up to four plants, uses 6 power.[/*]
+[*]Grow Rack: 4 to 12 spaces, up to 15 power with every upgrade, 90 in the shops.[/*]
 [*]Every station makes plants grow 50% faster while powered.[/*]
 [/list]
 
@@ -37,9 +41,9 @@ When you change NewLook, a Large that's already placed only changes the next tim
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.24510. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.2.24806. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 or newer. Hydroponics Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.48.0 or newer. Hydroponics Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each station's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
 [/list]
 
@@ -65,10 +69,13 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 [line]
 [size=5]简体中文[/size]
 
-水培扩展为《Survival Log》新增小型和中型全光谱水培站，并给游戏里的全光谱水培站（大）换上与之相配的新模型。
+水培扩展为《Survival Log》新增小型和中型全光谱水培站，并给游戏里的全光谱水培站（大）换上与之相配的新模型。它还加入了立体种植架，一种可以用材料升级的种植设备。
 
 [size=5]主要功能[/size]
 [list]
+[*][b]立体种植架[/b]：一开始只有一层土床，4 个空位。点击它并选择「升级」就能改进，每次升级外观都会变化。[/*]
+[*][b]12 项升级[/b]：再加两层，共 12 个空位，可种三株大型植物。三种土壤，生长最多快 75%。还有生长灯、供暖、喷头、灭虫灯和除草机械臂。升级界面会显示每项的花费、你有多少材料和它带来的变化。[/*]
+[*][b]升级不会丢[/b]：打包或移动种植架会保留升级，拆除时返还一部分升级材料。多人游戏中只有房主能购买升级。[/*]
 [*][b]两种新水培站[/b]：全光谱水培站（小）可种一株小型植物，占用植物灯培育箱（小）的位置。全光谱水培站（中）可种两株小型植物或一株中型植物，占用植物灯培育箱（中）的位置。每种都有自己的模型和图标。[/*]
 [*][b]和大型的一样[/b]：通电时，全光谱植物灯让植物长得更快（默认快一半），还能保暖，并防止虫害、杂草和干旱，作物直到收获都无需照料。断电后灯会熄灭，这些效果也随之停止。[/*]
 [*][b]新的大型水培站[/b]：游戏里的全光谱水培站（大）换上与新水培站相配的模型和图标。一个设置就能换回原来的样子。[/*]
@@ -78,7 +85,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 [*][b]商店[/b]：灾难前，出售植物灯培育箱的花盆商店也会出售同尺寸的水培站。默认每家各有 2 台，小型 60，中型 100。[/*]
 [*][b]设置[/b]：小型和中型水培站的耗电、生长加速、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
 [*][b]可以染色[/b]：制作时可以选 8 种颜色中的任意一种，之后也能像其他家具一样再染色。橙色框架会变成所选颜色，水槽、钢件和水保持原样。[/*]
-[*][b]可以放心移除[/b]：游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的水培站包裹会变成植物灯培育箱包裹，不会丢失。然后存档、退出，再删除 HydroponicsExpanded.dll。[/*]
+[*][b]可以放心移除[/b]：游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的水培站包裹会变成植物灯培育箱包裹，立体种植架会变成全光谱水培站（大），升级会消失。然后存档、退出，再删除 HydroponicsExpanded.dll。[/*]
 [*][b]中英双语[/b]：所有名称和说明都有中文和英文。[/*]
 [/list]
 
@@ -87,6 +94,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 [*]小型：一株小型植物，耗电 2，商店价格 60。[/*]
 [*]中型：两株小型植物或一株中型植物，耗电 3，商店价格 100。[/*]
 [*]大型：最多四株植物，耗电 6。[/*]
+[*]立体种植架：4 到 12 个空位，全部升级后耗电 15，商店售价 90。[/*]
 [*]通电时，每种水培站都让植物生长快一半。[/*]
 [/list]
 
@@ -97,9 +105,9 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 
 [size=5]前置需求[/size]
 [list]
-[*]Survival Log 1.2.24510。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.2.24806。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
-[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.33.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
+[*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.48.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每种水培站的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]
 [/list]
 

@@ -10,7 +10,7 @@ namespace HydroponicsExpanded.Tests;
 /// </summary>
 public class HydroPotsTests
 {
-    private static readonly int[] Stations = StationRows.All.Select(kind => kind.Ids.Plant).ToArray();
+    private static readonly int[] Stations = StationRows.Stations.Select(kind => kind.Ids.Plant).ToArray();
 
     [Fact]
     public void The_stations_join_the_list_from_the_game()

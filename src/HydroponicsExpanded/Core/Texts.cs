@@ -3,7 +3,7 @@ using ExiledToolkit.Kit;
 namespace HydroponicsExpanded.Core;
 
 /// <summary>Every line the mod shows a player, in English and Chinese.</summary>
-public static class Texts
+public static partial class Texts
 {
     /// <summary>A station's package. {0} is the station's name.</summary>
     public static readonly Phrase Package = new("{0} Package", "{0}包裹");

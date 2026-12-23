@@ -68,7 +68,7 @@ internal static class UninstallPrep
         }
 
         if (packages + shops + bought + saved + recipes > 0)
-            Log($"Uninstall prep: {packages} station packages here and {saved} saved elsewhere turned into grow box packages, {shops} shop entries removed, {bought} purchase records moved to the grow boxes, {recipes} station recipes taken off the unlocked list. Save the game, then remove HydroponicsExpanded.dll.");
+            Log($"Uninstall prep: {packages} station and Grow Rack packages here and {saved} saved elsewhere turned into packages the normal game has, {shops} shop entries removed, {bought} purchase records moved to the normal game's furniture, {recipes} of the mod's recipes taken off the unlocked list. Save the game, then remove HydroponicsExpanded.dll.");
     }
 
     /// <summary>Takes the stations' recipes off the run's list of unlocked recipes, which a game without the mod does not know.</summary>

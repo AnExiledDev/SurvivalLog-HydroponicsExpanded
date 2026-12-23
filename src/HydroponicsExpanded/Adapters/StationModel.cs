@@ -59,7 +59,7 @@ internal static class StationModel
     private static readonly IReadOnlyDictionary<string, Numerics.Vector3> Movers = SeatSizes.Select(size => SeatsPrefix + size).Append(LightsName)
         .ToDictionary(name => name, _ => Numerics.Vector3.UnitY);
 
-    private static readonly Look[] Looks = StationRows.All.Select(kind => new Look(kind.Name, kind.ResName, kind.StockPrefab, kind.ModelFile))
+    private static readonly Look[] Looks = StationRows.Stations.Select(kind => new Look(kind.Name, kind.ResName, kind.StockPrefab, kind.ModelFile))
         .Append(new Look("Hydroponic Station (Large)", StationRows.LargeResName, StationRows.LargeStockPrefab, StationRows.LargeModelFile))
         .ToArray();
 

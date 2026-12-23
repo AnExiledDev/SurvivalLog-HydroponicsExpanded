@@ -58,7 +58,7 @@ public static class Dyes
     /// <summary>The dye a coloured package of any station is in, with that station, or null for any other item.</summary>
     public static (StationKind Kind, Dye Dye)? OfPackage(int item, IReadOnlyList<StationKind> kinds)
     {
-        foreach (var kind in kinds)
+        foreach (var kind in kinds.Where(kind => kind.StockDyedItem > 0))
         foreach (var dye in All)
             if (Ids(kind.Ids, dye).Item == item) return (kind, dye);
 

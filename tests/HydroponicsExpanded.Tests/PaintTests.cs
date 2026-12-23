@@ -11,7 +11,7 @@ public class PaintTests
 
     private static readonly IReadOnlyDictionary<string, System.Numerics.Vector3> Movers = new Dictionary<string, System.Numerics.Vector3> { ["Lights"] = System.Numerics.Vector3.UnitY };
 
-    private static string ModelFile(string size) => size == "Large" ? StationRows.LargeModelFile : StationRows.All.Single(k => k.Size == size).ModelFile;
+    private static string ModelFile(string size) => size == "Large" ? StationRows.LargeModelFile : StationRows.Stations.Single(k => k.Size == size).ModelFile;
 
     private static Model Load(string size) => Glb.Read(Asset(ModelFile(size)), Movers);
 

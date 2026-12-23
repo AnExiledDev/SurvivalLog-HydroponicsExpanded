@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.48.0 or newer.
+- New: the Grow Rack, a planter you upgrade with materials. It starts as one bed with 4 spaces and grows to three layers with 12. Pick Upgrade on a placed rack to open its upgrade screen.
+- Twelve upgrades: two more layers, three kinds of soil, two kinds of lights, two heaters, sprinklers, a pest lamp and a weeding arm. Each one changes how the rack looks.
+- New settings: `GrowRack` for its package, `GrowRackUpgrades` for what each upgrade costs and needs, and `GrowRackStats` for what each one does.
+- UninstallPrep also covers the Grow Rack. It becomes a Hydroponic Station (Large).
+- With Cheat Menu installed, a new test button gives every placed Grow Rack all its upgrades.
+
 ## 0.1.20
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.33.0 or newer.

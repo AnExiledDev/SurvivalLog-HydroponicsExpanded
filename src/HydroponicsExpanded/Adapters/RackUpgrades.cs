@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using ExiledToolkit;
+using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
+using ExiledToolkit.Upgrades;
+using GameCore.HotUpdate;
+using GameCore.HotUpdate.Battle.Logic;
+using HydroponicsExpanded.Core;
+
+namespace HydroponicsExpanded.Adapters;
+
+/// <summary>
+/// Joins the Grow Rack to the upgrade screen in Exiled's Toolkit, and brings the plant growing in a rack up to date when
+/// the rack gets an upgrade, since the game reads a planter's numbers only when something is planted or the power changes.
+/// </summary>
+internal static class RackUpgrades
+{
+    private const string IfMissed = "a Grow Rack with electric upgrades loses its soil's growth boost while the power is out";
+
+    private static readonly Dictionary<int, Config_FurniturePlant> Unpowered = new();
+    private static UpgradeSet? _set;
+    private static PatchKit? _hooks;
+
+    /// <summary>Writes the furniture and plant rows of a mix of upgrades.</summary>
+    public static Func<UpgradeLevels, bool> WriteRows { get; set; } = _ => false;
+
+    public static void Apply(PatchKit hooks)
+    {
+        _hooks = hooks;
+        hooks.Patch(typeof(RackUpgrades), typeof(PlantComponent), "CalcActualGrowthTime", prefix: nameof(UseSoilWithoutPower), consequence: IfMissed);
+    }
+
+    /// <summary>The Grow Rack as Exiled's Toolkit needs it, with today's costs.</summary>
+    public static UpgradeSet Set(RackSettings settings, IReadOnlyList<RackCost> costs) => _set = new UpgradeSet
+    {
+        Guid = Plugin.Guid,
+        Id = Rack.SetId,
+        Title = Texts.Rack.Name,
+        FirstFurnitureId = Rack.FirstRow,
+        FirstPlantId = Rack.FirstRow,
+        StockFurnitureId = Rack.Kind.Stock.Furniture,
+        StockPlantId = Rack.Kind.Stock.Plant,
+        Tracks = Rack.Tracks(settings, costs),
+        Level = () => GameSingleton.Existing<BattleLogicWorld>()?._ProficiencyManager?.GetLevel(ProficiencyType.Plant) ?? 0,
+        LevelText = Texts.Rack.Level,
+        Yours = Texts.Rack.Yours,
+        Stats = levels => Rack.Stats(levels, settings),
+        WriteRows = levels => WriteRows(levels),
+        Changed = Changed,
+        SavesAsStock = () => UninstallPrep.IsOn,
+    };
+
+    public static bool IsRack(int plantRow) => _set?.LevelsOf(plantRow) != null;
+
+    /// <summary>The rows for a rack without power are made again from the new numbers.</summary>
+    public static void ForgetUnpowered() => Unpowered.Clear();
+
+    /// <summary>Gives every placed rack all its upgrades for nothing.</summary>
+    public static string FinishAll()
+    {
+        var furnitures = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAllFurnitures();
+
+        if (furnitures == null || _set == null) return "load a save first";
+
+        var full = _set.With(_set.Tracks.Select(track => new KeyValuePair<string, int>(track.Id, track.Steps.Count)));
+        var racks = new List<long>();
+
+        for (var i = 0; i < furnitures.Count; i++)
+            if (furnitures[i] is { } furniture && _set.LevelsOf(furniture._AgentConfigId_k__BackingField) != null) racks.Add(furniture.InstanceId);
+
+        if (racks.Count == 0) return "there is no Grow Rack here";
+
+        return $"{racks.Count(id => FurnitureUpgrades.Give(id, full))} of {racks.Count} Grow Racks upgraded";
+    }
+
+    /// <summary>Brings the plant in a rack up to the rack's rows as they are now.</summary>
+    public static void Refresh(PlantComponent plant)
+    {
+        Regrow(plant);
+        plant.CheckEnvironmentAnomalies();
+    }
+
+    private static void Changed(long instanceId, UpgradeLevels before, UpgradeLevels after)
+    {
+        var agent = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(instanceId);
+
+        if (agent == null || AgentTools.GetAgentComponent<PlantComponent>(agent) is not { } plant) return;
+
+        plant._FurniturePlantConfigId_k__BackingField = after.PlantId;
+
+        // What the new part keeps away also goes from the plant there now.
+        if (IsNew(Rack.Water)) plant.ClearAnomaly(PlantAnomaly.Drought);
+        if (IsNew(Rack.Pests)) plant.ClearAnomaly(PlantAnomaly.Pest);
+        if (IsNew(Rack.Weeding)) plant.ClearAnomaly(PlantAnomaly.Weed);
+
+        Refresh(plant);
+
+        bool IsNew(string track) => before[track] == 0 && after[track] > 0;
+    }
+
+    /// <summary>
+    /// Works out the growth time again and moves the planting time, so the plant keeps the share of growth it has. The
+    /// game does the same when the power changes, but it skips a planter that needs no power.
+    /// </summary>
+    private static void Regrow(PlantComponent plant)
+    {
+        var before = plant._cachedActualGrowthTime;
+
+        if (plant.State != PlantState.Growing || before <= 0) return;
+
+        var config = GameSingleton.Existing<ConfigManager>();
+
+        if (config?._Config_Plant_Dict is not { } crops || config._Config_FurniturePlant_Dict is not { } rows) return;
+
+        var crop = plant.PlantConfigId;
+        var row = plant.FurniturePlantConfigId;
+
+        if (!crops.ContainsKey(crop) || !rows.ContainsKey(row)) return;
+
+        var after = plant.CalcActualGrowthTime(crops[crop], rows[row]);
+
+        if (after <= 0 || Math.Abs(after - before) < 0.01f) return;
+
+        var now = plant.GetCurrentTotalSeconds();
+        var stalled = plant._AnomalyStallStartSeconds_k__BackingField;
+
+        if (plant.HasPlantAnomaly() && stalled > 0) now = stalled;
+
+        plant._PlantStartTotalSeconds_k__BackingField = Rack.PlantedAt(plant._PlantStartTotalSeconds_k__BackingField, now, before, after);
+        plant._cachedActualGrowthTime = after;
+        plant.NotifyHudPlantAddOrUpdate();
+    }
+
+    /// <summary>
+    /// The game gives a planter that needs power no growth boost while it has none. Good soil works without power, so
+    /// a rack in the dark is counted with a row that holds only its soil.
+    /// </summary>
+    private static void UseSoilWithoutPower(PlantComponent __instance, ref Config_FurniturePlant __1)
+    {
+        try
+        {
+            if (__1 == null || !__1.NeedPower || _set?.LevelsOf(__1.ID) is not { } levels || levels[Rack.Soil] == 0 || __instance.IsOwnerPowered()) return;
+
+            if (!Unpowered.TryGetValue(__1.ID, out var soil))
+            {
+                soil = new Config_FurniturePlant();
+                RowFields.CopyAll(__1, soil);
+
+                foreach (var field in Rack.PlantRow(levels, CurrentSettings.Rack, isPowered: false).Fields)
+                    if (RowFields.Set(soil, field.Name, field.Value) is { } problem) throw new InvalidOperationException(problem);
+
+                Unpowered[__1.ID] = soil;
+            }
+
+            __1 = soil;
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("counting a Grow Rack's soil without power", ex);
+        }
+    }
+}

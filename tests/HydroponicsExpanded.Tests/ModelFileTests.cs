@@ -22,7 +22,7 @@ public class ModelFileTests
 
     private static Model Load(string size) => size switch { "Medium" => Medium, "Small" => Small, _ => Large };
 
-    private static string IconFile(string size) => size == "Large" ? StationRows.LargeIconFile : StationRows.All.Single(kind => kind.Size == size).IconFile;
+    private static string IconFile(string size) => size == "Large" ? StationRows.LargeIconFile : StationRows.Stations.Single(kind => kind.Size == size).IconFile;
 
     // The grow lights are a part of their own, so the mod can hang them under the game's Plant_Light switch and the
     // game turns them off with the power.

@@ -66,7 +66,7 @@ public class UnlocksTests
     private static int[] Due(int planting, params int[] unlocked) => Due(planting, 5, 3, 4, unlocked);
 
     private static int[] Due(int planting, int largeLevel, int smallLevel, int mediumLevel, params int[] unlocked) =>
-        Unlocks.RecipesDue(planting, (Large, largeLevel), new[] { (Small, smallLevel), (Medium, mediumLevel) }, unlocked).OrderBy(id => id).ToArray();
+        Unlocks.RecipesDue(planting, (Large, largeLevel), new[] { (Small, smallLevel, true), (Medium, mediumLevel, true) }, unlocked).OrderBy(id => id).ToArray();
 
     // Each station's recipe opens once Planting reaches its level, one size at a time.
     [Theory]
@@ -110,8 +110,18 @@ public class UnlocksTests
     public void By_default_no_planting_level_hands_out_the_large_stations_recipe()
     {
         // The Large is the game's station; its recipe stays the talent's until the player sets a level.
-        var due = Unlocks.RecipesDue(Unlocks.TopPlantingLevel, (StationRows.LargeRecipe, StationRows.LargeUnlockLevel), new (int, int)[0], new int[0]);
+        var due = Unlocks.RecipesDue(Unlocks.TopPlantingLevel, (StationRows.LargeRecipe, StationRows.LargeUnlockLevel), new (int, int, bool)[0], new int[0]);
 
         Assert.DoesNotContain(StationRows.LargeRecipe, due);
+    }
+
+    // The talent that hands out the Large Station's recipe brings the smaller stations with it, not the Grow Rack.
+    [Fact]
+    public void The_large_stations_recipe_does_not_bring_the_grow_rack()
+    {
+        var ours = new[] { (Small, 3, true), (Rack.Kind.Ids.Recipe, 1, false) };
+
+        Assert.Equal(new[] { Small }, Unlocks.RecipesDue(0, (Large, 5), ours, new[] { Large }));
+        Assert.Equal(new[] { Rack.Kind.Ids.Recipe }, Unlocks.RecipesDue(1, (Large, 5), ours, new int[0]));
     }
 }

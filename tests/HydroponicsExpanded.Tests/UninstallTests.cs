@@ -12,10 +12,10 @@ public class UninstallTests
     [InlineData("Medium", 60007, 14068)]
     public void EachStationBecomesTheGrowBoxOfItsSize(string size, int growBox, int growBoxPackage)
     {
-        var kind = StationRows.All.Single(kind => kind.Size == size);
+        var kind = StationRows.Stations.Single(kind => kind.Size == size);
 
-        Assert.Equal(growBox, Uninstall.StockFurniture(kind.Ids.Furniture, StationRows.All));
-        Assert.Equal(growBoxPackage, Uninstall.StockItem(kind.Ids.Item, StationRows.All));
+        Assert.Equal(growBox, Uninstall.StockFurniture(kind.Ids.Furniture, StationRows.Stations));
+        Assert.Equal(growBoxPackage, Uninstall.StockItem(kind.Ids.Item, StationRows.Stations));
     }
 
     [Theory]
@@ -25,8 +25,8 @@ public class UninstallTests
     [InlineData(0)]
     public void AnythingElseIsLeftAlone(int id)
     {
-        Assert.Null(Uninstall.StockItem(id, StationRows.All));
-        Assert.Null(Uninstall.StockFurniture(id, StationRows.All));
+        Assert.Null(Uninstall.StockItem(id, StationRows.Stations));
+        Assert.Null(Uninstall.StockFurniture(id, StationRows.Stations));
     }
 
     [Fact]
@@ -40,8 +40,15 @@ public class UninstallTests
             [StationRows.Small.Ids.Furniture] = 0,
         };
 
-        var moves = Uninstall.LedgerMoves(records, StationRows.All);
+        var moves = Uninstall.LedgerMoves(records, StationRows.Stations);
 
         Assert.Equal(new[] { (StationRows.Medium.Ids.Furniture, 60007, 2) }, moves);
+    }
+
+    [Fact]
+    public void A_grow_rack_package_becomes_a_large_stations()
+    {
+        Assert.Equal(14019, Uninstall.StockItem(Rack.Kind.Ids.Item, StationRows.All));
+        Assert.Equal(60009, Uninstall.StockFurniture(Rack.Kind.Ids.Furniture, StationRows.All));
     }
 }

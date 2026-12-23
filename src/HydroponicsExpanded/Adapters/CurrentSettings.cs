@@ -34,6 +34,9 @@ internal static class CurrentSettings
         _unlockLevels = next;
     }
 
+    /// <summary>What the Grow Rack's upgrades cost, need and do.</summary>
+    public static RackSettings Rack { get; set; } = RackSettings.Defaults;
+
     public static StationSettings Of(StationKind kind) => _current[IndexOf(kind)];
 
     public static void Set(StationKind kind, StationSettings settings)

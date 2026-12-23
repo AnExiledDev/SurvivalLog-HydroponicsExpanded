@@ -5,9 +5,9 @@ namespace HydroponicsExpanded.Tests;
 
 public class SaveTwinTests
 {
-    private static readonly IReadOnlyList<StationKind> Kinds = StationRows.All;
+    private static readonly IReadOnlyList<StationKind> Kinds = StationRows.Stations;
 
-    private static StationKind Kind(string size) => StationRows.All.Single(kind => kind.Size == size);
+    private static StationKind Kind(string size) => StationRows.Stations.Single(kind => kind.Size == size);
 
     private static SaveTwin.Fields Placed(StationKind kind) => new() { AgentConfigId = kind.Ids.Furniture, PlantFurnitureConfigId = kind.Ids.Plant };
 

@@ -18,7 +18,7 @@ public static class DevCheats
     private const string NotInGame = "load a save first";
 
     [DisplayName("Show stations\n查看水培站")]
-    [Description("Shows each hydroponic station as the game has it now: power, plant count, growth boost, price, whether its recipe is unlocked, and which model the Hydroponic Station (Large) uses.\n显示游戏当前记录的每种水培站：耗电、可种植数、生长加速、价格、配方是否已解锁，以及大型水培站用的是哪个模型。")]
+    [Description("Shows each hydroponic station and the Grow Rack as the game has it now: power, plant count, growth boost, price, whether its recipe is unlocked, and which model the Hydroponic Station (Large) uses.\n显示游戏当前记录的每种水培站和立体种植架：耗电、可种植数、生长加速、价格、配方是否已解锁，以及大型水培站用的是哪个模型。")]
     public static string ShowStations()
     {
         var config = GameSingleton.Existing<ConfigManager>();
@@ -55,8 +55,12 @@ public static class DevCheats
         return string.Join("\n", lines);
     }
 
+    [DisplayName("Finish every Grow Rack\n立体种植架全部升满")]
+    [Description("Gives every placed Grow Rack all its upgrades for free. Host only in multiplayer.\n免费为所有已放置的立体种植架装上全部升级。多人游戏中仅房主可用。")]
+    public static string FinishRacks() => RackUpgrades.FinishAll();
+
     [DisplayName("Unlock all recipes now\n立即解锁所有配方")]
-    [Description("Unlocks both stations' recipes at the workbench now, without reaching their Planting level or getting the Hydroponic Station (Large)'s recipe first.\n不必达到种植等级，也不必先获得大型水培站的配方，立即在工作台解锁两种水培站的配方。")]
+    [Description("Unlocks the recipes of both stations and the Grow Rack at the workbench now, whatever your Planting level.\n不论种植等级多少，立即在工作台解锁两种水培站和立体种植架的配方。")]
     public static string UnlockAllRecipes()
     {
         var tool = GameSingleton.Existing<BattleLogicWorld>()?._ToolTableManager;
@@ -78,6 +82,6 @@ public static class DevCheats
             added.Add(kind.Name);
         }
 
-        return added.Count == 0 ? "both recipes were already unlocked" : $"unlocked now: {string.Join(", ", added)}";
+        return added.Count == 0 ? "every recipe was already unlocked" : $"unlocked now: {string.Join(", ", added)}";
     }
 }

@@ -41,7 +41,7 @@ internal static class SavePatches
 
             var fields = Read(__0);
 
-            if (SaveTwin.ToStock(ref fields, StationRows.All)) Write(__0, fields);
+            if (SaveTwin.ToStock(ref fields, StationRows.Stations)) Write(__0, fields);
         }
         catch (Exception ex)
         {
@@ -84,7 +84,7 @@ internal static class SavePatches
 
                 var fields = Read(save);
 
-                if (SaveTwin.FromStock(ref fields, StationRows.All)) Write(save, fields);
+                if (SaveTwin.FromStock(ref fields, StationRows.Stations)) Write(save, fields);
             }
         }
         catch (Exception ex)

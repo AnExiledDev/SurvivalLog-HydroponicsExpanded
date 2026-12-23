@@ -13,7 +13,7 @@ public class StationChoicesTests
 
     private static int? NoStockRecipe(IReadOnlyList<int> materials) => null;
 
-    /// <summary>The settings in the order of StationRows.All (Small, Medium), each from its defaults with changes.</summary>
+    /// <summary>The settings in the order of StationRows.All (Small, Medium, Grow Rack), each from its defaults with changes.</summary>
     private static List<StationSettings> Settings(Func<StationKind, StationSettings, StationSettings>? change = null) =>
         StationRows.All.Select(kind => change == null ? kind.Defaults : change(kind, kind.Defaults)).ToList();
 

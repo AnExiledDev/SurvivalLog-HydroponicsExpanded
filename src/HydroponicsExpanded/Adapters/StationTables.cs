@@ -9,6 +9,7 @@ using Il2CppDictionary = Il2CppSystem.Collections.Generic;
 using Il2CppInts = Il2CppSystem.Collections.Generic.List<int>;
 using ExiledToolkit;
 using ExiledToolkit.Game;
+using ExiledToolkit.Upgrades;
 
 namespace HydroponicsExpanded.Adapters;
 
@@ -34,7 +35,9 @@ internal sealed class StationTables
     private readonly List<Reveal> _reveals = new();
     private HashSet<IntPtr> _ours = new();
     private IReadOnlyList<StationSettings>? _appliedSettings;
+    private RackSettings? _appliedRack;
     private bool? _appliedNewLook;
+    private RackRows? _rack;
     private LargeLook? _largeStock;
     private readonly WakeGate _gate = new(RetrySeconds);
     private double _nextRecipeAt;
@@ -42,6 +45,7 @@ internal sealed class StationTables
     public StationTables(Action<string> log)
     {
         _log = log;
+        RackUpgrades.WriteRows = WriteRack;
     }
 
     public void Tick(double now)
@@ -69,22 +73,24 @@ internal sealed class StationTables
         tables.Pointers(_seen, text);
 
         var settings = CurrentSettings.Current;
+        var rack = CurrentSettings.Rack;
         var isNewLook = CurrentSettings.NewLook;
 
         // A pass that finds everything as it left it is done until the next wake.
-        if (ReferenceEquals(settings, _appliedSettings) && isNewLook == _appliedNewLook && _seen.AsSpan().SequenceEqual(_applied))
+        if (ReferenceEquals(settings, _appliedSettings) && ReferenceEquals(rack, _appliedRack) && isNewLook == _appliedNewLook && _seen.AsSpan().SequenceEqual(_applied))
         {
             if (!isDyeableStale) _gate.Done();
 
             return;
         }
 
-        var isChange = _appliedSettings != null && !ReferenceEquals(settings, _appliedSettings);
+        var isChange = _appliedSettings != null && !(ReferenceEquals(settings, _appliedSettings) && ReferenceEquals(rack, _appliedRack));
 
         _seen.CopyTo(_applied, 0);
         _appliedSettings = settings;
+        _appliedRack = rack;
         _appliedNewLook = isNewLook;
-        Write(config, tables, text, settings);
+        Write(config, tables, text, settings, rack);
         Step("Large Station look", () => SetLargeLook(tables, isNewLook));
 
         // A plant growing in a station worked out its growth time when it was planted; a new growth boost reaches it now.
@@ -101,12 +107,21 @@ internal sealed class StationTables
 
         if (furnitures == null) return;
 
-        var plantRows = StationRows.All.Select(kind => kind.Ids.Plant).ToHashSet();
+        var plantRows = StationRows.Stations.Select(kind => kind.Ids.Plant).ToHashSet();
         var count = 0;
 
         for (var i = 0; i < furnitures.Count; i++)
         {
             if (furnitures[i] is not { } furniture || AgentTools.GetAgentComponent<PlantComponent>(furniture) is not { } plant) continue;
+
+            if (RackUpgrades.IsRack(plant.FurniturePlantConfigId))
+            {
+                RackUpgrades.Refresh(plant);
+                count++;
+
+                continue;
+            }
+
             if (!plantRows.Contains(plant.FurniturePlantConfigId)) continue;
 
             plant.RecalcGrowthTimeForPowerChange();
@@ -116,17 +131,9 @@ internal sealed class StationTables
         if (count > 0) _log($"{count} stations' plants brought up to the new growth boost");
     }
 
-    private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<StationSettings> settings)
+    private void Write(ConfigManager config, Tables tables, GameText text, IReadOnlyList<StationSettings> settings, RackSettings rack)
     {
-        var views = new Dictionary<Table, ITableView>
-        {
-            [Table.Item] = new TableView<Config_Item>(tables.Items!, () => new Config_Item()),
-            [Table.Furniture] = new TableView<Config_Furniture>(tables.Furniture!, () => new Config_Furniture()),
-            [Table.Plant] = new TableView<Config_FurniturePlant>(tables.Plants!, () => new Config_FurniturePlant()),
-            [Table.Recipe] = new TableView<Config_ProductionList>(tables.Recipes!, () => new Config_ProductionList()),
-            [Table.Action] = new TableView<Config_Action>(tables.Actions!, () => new Config_Action()),
-            [Table.Effect] = new TableView<Config_Effect>(tables.Effects!, () => new Config_Effect()),
-        };
+        var views = Views(tables);
 
         // Our rows from the last write, where they still are: a table loaded afresh has none of them.
         var before = _ours;
@@ -137,6 +144,12 @@ internal sealed class StationTables
         foreach (var ids in Dyes.All.Select(dye => Dyes.Ids(kind.Ids, dye)).Prepend(kind.Ids))
         foreach (var (table, id) in RowsOf(ids))
             views[table].Keep(id, before, _ours);
+
+        foreach (var levels in FurnitureUpgrades.RowsInUse(Rack.SetId))
+        {
+            views[Table.Furniture].Keep(levels.FurnitureId, before, _ours);
+            views[Table.Plant].Keep(levels.PlantId, before, _ours);
+        }
 
         var written = new List<(StationKind Kind, StationSettings Settings, int[] Materials)>();
         var items = tables.Items!;
@@ -153,7 +166,8 @@ internal sealed class StationTables
 
             if (returnsProblem != null) _log($"{kind.Name}: {returnsProblem.Log}, so taking it down gives back {wanted.ReturnPercent}% of its materials");
 
-            var plan = StationRows.Plan(kind, materials, wanted, back);
+            var planted = ReferenceEquals(kind, Rack.Kind) ? PlanRack(config, tables, rack, wanted, back) : null;
+            var plan = StationRows.Plan(kind, materials, wanted, back, planted);
             var problems = StationRows.Problems(plan, (table, id) => views[table].SlotAt(id, _ours), list => RecipeUsing(recipes, list));
 
             if (problems.Count > 0)
@@ -171,7 +185,10 @@ internal sealed class StationTables
 
             foreach (var reason in refused) _log($"{kind.Name} field not set: {reason}");
 
-            WriteDyed(kind, materials, views, recipes, text);
+            if (kind.StockDyedItem > 0) WriteDyed(kind, materials, views, recipes, text);
+
+            if (planted != null) Step("upgraded racks", WriteRacksInUse);
+
             written.Add((kind, wanted, materials));
         }
 
@@ -187,7 +204,7 @@ internal sealed class StationTables
         var kinds = written.Select(done => done.Kind).ToList();
 
         Step("shop lists", () => AddToShops(tables.Shops, written.Select(done => (done.Kind, done.Settings.ShopStock)).ToList()));
-        Step("Change Water name", () => AddToHydroPots(tables.Globals, kinds));
+        Step("Change Water name", () => AddToHydroPots(tables.Globals, kinds.Where(StationRows.Stations.Contains).ToList()));
         ShopStock.Restock(written.Select(done => (done.Kind.Ids.Furniture, done.Settings.ShopStock)).ToList());
         KeepReveals(recipes, kinds);
         RecipeTriggers.MarkDue();
@@ -198,6 +215,86 @@ internal sealed class StationTables
 
             _log($"{kind.Name} added: item {ids.Item}, furniture {ids.Furniture}, recipe {ids.Recipe}, plant row {ids.Plant}; power {wanted.PowerCost}, growth boost {wanted.GrowthBoost}, materials {MaterialText(materials)}, price {wanted.ShopPrice}, stock {wanted.ShopStock}");
         }
+    }
+
+    private static Dictionary<Table, ITableView> Views(Tables tables) => new()
+    {
+        [Table.Item] = new TableView<Config_Item>(tables.Items!, () => new Config_Item()),
+        [Table.Furniture] = new TableView<Config_Furniture>(tables.Furniture!, () => new Config_Furniture()),
+        [Table.Plant] = new TableView<Config_FurniturePlant>(tables.Plants!, () => new Config_FurniturePlant()),
+        [Table.Recipe] = new TableView<Config_ProductionList>(tables.Recipes!, () => new Config_ProductionList()),
+        [Table.Action] = new TableView<Config_Action>(tables.Actions!, () => new Config_Action()),
+        [Table.Effect] = new TableView<Config_Effect>(tables.Effects!, () => new Config_Effect()),
+    };
+
+    /// <summary>What the Grow Rack's rows are made from, kept for the mixes of upgrades that turn up later.</summary>
+    private sealed record RackRows(RackSettings Settings, IReadOnlyList<RackCost> Costs, int Price, int[] Back, int Percent, int[] Buttons, int? UpgradeButton);
+
+    /// <summary>Hands the rack's upgrades to Exiled's Toolkit and returns the rows of a rack with none.</summary>
+    private IReadOnlyList<RowPlan> PlanRack(ConfigManager config, Tables tables, RackSettings settings, StationSettings wanted, int[] back)
+    {
+        var costs = RackCost.All(settings, tables.Items!.ContainsKey);
+
+        for (var i = 0; i < costs.Count; i++)
+            if (costs[i].Problem is { } problem) _log($"Grow Rack upgrade {Rack.Steps[i].Name.En}: {problem.Log}, so it keeps its default materials");
+
+        var set = RackUpgrades.Set(settings, costs);
+        var hasButton = FurnitureUpgrades.Register(set) && FurnitureUpgrades.WriteButton(config);
+
+        if (!hasButton) _log("the Upgrade button could not be added, so Grow Racks cannot be upgraded");
+
+        var stock = tables.Furniture!;
+        var buttons = stock.ContainsKey(Rack.Kind.Stock.Furniture) ? ToArray(stock[Rack.Kind.Stock.Furniture].FurnitureFunc) : Array.Empty<int>();
+
+        _rack = new RackRows(settings, costs, wanted.ShopPrice, back, wanted.ReturnPercent, buttons, hasButton ? FurnitureUpgrades.ButtonId : null);
+        RackUpgrades.ForgetUnpowered();
+
+        return RackPlan(set.Base);
+    }
+
+    private IReadOnlyList<RowPlan> RackPlan(UpgradeLevels levels) =>
+        Rack.Rows(levels, _rack!.Settings, _rack.Costs, _rack.Price, _rack.Back, _rack.Percent, _rack.Buttons, _rack.UpgradeButton);
+
+    /// <summary>Writes the rows again for every mix of upgrades the save has.</summary>
+    private void WriteRacksInUse()
+    {
+        foreach (var levels in FurnitureUpgrades.RowsInUse(Rack.SetId).Skip(1))
+            if (!WriteRack(levels)) _log($"the rows of a Grow Rack with {levels} could not be written");
+    }
+
+    /// <summary>Writes the furniture and plant rows of one mix of upgrades. False when it could not.</summary>
+    private bool WriteRack(UpgradeLevels levels)
+    {
+        var config = GameSingleton.Existing<ConfigManager>();
+
+        if (_rack == null || config == null) return false;
+
+        var tables = new Tables(config);
+
+        if (!tables.HasRows) return false;
+
+        var views = Views(tables);
+        var plan = RackPlan(levels);
+
+        foreach (var row in plan)
+        {
+            var problem = views[row.Table].SlotAt(row.CopyFrom, _ours) == Slot.Empty ? $"the game has no row {row.CopyFrom} to copy"
+                : views[row.Table].SlotAt(row.Id, _ours) == Slot.Stock ? $"row {row.Id} belongs to something else"
+                : null;
+
+            if (problem == null) continue;
+
+            _log($"cannot add a Grow Rack with {levels}: {row.Table}, {problem}");
+
+            return false;
+        }
+
+        // The plant row goes in first, so a furniture row never points at one that is not there.
+        foreach (var row in plan.OrderBy(row => row.Table == Table.Furniture))
+        foreach (var reason in views[row.Table].Write(row, _ours))
+            _log($"Grow Rack field not set: {reason}");
+
+        return true;
     }
 
     /// <summary>
@@ -244,7 +341,7 @@ internal sealed class StationTables
 
         var stale = false;
 
-        foreach (var kind in StationRows.All)
+        foreach (var kind in StationRows.Stations)
             if (names.Contains(kind.StockPrefab) && !names.Contains(kind.ResName)) stale |= names.Add(kind.ResName);
 
         if (names.Contains(StationRows.LargeStockPrefab) && !names.Contains(StationRows.LargeResName)) stale |= names.Add(StationRows.LargeResName);
@@ -254,7 +351,7 @@ internal sealed class StationTables
         var furniture = config._Config_Furniture_Dict;
 
         if (ids != null && furniture != null && config._dyeableSourceDict?.Pointer == furniture.Pointer)
-            foreach (var kind in StationRows.All)
+            foreach (var kind in StationRows.Stations)
                 if (furniture.ContainsKey(kind.Ids.Furniture) && !ids.Contains(kind.Ids.Furniture)) stale = true;
 
         if (!stale) return false;
@@ -411,7 +508,7 @@ internal sealed class StationTables
                 for (var i = 0; i < list.Count; i++) unlocked.Add(list[i]);
 
             var planting = skills.GetLevel(ProficiencyType.Plant);
-            var ours = _reveals.Select(reveal => (reveal.Kind.Ids.Recipe, CurrentSettings.UnlockLevelOf(reveal.Kind))).ToList();
+            var ours = _reveals.Select(reveal => (reveal.Kind.Ids.Recipe, CurrentSettings.UnlockLevelOf(reveal.Kind), StationRows.Stations.Contains(reveal.Kind))).ToList();
             var due = Unlocks.RecipesDue(planting, (StationRows.LargeRecipe, CurrentSettings.LargeUnlockLevel), ours, unlocked);
 
             if (due.Count > 0)

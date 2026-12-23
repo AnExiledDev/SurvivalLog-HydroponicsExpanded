@@ -5,7 +5,7 @@ namespace HydroponicsExpanded.Tests;
 
 public class StationRowsTests
 {
-    private static StationKind Kind(string size) => StationRows.All.Single(kind => kind.Size == size);
+    private static StationKind Kind(string size) => StationRows.Stations.Single(kind => kind.Size == size);
 
     private static StationPlan Plan(StationKind kind) => StationRows.Plan(kind, MaterialList.Standard(kind.Defaults.Materials), kind.Defaults);
 
@@ -108,7 +108,7 @@ public class StationRowsTests
     [Fact]
     public void NoDefaultRecipeIsFiledUnderAnotherOnesKey()
     {
-        var keys = StationRows.All.Select(kind => StationRows.MaterialKey(MaterialList.Standard(kind.Defaults.Materials))).Append(StationRows.MaterialKey(LargeMaterials)).ToList();
+        var keys = StationRows.Stations.Select(kind => StationRows.MaterialKey(MaterialList.Standard(kind.Defaults.Materials))).Append(StationRows.MaterialKey(LargeMaterials)).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }
@@ -116,7 +116,7 @@ public class StationRowsTests
     [Fact]
     public void NoTwoStationsShareAnIdInAnyTable()
     {
-        var rows = StationRows.All.SelectMany(kind => Plan(kind).Rows).Select(row => (row.Table, row.Id)).ToList();
+        var rows = StationRows.Stations.SelectMany(kind => Plan(kind).Rows).Select(row => (row.Table, row.Id)).ToList();
 
         Assert.Equal(rows.Count, rows.Distinct().Count());
     }
@@ -151,7 +151,7 @@ public class StationRowsTests
     [Fact]
     public void NoTextKeyIsUsedTwice()
     {
-        var keys = StationRows.All.SelectMany(kind => kind.Lines).Select(text => text.Key).ToList();
+        var keys = StationRows.Stations.SelectMany(kind => kind.Lines).Select(text => text.Key).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }

@@ -26,7 +26,7 @@ public sealed record StationKind
     /// <summary>The English name, for the log.</summary>
     public string Name => Title.En;
 
-    /// <summary>"Small" or "Medium": the middle of each text key, HydroponicsExpanded_Small_Name.</summary>
+    /// <summary>"Small", "Medium" or "GrowRack": the middle of each text key, HydroponicsExpanded_Small_Name.</summary>
     public string Size { get; init; } = "";
 
     public RowIds Ids { get; init; } = new(0, 0, 0, 0, 0, 0);
@@ -37,7 +37,7 @@ public sealed record StationKind
     /// </summary>
     public RowIds Stock { get; init; } = new(0, 0, 0, 0, 0, 0);
 
-    /// <summary>The grow box's first coloured package (the Sage Green one); the other seven follow it, a dye slot each.</summary>
+    /// <summary>The grow box's first coloured package (the Sage Green one); the other seven follow it, a dye slot each. 0 for the Grow Rack, which comes in one colour.</summary>
     public int StockDyedItem { get; init; }
 
     /// <summary>The prefab name the furniture row gives. The game has no such prefab: the mod builds it.</summary>
@@ -70,8 +70,8 @@ public sealed record StationKind
 
     public string Key(string part) => $"HydroponicsExpanded_{Size}_{part}";
 
-    /// <summary>Its section of the settings, SmallStation or MediumStation.</summary>
-    public string Section => Size + "Station";
+    /// <summary>Its section of the settings, SmallStation, MediumStation or GrowRack.</summary>
+    public string Section { get; init; } = "";
 
     /// <summary>The names and descriptions its rows point at, under their text keys.</summary>
     public IReadOnlyList<Text> Lines

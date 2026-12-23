@@ -14,7 +14,7 @@ public class DyesTests
     [Fact]
     public void EachColourRecipeIsThePlainMaterialsPlusItsOneDye()
     {
-        foreach (var kind in StationRows.All)
+        foreach (var kind in StationRows.Stations)
         foreach (var dye in Dyes.All)
         {
             var recipe = Fields(Dyes.Rows(kind, dye, Materials).Single(row => row.Table == Table.Recipe));
@@ -27,7 +27,7 @@ public class DyesTests
     [Fact]
     public void EachColourPackageUnpacksIntoThePlainStationThroughItsOwnAction()
     {
-        foreach (var kind in StationRows.All)
+        foreach (var kind in StationRows.Stations)
         foreach (var dye in Dyes.All)
         {
             var ids = Dyes.Ids(kind.Ids, dye);
@@ -45,8 +45,8 @@ public class DyesTests
     [Fact]
     public void NoTwoRowsShareAnIdAndNoneTakesAPlainStationsId()
     {
-        var plain = StationRows.All.SelectMany(kind => new[] { (Table.Item, kind.Ids.Item), (Table.Recipe, kind.Ids.Recipe), (Table.Action, kind.Ids.Action), (Table.Effect, kind.Ids.Effect) });
-        var dyed = StationRows.All.SelectMany(kind => Dyes.All.SelectMany(dye => Dyes.Rows(kind, dye, Materials).Select(row => (row.Table, row.Id)))).ToList();
+        var plain = StationRows.Stations.SelectMany(kind => new[] { (Table.Item, kind.Ids.Item), (Table.Recipe, kind.Ids.Recipe), (Table.Action, kind.Ids.Action), (Table.Effect, kind.Ids.Effect) });
+        var dyed = StationRows.Stations.SelectMany(kind => Dyes.All.SelectMany(dye => Dyes.Rows(kind, dye, Materials).Select(row => (row.Table, row.Id)))).ToList();
 
         Assert.Equal(dyed.Count, dyed.Distinct().Count());
         Assert.Empty(dyed.Intersect(plain));
@@ -81,15 +81,15 @@ public class DyesTests
     {
         var ids = Dyes.Ids(StationRows.Medium.Ids, Dyes.All[4]);
 
-        Assert.Equal((StationRows.Medium, Dyes.All[4]), Dyes.OfPackage(ids.Item, StationRows.All));
-        Assert.Null(Dyes.OfPackage(StationRows.Medium.Ids.Item, StationRows.All));
+        Assert.Equal((StationRows.Medium, Dyes.All[4]), Dyes.OfPackage(ids.Item, StationRows.Stations));
+        Assert.Null(Dyes.OfPackage(StationRows.Medium.Ids.Item, StationRows.Stations));
     }
 
     [Fact]
     public void UninstallTurnsAColourPackageIntoTheGrowBoxPackageOfThatColour()
     {
-        Assert.Equal(14454, Uninstall.StockItem(Dyes.Ids(StationRows.Small.Ids, Dyes.All[0]).Item, StationRows.All));
-        Assert.Equal(14469, Uninstall.StockItem(Dyes.Ids(StationRows.Medium.Ids, Dyes.All[7]).Item, StationRows.All));
+        Assert.Equal(14454, Uninstall.StockItem(Dyes.Ids(StationRows.Small.Ids, Dyes.All[0]).Item, StationRows.Stations));
+        Assert.Equal(14469, Uninstall.StockItem(Dyes.Ids(StationRows.Medium.Ids, Dyes.All[7]).Item, StationRows.Stations));
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public class DyesTests
     [Fact]
     public void NoStationsDefaultMaterialsHoldADye()
     {
-        foreach (var kind in StationRows.All) Assert.DoesNotContain(MaterialList.Standard(kind.Defaults.Materials), Dyes.IsDye);
+        foreach (var kind in StationRows.Stations) Assert.DoesNotContain(MaterialList.Standard(kind.Defaults.Materials), Dyes.IsDye);
     }
 
     // The coloured icon is the plain one put through the dye shader: the orange frame takes the dye, and the rest of
@@ -114,7 +114,7 @@ public class DyesTests
     [InlineData("Medium")]
     public void AColourIconRecoloursOnlyThePaint(string size)
     {
-        var kind = StationRows.All.Single(kind => kind.Size == size);
+        var kind = StationRows.Stations.Single(kind => kind.Size == size);
         var plain = Png.Decode(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "assets", kind.IconFile)));
         var mask = Paint.Mask(plain).Rgba;
         var blue = Paint.DyedIcons(plain, new[] { Dyes.All[3].Colour }).Single();

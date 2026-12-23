@@ -57,19 +57,20 @@ public static class Unlocks
     /// The station recipes a run should be able to craft and cannot yet, from its Planting level and the recipes it
     /// can already craft. The Large Station's comes at its own level. The Small's and the Medium's come at theirs, or
     /// with the Large Station's however the run got that one: the Hydroponic Cultivation talent unlocks only the Large.
-    /// A level of 0 means the level never unlocks that station.
+    /// The Grow Rack's comes at its own level only.
+    /// A level of 0 means the level never unlocks that one.
     /// </summary>
     /// <param name="large">The Large Station's recipe and the Planting level that unlocks it.</param>
-    /// <param name="ours">The mod's stations' recipes and the level that unlocks each.</param>
-    public static IReadOnlyList<int> RecipesDue(int planting, (int Recipe, int Level) large, IReadOnlyList<(int Recipe, int Level)> ours, IReadOnlyCollection<int> unlocked)
+    /// <param name="ours">The mod's recipes, the level that unlocks each, and whether it also comes with the Large Station's.</param>
+    public static IReadOnlyList<int> RecipesDue(int planting, (int Recipe, int Level) large, IReadOnlyList<(int Recipe, int Level, bool WithLarge)> ours, IReadOnlyCollection<int> unlocked)
     {
         var due = new List<int>();
         var hasLarge = unlocked.Contains(large.Recipe) || Reached(planting, large.Level);
 
         if (hasLarge && !unlocked.Contains(large.Recipe)) due.Add(large.Recipe);
 
-        foreach (var (recipe, level) in ours)
-            if (!unlocked.Contains(recipe) && !due.Contains(recipe) && (hasLarge || Reached(planting, level))) due.Add(recipe);
+        foreach (var (recipe, level, withLarge) in ours)
+            if (!unlocked.Contains(recipe) && !due.Contains(recipe) && ((withLarge && hasLarge) || Reached(planting, level))) due.Add(recipe);
 
         return due;
     }

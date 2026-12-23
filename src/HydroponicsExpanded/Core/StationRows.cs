@@ -45,7 +45,7 @@ public enum Slot
 }
 
 /// <summary>
-/// The two stations and the table rows that make each one: the recipe, the package it crafts, the unpack action and its
+/// The stations and the table rows that make each one: the recipe, the package it crafts, the unpack action and its
 /// effect, the furniture, and its plant row. The package, action, effect and furniture are copies of the grow box of the
 /// same size (so it fits the same spots and installs the same way); the recipe and the plant row are copies of the Large
 /// Station's, the plant row with the grow box's plant count.
@@ -81,6 +81,7 @@ public static class StationRows
         Title = Texts.Small.Name,
         Description = Texts.Small.Description,
         Size = "Small",
+        Section = "SmallStation",
         // Far above the game's ids (1.1.20151: item 70152, furniture 90291, recipe 1703, plant row 21), and clear of
         // Wind Power's 910000 range.
         Ids = new RowIds(Item: 920001, Furniture: 920001, Plant: 921, Recipe: 9201, Action: 100920001, Effect: 100920001),
@@ -104,6 +105,7 @@ public static class StationRows
         Title = Texts.Medium.Name,
         Description = Texts.Medium.Description,
         Size = "Medium",
+        Section = "MediumStation",
         Ids = new RowIds(Item: 920002, Furniture: 920002, Plant: 922, Recipe: 9202, Action: 100920002, Effect: 100920002),
         Stock = new RowIds(Item: 14068, Furniture: 60007, Plant: 18, Recipe: LargeRecipe, Action: 100014068, Effect: 100014068),
         ResName = "Mod_Hydroponic_M",
@@ -120,7 +122,11 @@ public static class StationRows
         Defaults = new StationSettings(PowerCost: 3, GrowthBoost: 0.5f, Materials: "20102:1, 20104:1, 20210:2, 20361:1", ShopPrice: 100, ShopStock: 2),
     };
 
-    public static readonly IReadOnlyList<StationKind> All = new[] { Small, Medium };
+    /// <summary>The two hydroponic stations. They come in the game's dye colours, are saved as grow boxes and unlock along with the Large one.</summary>
+    public static readonly IReadOnlyList<StationKind> Stations = new[] { Small, Medium };
+
+    /// <summary>Everything the mod adds to craft and buy: the stations and the Grow Rack.</summary>
+    public static readonly IReadOnlyList<StationKind> All = new[] { Small, Medium, Rack.Kind };
 
     /// <summary>The key the game files a recipe under: its materials, sorted.</summary>
     public static string MaterialKey(IEnumerable<int> materials) => string.Join(",", materials.OrderBy(id => id));
@@ -128,7 +134,8 @@ public static class StationRows
     /// <param name="materials">The recipe's materials, each id once per piece.</param>
     /// <param name="settings">The power, growth boost and price to write.</param>
     /// <param name="givenBack">What taking it down gives back; when left out, the settings' Return percent share of the materials.</param>
-    public static StationPlan Plan(StationKind kind, IReadOnlyList<int> materials, StationSettings settings, IReadOnlyList<int>? givenBack = null)
+    /// <param name="planted">The furniture and plant rows, for the Grow Rack, whose upgrades set them.</param>
+    public static StationPlan Plan(StationKind kind, IReadOnlyList<int> materials, StationSettings settings, IReadOnlyList<int>? givenBack = null, IReadOnlyList<RowPlan>? planted = null)
     {
         var ids = kind.Ids;
         var package = kind.Key("Package");
@@ -201,7 +208,7 @@ public static class StationRows
             }),
         };
 
-        return new StationPlan(rows, lines);
+        return new StationPlan(planted == null ? rows : rows.Where(row => row.Table is not (Table.Furniture or Table.Plant)).Concat(planted).ToArray(), lines);
     }
 
     /// <summary>

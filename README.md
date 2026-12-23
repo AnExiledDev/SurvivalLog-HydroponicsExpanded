@@ -1,6 +1,6 @@
 # Hydroponics Expanded
 
-Adds a Small and a Medium Hydroponic Station to Survival Log, and gives the game's Hydroponic Station (Large) a new look to match them.
+Adds a Small and a Medium Hydroponic Station to Survival Log, and gives the game's Hydroponic Station (Large) a new look to match them. It also adds the Grow Rack, a planter you upgrade layer by layer.
 
 - **Hydroponic Station (Small)**: one small plant. It fits the Plant Grow Box (Small)'s spot.
 - **Hydroponic Station (Medium)**: two small plants or one medium plant. It fits the Plant Grow Box (Medium)'s spot.
@@ -9,6 +9,23 @@ Adds a Small and a Medium Hydroponic Station to Survival Log, and gives the game
 The stations work like the Large one. While powered, their full-spectrum grow lights make plants grow faster (50% by default), keep them warm, and keep pests, weeds and dryness away, so crops need no care until harvest. Without power the grow lights go out and the plants get none of that. Each station has its own model and icon. You can craft one in any of the game's 8 colours, or dye it later like other furniture. The orange frame takes the colour, and the tubs, steel and water stay as they are.
 
 Each station's pots change with what is planted: a pot in every bay for small plants, one big pot over two bays for a medium plant, and one over all four for a large plant such as corn or watermelon, so the crop grows in the middle of its pot instead of over the bay walls. The grow lights hang high enough for the tallest crop each station takes, so the Large stands about 3.2 m tall.
+
+## The Grow Rack
+
+The Grow Rack starts as one plain bed of soil with 4 spaces, the same room as the Hydroponic Station (Large). Click it and pick Upgrade to improve it with materials. Every upgrade adds something you can see on the rack.
+
+- **Layers**: a second and a third bed, 4 spaces each. A full rack has 12 spaces, enough for three large plants.
+- **Soil**: Compost (20% faster), Rich soil (40%), then a Nutrient column (75%). Soil works without power.
+- **Lights**: Light bars, then LED panels bright enough for any plant.
+- **Heat**: a Fan heater, then Heated beds.
+- **Sprinklers** water the plants, a **Pest lamp** keeps pests away, and a **Weeding arm** pulls the weeds.
+
+Each upgrade needs a Planting level and takes its materials when you buy it. The upgrade screen shows what you have, what is still locked and why, and how the rack's numbers change. All upgrades together draw 15 power. Lights, heat, sprinklers, the lamp and the arm stop while the power is out.
+
+- One rack holds one kind of plant at a time, like the game's other planters. You can upgrade while something grows, and the crop keeps the growth it has. New layers get plants the next time you plant.
+- Packing or moving a rack keeps its upgrades. Taking it down gives back the `ReturnPercent` share of the rack and of every upgrade on it.
+- The recipe unlocks at Planting level 1 and takes 8 Wooden Plank, 4 Iron Rod and 2 Wire. Three of the flowerpot shops sell it for 90 before the disaster.
+- In multiplayer, only the host can buy upgrades. Everyone sees them.
 
 ## Getting them
 
@@ -32,23 +49,23 @@ Settings live in `BepInEx\config\com.dev.survivallog.hydroponicsexpanded.cfg`, c
 
 ## Save safety
 
-The game saves each station as the grow box of its size, and the mod turns it back into a station when the save loads. Without the mod, your stations become grow boxes and the save still loads. The Large is a station the game already has, so nothing changes for it.
+The game saves each station as the grow box of its size, and the mod turns it back into a station when the save loads. Without the mod, your stations become grow boxes and the save still loads. A Grow Rack is saved as a Hydroponic Station (Large), so it becomes one without the mod. The Large is a station the game already has, so nothing changes for it.
 
 ## Uninstall
 
 A station package in a bag or in storage would be lost without the mod, so do this first:
 
 1. Turn on `UninstallPrep` (on the Mods screen, or in the config file while the game is closed).
-2. Load your save. Every station package, wherever it is, becomes the grow box package of the same size, and the shops stop selling stations. `BepInEx\LogOutput.log` says what was changed.
+2. Load your save. Every station package, wherever it is, becomes the grow box package of the same size, a Grow Rack Package becomes a Hydroponic Station (Large) Package, and the shops stop selling them. Grow Racks lose their upgrades and are saved as Hydroponic Stations (Large). `BepInEx\LogOutput.log` says what was changed.
 3. Save the game. Do steps 2 and 3 for each save you want to keep, then quit.
 
 Then delete `HydroponicsExpanded.dll` from the `BepInEx\plugins` folder. To remove its settings too, also delete `com.dev.survivallog.hydroponicsexpanded.cfg` from `BepInEx\config`.
 
 ## Requirements
 
-- Survival Log 1.2.24330.
+- Survival Log 1.2.24806.
 - BepInEx for Survival Log.
-- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.33.0 or newer. Hydroponics Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
+- [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.48.0 or newer. Hydroponics Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each station's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.
 
 ## Install

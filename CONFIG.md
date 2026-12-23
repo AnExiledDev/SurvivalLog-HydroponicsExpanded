@@ -23,6 +23,59 @@ Each station has its own section, `[SmallStation]` and `[MediumStation]`, with t
 | `NewLook` | `true` | Gives the game's Hydroponic Station (Large) the new model and icon that match the Small and Medium. Turn it off to keep its old look. A change shows on stations you place or load after it, so load the save again to see it on stations already placed. |
 | `UnlockLevel` | `0` | The Planting level that unlocks the Hydroponic Station (Large)'s recipe, which also unlocks the Small and Medium ones. At `0`, the default, only the game's Hydroponic Cultivation talent unlocks it. A save already at this level gets the recipe when it loads. Any value from `0` to `5`. |
 
+## GrowRack
+
+The Grow Rack's package. Its power and growth come from its upgrades, in the two sections below.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `Materials` | `20106:8, 20361:4, 20104:2` | What crafting a Grow Rack Package takes: 8 Wooden Plank, 4 Iron Rod and 2 Wire. Written and checked like a station's `Materials`. |
+| `Returns` | blank | What a Grow Rack gives back when you take it down. Left blank, it gives back the share of its materials set by `ReturnPercent`. `none` gives nothing back for the rack itself. Its upgrades always give back the `ReturnPercent` share of what they cost, on top of this. |
+| `ShopPrice` | `90` | What the flowerpot shops ask for a Grow Rack before the disaster. Any value from `0` to `9999`. |
+| `ShopStock` | `2` | How many Grow Racks each of those shops has for sale before the disaster. `0` takes them off the shelves. Any value from `0` to `20`. |
+| `UnlockLevel` | `1` | The Planting level that unlocks the recipe. At `0` it never unlocks, so racks only come from the shops. Any value from `0` to `5`. |
+
+## GrowRackUpgrades
+
+What each upgrade costs and the Planting level it needs. `none` makes an upgrade free, and level `0` needs no level. A list the game cannot use falls back to the default.
+
+| Upgrade | Cost setting | Default cost | Level setting | Default level |
+| --- | --- | --- | --- | --- |
+| Second layer | `SecondLayerMaterials` | `20106:6, 20361:4, 20360:3` (6 Wooden Plank, 4 Iron Rod, 3 Fine Sheet Metal) | `SecondLayerLevel` | `2` |
+| Third layer | `ThirdLayerMaterials` | `20106:8, 20361:6, 20373:4` (8 Wooden Plank, 6 Iron Rod, 4 Stainless Steel Plate) | `ThirdLayerLevel` | `4` |
+| Compost | `CompostMaterials` | `15501:10, 20005:6` (10 Basic Organic Fertilizer, 6 Wood Chips) | `CompostLevel` | `1` |
+| Rich soil | `RichSoilMaterials` | `15502:10, 20102:2, 20302:2` (10 Compound Organic Fertilizer, 2 Container, 2 Repair Parts) | `RichSoilLevel` | `3` |
+| Nutrient column | `NutrientColumnMaterials` | `15503:15, 20374:4, 20102:2, 20210:3` (15 Premium Organic Fertilizer, 4 Acrylic Sheet, 2 Container, 3 Electronic Components) | `NutrientColumnLevel` | `5` |
+| Light bars | `LightBarsMaterials` | `20210:2, 20372:2, 20312:2` (2 Electronic Components, 2 Electrical Wire, 2 Tempered Glass) | `LightBarsLevel` | `2` |
+| LED panels | `LedPanelsMaterials` | `20384:1, 20371:2, 20372:4` (1 Spotlight Array, 2 Integrated Circuit, 4 Electrical Wire) | `LedPanelsLevel` | `4` |
+| Pump and sprinklers | `SprinklersMaterials` | `20102:2, 20360:4, 20302:3, 20372:2` (2 Container, 4 Fine Sheet Metal, 3 Repair Parts, 2 Electrical Wire) | `SprinklersLevel` | `2` |
+| Fan heater | `FanHeaterMaterials` | `20360:4, 20210:2, 20372:2` (4 Fine Sheet Metal, 2 Electronic Components, 2 Electrical Wire) | `FanHeaterLevel` | `3` |
+| Heated beds | `HeatedBedsMaterials` | `20373:4, 20361:4, 20380:1` (4 Stainless Steel Plate, 4 Iron Rod, 1 High-Voltage Transformer) | `HeatedBedsLevel` | `5` |
+| Pest lamp | `PestLampMaterials` | `20210:1, 20374:1, 20372:1` (1 Electronic Components, 1 Acrylic Sheet, 1 Electrical Wire) | `PestLampLevel` | `2` |
+| Weeding arm | `WeedingArmMaterials` | `20381:1, 20371:1, 20362:4, 20372:2` (1 Heavy-Duty Motor, 1 Integrated Circuit, 4 Iron Parts, 2 Electrical Wire) | `WeedingArmLevel` | `4` |
+
+## GrowRackStats
+
+What the upgrades do and how much power they draw. Placed racks change at once.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `CompostGrowth` | `0.2` | How much faster plants grow with Compost: `0.2` is 20% faster. Works without power. Any value from `0` to `5`. |
+| `RichSoilGrowth` | `0.4` | The same for Rich soil. Works without power. |
+| `NutrientColumnGrowth` | `0.75` | The same for the Nutrient column. Without power it drops to what Rich soil gives. |
+| `LightBarsLight` | `1` | How much light the Light bars give while the rack has power. No plant needs more than 2. Any value from `0` to `3`. |
+| `LedPanelsLight` | `2` | The same for the LED panels. |
+| `FanHeaterHeat` | `1` | How much heat the Fan heater gives while the rack has power. No plant needs more than 3. Any value from `0` to `3`. |
+| `HeatedBedsHeat` | `2` | The same for the Heated beds. |
+| `LightBarsPower` | `1` | Power the Light bars draw for each layer. Any value from `0` to `50`, like the settings below. |
+| `LedPanelsPower` | `2` | Power the LED panels draw for each layer. |
+| `FanHeaterPower` | `2` | Power the Fan heater draws. |
+| `HeatedBedsPower` | `4` | Power the Fan heater and the Heated beds draw together. |
+| `SprinklersPower` | `1` | Power the Sprinklers draw. |
+| `PestLampPower` | `1` | Power the Pest lamp draws. |
+| `WeedingArmPower` | `2` | Power the Weeding arm draws. |
+| `NutrientColumnPower` | `1` | Power the Nutrient column draws. |
+
 ## Dismantle
 
 | Setting | Default | What it does |
@@ -33,4 +86,4 @@ Each station has its own section, `[SmallStation]` and `[MediumStation]`, with t
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `UninstallPrep` | `false` | Turn this on before you remove the mod, then load your save. Every station package, in bags, in storage, on the floor and anywhere else in the save, becomes the grow box package of the same size, and the shops stop selling stations. Placed and packed stations are always saved as grow boxes, so they are already safe. The Small and Medium recipes are locked again. Then save the game, quit, and remove `HydroponicsExpanded.dll`. `BepInEx\LogOutput.log` says what was changed. Turning it off again does not change the packages back. |
+| `UninstallPrep` | `false` | Turn this on before you remove the mod, then load your save. Every station package, in bags, in storage, on the floor and anywhere else in the save, becomes the grow box package of the same size, and the shops stop selling stations. Every Grow Rack Package becomes a Hydroponic Station (Large) Package, and placed or packed Grow Racks are saved as Hydroponic Stations (Large) with their upgrades gone. Placed and packed Small and Medium stations are always saved as grow boxes, so they are already safe. The recipes of the Small and Medium stations and the Grow Rack are locked again. Then save the game, quit, and remove `HydroponicsExpanded.dll`. `BepInEx\LogOutput.log` says what was changed. Turning it off again does not change the packages back. |

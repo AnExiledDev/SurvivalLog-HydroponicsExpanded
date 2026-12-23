@@ -45,6 +45,8 @@ internal static class StationIcon
             var icon = StationModel.Resource(kind.IconFile);
             var plain = Write(folder, kind.IconFile, icon);
 
+            if (kind.StockDyedItem == 0) return $"the {kind.Name}'s icon is {(plain ? "written" : "in place")}";
+
             try
             {
                 var dyed = Paint.DyedIcons(Png.Decode(icon), Dyes.All.Select(dye => dye.Colour)).ToList();
