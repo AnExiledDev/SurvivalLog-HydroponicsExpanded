@@ -1,5 +1,5 @@
 Name: Hydroponics Expanded
-Summary: Adds the Grow Rack, a planter you upgrade layer by layer with materials, plus Small and Medium Hydroponic Stations that need no care. The game's Large station gets a matching new model. Craft them or buy them in the flowerpot shops. Costs, power, growth and prices are settings, and one setting makes the mod safe to remove.
+Summary: Adds Small and Medium Hydroponic Stations that need no care while powered, and the Grow Rack, a planter you upgrade layer by layer with materials. The game's Large station gets a matching new model. Craft them or buy them in the flowerpot shops. Costs, power, growth and prices are settings, and one setting makes the mod safe to remove.
 
 Description (BBCode):
 [center][img]https://sldb.core-directive.com/media/save/3-remove-with-care.png[/img][/center]
@@ -8,13 +8,13 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Lo
 
 [size=5]Main features[/size]
 [list]
-[*][b]The Grow Rack[/b]: a planter that starts as one bed of soil with 4 spaces. Click it and pick Upgrade to improve it. Each upgrade changes how it looks.[/*]
-[*][b]12 upgrades[/b]: two more layers, for 12 spaces and room for three large plants. Three kinds of soil, up to 75% faster growth. Lights, heat, sprinklers, a pest lamp and an arm that pulls weeds. The upgrade screen shows what each one costs, what you have and what it changes.[/*]
-[*][b]Keep your upgrades[/b]: packing or moving a rack keeps them, and taking it down gives back a share of what they cost. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Two new stations[/b]: the Hydroponic Station (Small) holds one small plant and fits the Plant Grow Box (Small)'s spot. The Hydroponic Station (Medium) holds two small plants or one medium plant and fits the Plant Grow Box (Medium)'s spot. Each has its own model and icon.[/*]
 [*][b]Like the Large one[/b]: while powered, the full-spectrum grow lights make plants grow faster (50% by default), keep them warm, and keep pests, weeds and dryness away, so crops need no care until harvest. Without power the lights go out and the plants get none of that.[/*]
 [*][b]A new Large[/b]: the game's Hydroponic Station (Large) gets a new model and icon that match the new stations. One setting gives it back its old look.[/*]
 [*][b]Pots that fit the crop[/b]: each station's pots change with what is planted. Small plants get a pot in every bay. A medium plant gets one big pot over two bays, and a large plant such as corn or watermelon gets one over all four, so the crop grows in the middle of its pot instead of over the bay walls. The grow lights hang high enough for the tallest crop each station takes, so the Large stands about 3.2 m tall.[/*]
+[*][b]The Grow Rack[/b]: a planter that starts as one bed of soil with 4 spaces. Click it and pick Upgrade to improve it. Each upgrade changes how it looks.[/*]
+[*][b]12 upgrades[/b]: two more layers, for 12 spaces and room for three large plants. Three kinds of soil, up to 75% faster growth. Lights, heat, sprinklers, a pest lamp and an arm that pulls weeds. The upgrade screen shows what each one costs, what you have and what it changes.[/*]
+[*][b]Keep your upgrades[/b]: packing or moving a rack keeps them, and taking it down gives back a share of what they cost. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Unlocking[/b]: reaching a Planting level unlocks each recipe, by default level 3 for the Small and level 4 for the Medium. The Large still unlocks with the game's Hydroponic Cultivation talent, unless you give it a Planting level too. Once you have the Large's recipe, the Small and Medium unlock with it. If your save is already past a level, you get the recipe when it loads. You set each level.[/*]
 [*][b]Crafting[/b]: the recipes are at the workbench next to the Large's. By default the Small's package takes 1 Container, 1 Wire, 1 Electronic Components and 1 Iron Rod, and the Medium's takes 1 Container, 1 Wire, 2 Electronic Components and 1 Iron Rod. Taking one down gives back about half by default, and a setting changes how much.[/*]
 [*][b]Shops[/b]: before the disaster, the flowerpot shops that sell a grow box also sell the station of the same size. By default each one has 2 for sale, the Small for 60 and the Medium for 100.[/*]
@@ -73,13 +73,13 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 
 [size=5]主要功能[/size]
 [list]
-[*][b]立体种植架[/b]：一开始只有一层土床，4 个空位。点击它并选择「升级」就能改进，每次升级外观都会变化。[/*]
-[*][b]12 项升级[/b]：再加两层，共 12 个空位，可种三株大型植物。三种土壤，生长最多快 75%。还有生长灯、供暖、喷头、灭虫灯和除草机械臂。升级界面会显示每项的花费、你有多少材料和它带来的变化。[/*]
-[*][b]升级不会丢[/b]：打包或移动种植架会保留升级，拆除时返还一部分升级材料。多人游戏中只有房主能购买升级。[/*]
 [*][b]两种新水培站[/b]：全光谱水培站（小）可种一株小型植物，占用植物灯培育箱（小）的位置。全光谱水培站（中）可种两株小型植物或一株中型植物，占用植物灯培育箱（中）的位置。每种都有自己的模型和图标。[/*]
 [*][b]和大型的一样[/b]：通电时，全光谱植物灯让植物长得更快（默认快一半），还能保暖，并防止虫害、杂草和干旱，作物直到收获都无需照料。断电后灯会熄灭，这些效果也随之停止。[/*]
 [*][b]新的大型水培站[/b]：游戏里的全光谱水培站（大）换上与新水培站相配的模型和图标。一个设置就能换回原来的样子。[/*]
 [*][b]花盆随作物变化[/b]：每台水培站的花盆会随种下的作物改变。小型植物每格一个花盆。中型植物用一个横跨两格的大花盆，玉米、西瓜这样的大型植物用一个横跨四格的大花盆，作物长在花盆正中，不会压在隔板上。植物灯挂得足够高，能容下每台水培站可种的最高作物，所以大型水培站高约 3.2 米。[/*]
+[*][b]立体种植架[/b]：一开始只有一层土床，4 个空位。点击它并选择「升级」就能改进，每次升级外观都会变化。[/*]
+[*][b]12 项升级[/b]：再加两层，共 12 个空位，可种三株大型植物。三种土壤，生长最多快 75%。还有生长灯、供暖、喷头、灭虫灯和除草机械臂。升级界面会显示每项的花费、你有多少材料和它带来的变化。[/*]
+[*][b]升级不会丢[/b]：打包或移动种植架会保留升级，拆除时返还一部分升级材料。多人游戏中只有房主能购买升级。[/*]
 [*][b]解锁[/b]：种植等级达到要求就会解锁配方，默认小型是 3 级，中型是 4 级。大型仍靠游戏的「无土栽培」天赋解锁，除非你也给它设一个种植等级。获得大型水培站的配方后，小型和中型也会一起解锁。如果存档已经超过某个等级，读取时就会获得对应配方。每个等级都由你设置。[/*]
 [*][b]制作[/b]：配方在工作台上，紧挨着大型水培站的配方。默认小型包裹需要 1 个容器、1 个铁丝、1 个电器元件和 1 个铁棍，中型需要 1 个容器、1 个铁丝、2 个电器元件和 1 个铁棍。拆除时默认返还大约一半材料，返还多少可以在设置里改。[/*]
 [*][b]商店[/b]：灾难前，出售植物灯培育箱的花盆商店也会出售同尺寸的水培站。默认每家各有 2 台，小型 60，中型 100。[/*]
