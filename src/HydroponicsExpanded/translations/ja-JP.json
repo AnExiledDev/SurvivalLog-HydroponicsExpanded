@@ -1,0 +1,764 @@
+{
+  "format": 1,
+  "language": "ja-JP",
+  "name": "日本語",
+  "author": "Exiled",
+  "machine": true,
+  "entries": {
+    "HydroponicsExpanded.Texts.Package": {
+      "en": "{0} Package",
+      "zh": "{0}包裹",
+      "text": "{0}のパッケージ"
+    },
+    "HydroponicsExpanded.Texts.DyedPackage": {
+      "en": "{0} {1} Package",
+      "zh": "{0}{1}包裹",
+      "text": "{0}の{1}のパッケージ"
+    },
+    "HydroponicsExpanded.Texts.Unpack": {
+      "en": "Unpack {0}",
+      "zh": "拆封 {0}",
+      "text": "{0}を開ける"
+    },
+    "HydroponicsExpanded.Texts.Unpacking": {
+      "en": "Unpacking {0}...",
+      "zh": "拆封 {0}中…",
+      "text": "{0}を開けています..."
+    },
+    "HydroponicsExpanded.Texts.Small.Name": {
+      "en": "Hydroponic Station (Small)",
+      "zh": "全光谱水培站（小）",
+      "text": "水耕栽培台（小）"
+    },
+    "HydroponicsExpanded.Texts.Small.Description": {
+      "en": "A small hydroponic growing station with full-spectrum lighting that can grow one small plant. Crops require no manual care throughout their growth cycle.",
+      "zh": "使用全光谱灯的小型水培种植站，可种一株小型植物，作物生长全程无需人工照料。",
+      "text": "フルスペクトル照明を備えた小型の水耕栽培台です。小型の植物を1株育てられます。作物は育ちきるまで手入れがいりません。"
+    },
+    "HydroponicsExpanded.Texts.Medium.Name": {
+      "en": "Hydroponic Station (Medium)",
+      "zh": "全光谱水培站（中）",
+      "text": "水耕栽培台（中）"
+    },
+    "HydroponicsExpanded.Texts.Medium.Description": {
+      "en": "A medium hydroponic growing station with full-spectrum lighting that can grow two small plants or one medium plant. Crops require no manual care throughout their growth cycle. If growing small plants, the entire station must be filled at once.",
+      "zh": "使用全光谱灯的中型水培种植站，可种两株小型植物或一株中型植物，作物生长全程无需人工照料。若选小型植物，需一次种满整个水培站。",
+      "text": "フルスペクトル照明を備えた中型の水耕栽培台です。小型の植物を2株、または中型の植物を1株育てられます。作物は育ちきるまで手入れがいりません。小型の植物を育てる場合は、栽培台全体に一度に植える必要があります。"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.SageGreen": {
+      "en": "Sage Green",
+      "zh": "鼠尾草绿",
+      "text": "セージグリーン"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.Terracotta": {
+      "en": "Terracotta",
+      "zh": "陶土橙",
+      "text": "テラコッタ"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.CreamYellow": {
+      "en": "Cream Yellow",
+      "zh": "奶油黄",
+      "text": "クリームイエロー"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.DuskBlue": {
+      "en": "Dusk Blue",
+      "zh": "暮蓝",
+      "text": "ダスクブルー"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.CherryBlossom": {
+      "en": "Cherry Blossom",
+      "zh": "樱花粉",
+      "text": "桜色"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.OatWhite": {
+      "en": "Oat White",
+      "zh": "燕麦白",
+      "text": "オートホワイト"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.MistPurple": {
+      "en": "Mist Purple",
+      "zh": "雾紫",
+      "text": "ミストパープル"
+    },
+    "HydroponicsExpanded.Texts.DyeColours.OchreRed": {
+      "en": "Ochre Red",
+      "zh": "赭红",
+      "text": "オーカーレッド"
+    },
+    "HydroponicsExpanded.Texts.ListProblems.Empty": {
+      "en": "it lists no materials",
+      "zh": "清单里没有材料",
+      "text": "リストに材料がありません"
+    },
+    "HydroponicsExpanded.Texts.ListProblems.NotAPair": {
+      "en": "'{0}' is not written as item id:count",
+      "zh": "「{0}」没有写成「物品编号:数量」",
+      "text": "「{0}」はアイテムid:個数の形ではありません"
+    },
+    "HydroponicsExpanded.Texts.ListProblems.OutOfRange": {
+      "en": "'{0}' needs an item id above 0 and a count from 1 to {1}",
+      "zh": "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间",
+      "text": "「{0}」のアイテムidは0より大きく、個数は1から{1}までにしてください"
+    },
+    "HydroponicsExpanded.Texts.ListProblems.TooManyOfOne": {
+      "en": "item {0} is listed {1} times, more than {2}",
+      "zh": "物品 {0} 一共列了 {1} 个，超过了 {2} 个",
+      "text": "アイテム{0}が{1}個あり、上限の{2}個を超えています"
+    },
+    "HydroponicsExpanded.Texts.ListProblems.TooManyKinds": {
+      "en": "it lists {0} different materials, more than the {1} a recipe can show",
+      "zh": "清单里有 {0} 种材料，超过了配方能显示的 {1} 种",
+      "text": "材料が{0}種類あり、レシピに表示できる{1}種類を超えています"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.Empty": {
+      "en": "The list is empty, so the station keeps its default materials.",
+      "zh": "材料清单是空的，水培站会改用默认材料。",
+      "text": "リストが空なので、栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so the station keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），水培站会改用默认材料。",
+      "text": "リストを読み取れないため（{0}）、栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so the station keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，水培站会改用默认材料。",
+      "text": "ゲームにアイテム{0}がないため、栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.Dye": {
+      "en": "A dye cannot be one of the materials: picking a colour adds one when crafting, so the station keeps its default materials.",
+      "zh": "染料不能作为材料：制作时选颜色会自动加上一份。水培站会改用默认材料。",
+      "text": "染料は素材にできません。製作時に色を選ぶと染料が1つ追加されるためです。栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.RecipeUses": {
+      "en": "The game's {0} recipe takes exactly these materials. Two recipes cannot take the same materials, so this station keeps its default materials.",
+      "zh": "游戏里{0}的配方用的正是这些材料。两个配方不能用完全相同的材料，这台水培站会改用默认材料。",
+      "text": "ゲームの{0}のレシピがまったく同じ素材を使います。2つのレシピで同じ素材は使えないため、この栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.SomeRecipeUses": {
+      "en": "A recipe the game already has takes exactly these materials. Two recipes cannot take the same materials, so this station keeps its default materials.",
+      "zh": "游戏里已有配方用的正是这些材料。两个配方不能用完全相同的材料，这台水培站会改用默认材料。",
+      "text": "ゲームにすでにあるレシピがまったく同じ素材を使います。2つのレシピで同じ素材は使えないため、この栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.OtherDefault": {
+      "en": "These are the {0}'s default materials, which it keeps in case its own list cannot be used. Two recipes cannot take the same materials, so this station keeps its default materials.",
+      "zh": "这是{0}的默认材料，要留给它备用。两个配方不能用完全相同的材料，这台水培站会改用默认材料。",
+      "text": "これは{0}のデフォルトの素材で、そちらのリストが使えないときのために残してあります。2つのレシピで同じ素材は使えないため、この栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.MaterialsNotes.OtherUses": {
+      "en": "The {0} already takes exactly these materials. Two recipes cannot take the same materials, so this station keeps its default materials.",
+      "zh": "{0}已经用了完全相同的材料。两个配方不能用完全相同的材料，这台水培站会改用默认材料。",
+      "text": "{0}がすでにまったく同じ素材を使っています。2つのレシピで同じ素材は使えないため、この栽培台はデフォルトの素材のままになります。"
+    },
+    "HydroponicsExpanded.Texts.ReturnsNotes.Unreadable": {
+      "en": "The list cannot be read ({0}), so taking the station down gives back its Return percent share.",
+      "zh": "这份清单无法读取（{0}），拆除时改按「Return percent」返还。",
+      "text": "リストを読み取れないため（{0}）、栽培台を解体すると「Return percent」の割合で素材が戻ります。"
+    },
+    "HydroponicsExpanded.Texts.ReturnsNotes.NoSuchItem": {
+      "en": "The game has no item {0}, so taking the station down gives back its Return percent share.",
+      "zh": "游戏里没有物品 {0}，拆除时改按「Return percent」返还。",
+      "text": "ゲームにアイテム{0}がないため、栽培台を解体すると「Return percent」の割合で素材が戻ります。"
+    },
+    "HydroponicsExpanded.Texts.ReturnsNotes.Blank": {
+      "en": "Follows Return percent: {0}% of the materials.",
+      "zh": "按「Return percent」返还材料的 {0}%。",
+      "text": "Return percentに従います：材料の{0}%。"
+    },
+    "HydroponicsExpanded.Texts.Rack.Name": {
+      "en": "Grow Rack",
+      "zh": "立体种植架",
+      "text": "栽培ラック"
+    },
+    "HydroponicsExpanded.Texts.Rack.Description": {
+      "en": "A wooden grow rack that starts with one bed. Use Upgrade on it to add more layers, lights, watering, heating and more. Every upgrade shows on the rack. The whole rack grows one crop at a time and has to be filled when you plant it.",
+      "zh": "木制种植架，一开始只有一层。对它使用「升级」，可以加装更多种植层、生长灯、灌溉、供暖等。每项升级都会显示在种植架上。整个种植架一次只能种一种作物，种植时需一次种满。",
+      "text": "栽培床1段から始まる木製の栽培ラックです。「アップグレード」で段、照明、水やり、暖房などを追加できます。アップグレードはすべてラックの見た目に反映されます。ラック全体で一度に育てられる作物は1種類で、植えるときはすべての場所を埋める必要があります。"
+    },
+    "HydroponicsExpanded.Texts.Rack.Yours": {
+      "en": "Your rack",
+      "zh": "你的种植架",
+      "text": "自分のラック"
+    },
+    "HydroponicsExpanded.Texts.Rack.Level": {
+      "en": "Planting level {0}",
+      "zh": "种植等级 {0}",
+      "text": "栽培レベル{0}"
+    },
+    "HydroponicsExpanded.Texts.Rack.Layers": {
+      "en": "Layers",
+      "zh": "层数",
+      "text": "段数"
+    },
+    "HydroponicsExpanded.Texts.Rack.Soil": {
+      "en": "Soil",
+      "zh": "土壤",
+      "text": "土"
+    },
+    "HydroponicsExpanded.Texts.Rack.Lights": {
+      "en": "Grow lights",
+      "zh": "生长灯",
+      "text": "育成ライト"
+    },
+    "HydroponicsExpanded.Texts.Rack.Water": {
+      "en": "Watering",
+      "zh": "灌溉",
+      "text": "水やり"
+    },
+    "HydroponicsExpanded.Texts.Rack.Heat": {
+      "en": "Heating",
+      "zh": "供暖",
+      "text": "暖房"
+    },
+    "HydroponicsExpanded.Texts.Rack.Pests": {
+      "en": "Pest control",
+      "zh": "防虫",
+      "text": "害虫対策"
+    },
+    "HydroponicsExpanded.Texts.Rack.Weeding": {
+      "en": "Weeding",
+      "zh": "除草",
+      "text": "草取り"
+    },
+    "HydroponicsExpanded.Texts.Rack.SecondLayer": {
+      "en": "Second layer",
+      "zh": "第二层",
+      "text": "2段目"
+    },
+    "HydroponicsExpanded.Texts.Rack.SecondLayerText": {
+      "en": "Adds a second bed above the first, with room for 4 more plants or one more large one.",
+      "zh": "在上方加一层种植床，可多种 4 株植物，或多种一株大型植物。",
+      "text": "1段目の上に栽培床を追加します。植物をあと4株、または大型の植物をあと1株植えられます。"
+    },
+    "HydroponicsExpanded.Texts.Rack.ThirdLayer": {
+      "en": "Third layer",
+      "zh": "第三层",
+      "text": "3段目"
+    },
+    "HydroponicsExpanded.Texts.Rack.ThirdLayerText": {
+      "en": "Adds a third bed at the top. A full rack holds 12 plants, or 3 large ones.",
+      "zh": "在顶部再加一层。满层可种 12 株植物，或 3 株大型植物。",
+      "text": "一番上に3つ目の栽培床を追加します。3段そろったラックには植物12株、または大型の植物3株を植えられます。"
+    },
+    "HydroponicsExpanded.Texts.Rack.Compost": {
+      "en": "Compost",
+      "zh": "堆肥土",
+      "text": "堆肥"
+    },
+    "HydroponicsExpanded.Texts.Rack.CompostText": {
+      "en": "Mixes compost and wood chips into the soil, so plants grow faster.",
+      "zh": "在土里拌入堆肥和木片，植物长得更快。",
+      "text": "土に堆肥と木くずを混ぜ、植物の成長を速くします。"
+    },
+    "HydroponicsExpanded.Texts.Rack.RichSoil": {
+      "en": "Rich soil",
+      "zh": "肥沃土壤",
+      "text": "肥えた土"
+    },
+    "HydroponicsExpanded.Texts.Rack.RichSoilText": {
+      "en": "Darker soil and two cans of plant food that feed the beds.",
+      "zh": "换上更深色的土壤，并用两罐植物营养液供给种植床。",
+      "text": "色の濃い土と、栽培床に養分を送る植物用栄養剤2缶です。"
+    },
+    "HydroponicsExpanded.Texts.Rack.NutrientColumn": {
+      "en": "Nutrient column",
+      "zh": "营养液柱",
+      "text": "養液タンク"
+    },
+    "HydroponicsExpanded.Texts.Rack.NutrientColumnText": {
+      "en": "A tall tank of plant food that bubbles away and feeds every layer.",
+      "zh": "一根冒着气泡的高大营养液罐，为每一层供给养分。",
+      "text": "泡立つ背の高い養液タンクが、すべての段に養分を送ります。"
+    },
+    "HydroponicsExpanded.Texts.Rack.LightBars": {
+      "en": "Light bars",
+      "zh": "灯管",
+      "text": "バーライト"
+    },
+    "HydroponicsExpanded.Texts.Rack.LightBarsText": {
+      "en": "Hangs light bars over every layer, so plants grow indoors and at night.",
+      "zh": "在每一层上方挂上灯管，室内和夜间也能生长。",
+      "text": "各段の上にバーライトを吊るし、室内でも夜でも植物が育つようにします。"
+    },
+    "HydroponicsExpanded.Texts.Rack.LedPanels": {
+      "en": "LED panels",
+      "zh": "LED 植物灯板",
+      "text": "LEDパネル"
+    },
+    "HydroponicsExpanded.Texts.Rack.LedPanelsText": {
+      "en": "Full LED panels for plants that want the strongest light.",
+      "zh": "整块 LED 灯板，适合最需要强光的植物。",
+      "text": "最も強い光が必要な植物のためのLEDパネルです。"
+    },
+    "HydroponicsExpanded.Texts.Rack.Sprinklers": {
+      "en": "Pump and sprinklers",
+      "zh": "水泵与喷头",
+      "text": "ポンプとスプリンクラー"
+    },
+    "HydroponicsExpanded.Texts.Rack.SprinklersText": {
+      "en": "A tank and pump feed small sprinklers on every layer, so the soil never dries out.",
+      "zh": "水箱和水泵为每层的小喷头供水，土壤不再干涸。",
+      "text": "タンクとポンプが各段の小さなスプリンクラーに水を送り、土が乾かなくなります。"
+    },
+    "HydroponicsExpanded.Texts.Rack.FanHeater": {
+      "en": "Fan heater",
+      "zh": "暖风机",
+      "text": "温風ヒーター"
+    },
+    "HydroponicsExpanded.Texts.Rack.FanHeaterText": {
+      "en": "Keeps the plants warm in cold weather.",
+      "zh": "天冷时为植物保暖。",
+      "text": "寒いときに植物を暖かく保ちます。"
+    },
+    "HydroponicsExpanded.Texts.Rack.HeatedBeds": {
+      "en": "Heated beds",
+      "zh": "加热种植床",
+      "text": "温熱栽培床"
+    },
+    "HydroponicsExpanded.Texts.Rack.HeatedBedsText": {
+      "en": "Warm copper pipes in every bed and steel panels that keep the heat in.",
+      "zh": "每层种植床铺设铜制暖管，背后的铁皮板留住热量。",
+      "text": "各栽培床に温かい銅管を通し、鋼板で熱を逃がしません。"
+    },
+    "HydroponicsExpanded.Texts.Rack.PestLamp": {
+      "en": "Pest lamp",
+      "zh": "灭虫灯",
+      "text": "害虫駆除ライト"
+    },
+    "HydroponicsExpanded.Texts.Rack.PestLampText": {
+      "en": "A violet lamp and sticky traps keep pests off the plants.",
+      "zh": "紫光灯和粘虫板让害虫远离植物。",
+      "text": "紫色のライトと粘着トラップが、植物に害虫を寄せつけません。"
+    },
+    "HydroponicsExpanded.Texts.Rack.WeedingArm": {
+      "en": "Weeding arm",
+      "zh": "除草机械臂",
+      "text": "草取りアーム"
+    },
+    "HydroponicsExpanded.Texts.Rack.WeedingArmText": {
+      "en": "An arm runs along every bed and pulls the weeds before they grow.",
+      "zh": "机械臂沿着每层种植床移动，在杂草长大前清除。",
+      "text": "アームが各栽培床に沿って動き、雑草が育つ前に抜きます。"
+    },
+    "HydroponicsExpanded.Texts.Rack.Room": {
+      "en": "Plant spaces",
+      "zh": "种植格",
+      "text": "植える場所"
+    },
+    "HydroponicsExpanded.Texts.Rack.Large": {
+      "en": "Large plants",
+      "zh": "大型植物",
+      "text": "大型の植物"
+    },
+    "HydroponicsExpanded.Texts.Rack.Growth": {
+      "en": "Growth speed",
+      "zh": "生长速度",
+      "text": "成長速度"
+    },
+    "HydroponicsExpanded.Texts.Rack.Light": {
+      "en": "Light",
+      "zh": "光照",
+      "text": "光"
+    },
+    "HydroponicsExpanded.Texts.Rack.Warmth": {
+      "en": "Heat",
+      "zh": "供暖",
+      "text": "熱"
+    },
+    "HydroponicsExpanded.Texts.Rack.Power": {
+      "en": "Power",
+      "zh": "用电",
+      "text": "電力"
+    },
+    "HydroponicsExpanded.Texts.Rack.Dry": {
+      "en": "Dry soil",
+      "zh": "缺水",
+      "text": "土の乾燥"
+    },
+    "HydroponicsExpanded.Texts.Rack.PestRisk": {
+      "en": "Pests",
+      "zh": "虫害",
+      "text": "害虫"
+    },
+    "HydroponicsExpanded.Texts.Rack.WeedRisk": {
+      "en": "Weeds",
+      "zh": "杂草",
+      "text": "雑草"
+    },
+    "HydroponicsExpanded.Texts.Rack.Number": {
+      "en": "{0}",
+      "zh": "{0}",
+      "text": "{0}"
+    },
+    "HydroponicsExpanded.Texts.Rack.Percent": {
+      "en": "+{0}%",
+      "zh": "+{0}%",
+      "text": "+{0}%"
+    },
+    "HydroponicsExpanded.Texts.Rack.None": {
+      "en": "None",
+      "zh": "无",
+      "text": "なし"
+    },
+    "HydroponicsExpanded.Texts.Rack.Medium": {
+      "en": "Medium",
+      "zh": "中",
+      "text": "中"
+    },
+    "HydroponicsExpanded.Texts.Rack.Strong": {
+      "en": "Strong",
+      "zh": "强",
+      "text": "強"
+    },
+    "HydroponicsExpanded.Texts.Rack.Warm": {
+      "en": "Warm",
+      "zh": "温暖",
+      "text": "暖かい"
+    },
+    "HydroponicsExpanded.Texts.Rack.Hot": {
+      "en": "Hot",
+      "zh": "炎热",
+      "text": "熱い"
+    },
+    "HydroponicsExpanded.Texts.Rack.CanHappen": {
+      "en": "Can happen",
+      "zh": "可能出现",
+      "text": "発生あり"
+    },
+    "HydroponicsExpanded.Texts.Rack.Never": {
+      "en": "Never",
+      "zh": "不会",
+      "text": "発生しない"
+    },
+    "HydroponicsExpanded.Texts.Rack.Unreadable": {
+      "en": "The list cannot be read ({0}), so this upgrade keeps its default materials.",
+      "zh": "这份清单无法读取（{0}），这项升级会改用默认材料。",
+      "text": "リストを読み取れないため（{0}）、このアップグレードはデフォルトの素材のままです。"
+    },
+    "HydroponicsExpanded.Texts.Rack.NoSuchItem": {
+      "en": "The game has no item {0}, so this upgrade keeps its default materials.",
+      "zh": "游戏里没有物品 {0}，这项升级会改用默认材料。",
+      "text": "ゲームにアイテム{0}がないため、このアップグレードはデフォルトの素材のままです。"
+    },
+    "HydroponicsExpanded.about.Name": {
+      "en": "Hydroponics Expanded",
+      "zh": "水培扩展",
+      "text": "Hydroponics Expanded"
+    },
+    "HydroponicsExpanded.about.Description": {
+      "en": "Adds Small and Medium Hydroponic Stations that grow crops with no care, like the Large one, and gives the Large a new look to match.",
+      "zh": "新增小型和中型水培站，和大型水培站一样无需照料即可种植作物，并给大型水培站换上相配的新模型。",
+      "text": "大型と同じように手入れなしで作物が育つ、小型と中型の水耕栽培台を追加します。大型の見た目も、それに合わせて新しくなります。"
+    },
+    "HydroponicsExpanded.config.Dismantle.ReturnPercent": {
+      "en": "How much of its materials a station gives back when you take it down, as a percent of its recipe. 50 is about half, like other furniture in the game. 0 gives nothing back and 100 gives back everything. The total is rounded down, but it is always at least one item unless this is 0. A station whose Returns list is filled in gives back that list instead.",
+      "zh": "拆除水培站时返还多少材料，按配方的百分比计。50 约为一半，和普通家具一样。0 什么都不返还，100 全部返还。总数向下取整，但只要不是 0，至少返还一件。填了 Returns 清单的水培站按清单返还。",
+      "text": "栽培台を解体したときに戻る素材の量です。レシピに対するパーセントで指定します。50はゲームのほかの家具と同じで約半分です。0なら何も戻らず、100ならすべて戻ります。合計は切り捨てですが、0でなければ必ず1個は戻ります。Returnsのリストを書いた栽培台は、代わりにそのリストの物が戻ります。"
+    },
+    "HydroponicsExpanded.config.LargeStation.NewLook": {
+      "en": "Gives the game's Hydroponic Station (Large) the same look as the Small and Medium ones. Turn it off to keep its old look. A change shows on stations you place or load after it, so load the save again to see it on stations already placed.",
+      "zh": "让游戏里的全光谱水培站（大）换上和小型、中型水培站一样的模型。关掉则保留原来的样子。改动只对之后放置或读取的水培站生效，重新读取存档就能看到已摆放的水培站的变化。",
+      "text": "ゲームの水耕栽培台（大）を、小型や中型と同じ見た目にします。オフにすると元の見た目のままです。変更はその後に設置した、または読み込んだ栽培台に反映されるので、設置済みの栽培台で見るにはセーブデータを読み込み直してください。"
+    },
+    "HydroponicsExpanded.config.LargeStation.UnlockLevel": {
+      "en": "The Planting level that unlocks the Hydroponic Station (Large)'s recipe, which also unlocks the Small and Medium ones. At 0, the default, only the game's Hydroponic Cultivation talent unlocks it. A save already at this level gets the recipe when it loads.",
+      "zh": "种植等级达到多少时解锁全光谱水培站（大）的配方，同时也会解锁小型和中型水培站的配方。0（默认）表示只有游戏的「无土栽培」天赋能解锁它。已经达到这个等级的存档在读取时就会获得配方。",
+      "text": "水耕栽培台（大）のレシピが解放される栽培レベルです。小型と中型のレシピも一緒に解放されます。デフォルトの0では、ゲームの才能「水耕栽培」でのみ解放されます。すでにこのレベルに達しているセーブデータでは、読み込んだときにレシピが手に入ります。"
+    },
+    "HydroponicsExpanded.config.MediumStation.PowerCost": {
+      "en": "Power the Hydroponic Station (Medium) draws while it runs. The Hydroponic Station (Large) draws 6 and the Plant Grow Box (Medium) 3.",
+      "zh": "全光谱水培站（中）运行时的耗电量。全光谱水培站（大）耗电 6，植物灯培育箱（中）耗电 3。",
+      "text": "水耕栽培台（中）の稼働中の消費電力です。水耕栽培台（大）は6、植物育成ボックス（中）は3を使います。"
+    },
+    "HydroponicsExpanded.config.MediumStation.GrowthBoost": {
+      "en": "How much faster plants grow in the Hydroponic Station (Medium) while it has power: 0.5 is 50% faster, the same as the Hydroponic Station (Large). The Plant Grow Box (Medium) gives 0.3.",
+      "zh": "全光谱水培站（中）通电时植物生长加快多少：0.5 表示快一半，和全光谱水培站（大）一样。植物灯培育箱（中）是 0.3。",
+      "text": "電力があるとき、水耕栽培台（中）で植物の成長がどれだけ速くなるかです。0.5なら50%速くなり、水耕栽培台（大）と同じです。植物育成ボックス（中）は0.3です。"
+    },
+    "HydroponicsExpanded.config.MediumStation.Materials": {
+      "en": "What crafting a Hydroponic Station (Medium) Package takes, written as item id:count pairs split by commas. 20102 is Container, 20104 Wire, 20210 Electronic Components, 20361 Iron Rod and 20362 Iron Parts. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作全光谱水培站（中）包裹所需的材料，写成「物品id:数量」，用逗号隔开。20102 是容器，20104 是铁丝，20210 是电器元件，20361 是铁棍，20362 是铁制零件。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "水耕栽培台（中）のパッケージの製作に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。20102は容器、20104は針金、20210は電子部品、20361は鉄の棒、20362は鉄製部品です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ素材）の場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.MediumStation.Returns": {
+      "en": "What a Hydroponic Station (Medium) gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). none gives nothing back. A list gives back exactly what it names, and it can name any items. Up to 7 different items, up to 99 of each. If the list cannot be read or names an item that does not exist, the station gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除全光谱水培站（中）时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 none 什么都不返还。写清单就照清单返还，可以是任何物品。最多 7 种物品，每种最多 99 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "水耕栽培台（中）を解体したときに戻る物です。書き方はMaterialsと同じです。空欄なら、DismantleのReturnPercentで決めた割合の素材が戻ります。noneなら何も戻りません。リストを書くとそのとおりの物が戻り、どんなアイテムでも指定できます。7種類まで、それぞれ99個まで。リストを読み取れない場合や存在しないアイテムがある場合は、代わりにReturnPercentの割合で戻り、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.MediumStation.ShopPrice": {
+      "en": "What the flowerpot shops ask for a Hydroponic Station (Medium) before the disaster. The Plant Grow Box (Medium) costs 50 there and the Hydroponic Station (Large) 150.",
+      "zh": "灾难前花盆商店卖全光谱水培站（中）的价格。植物灯培育箱（中）在那里卖 50，全光谱水培站（大）卖 150。",
+      "text": "災害前に植木鉢ショップで売られる水耕栽培台（中）の値段です。そこでは植物育成ボックス（中）が50、水耕栽培台（大）が150です。"
+    },
+    "HydroponicsExpanded.config.MediumStation.ShopStock": {
+      "en": "How many Hydroponic Station (Medium)s each flowerpot shop has for sale before the disaster. These are the shops that sell the Plant Grow Box (Medium). 0 takes them off the shelves. If a shop already has more than this, its stock drops to this number. Stations you already bought stay yours.",
+      "zh": "灾难前每家花盆商店有几台全光谱水培站（中）出售，也就是出售植物灯培育箱（中）的那些商店。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "災害前に各植木鉢ショップで売られる水耕栽培台（中）の数です。植物育成ボックス（中）を売っているショップが対象です。0なら売られません。ショップの在庫がこの数より多い場合は、この数まで減ります。購入済みの栽培台はなくなりません。"
+    },
+    "HydroponicsExpanded.config.MediumStation.UnlockLevel": {
+      "en": "The Planting level that unlocks the Hydroponic Station (Medium)'s recipe. Getting the Hydroponic Station (Large)'s recipe, by its level or by the Hydroponic Cultivation talent, also unlocks this one, whatever your Planting level. At 0, only the Hydroponic Station (Large)'s recipe unlocks it. A save already at this level gets the recipe when it loads.",
+      "zh": "种植等级达到多少时解锁全光谱水培站（中）的配方。获得全光谱水培站（大）的配方后（无论是靠等级还是「无土栽培」天赋），不管种植等级多少都会一起解锁它。0 表示只随全光谱水培站（大）的配方解锁。已经达到这个等级的存档在读取时就会获得配方。",
+      "text": "水耕栽培台（中）のレシピが解放される栽培レベルです。レベルか才能「水耕栽培」で水耕栽培台（大）のレシピを手に入れると、栽培レベルに関係なくこちらも解放されます。0なら、水耕栽培台（大）のレシピでのみ解放されます。すでにこのレベルに達しているセーブデータでは、読み込んだときにレシピが手に入ります。"
+    },
+    "HydroponicsExpanded.config.SmallStation.PowerCost": {
+      "en": "Power the Hydroponic Station (Small) draws while it runs. The Hydroponic Station (Large) draws 6 and the Plant Grow Box (Small) 1.",
+      "zh": "全光谱水培站（小）运行时的耗电量。全光谱水培站（大）耗电 6，植物灯培育箱（小）耗电 1。",
+      "text": "水耕栽培台（小）の稼働中の消費電力です。水耕栽培台（大）は6、植物育成ボックス（小）は1を使います。"
+    },
+    "HydroponicsExpanded.config.SmallStation.GrowthBoost": {
+      "en": "How much faster plants grow in the Hydroponic Station (Small) while it has power: 0.5 is 50% faster, the same as the Hydroponic Station (Large). The Plant Grow Box (Small) gives 0.3.",
+      "zh": "全光谱水培站（小）通电时植物生长加快多少：0.5 表示快一半，和全光谱水培站（大）一样。植物灯培育箱（小）是 0.3。",
+      "text": "電力があるとき、水耕栽培台（小）で植物の成長がどれだけ速くなるかです。0.5なら50%速くなり、水耕栽培台（大）と同じです。植物育成ボックス（小）は0.3です。"
+    },
+    "HydroponicsExpanded.config.SmallStation.Materials": {
+      "en": "What crafting a Hydroponic Station (Small) Package takes, written as item id:count pairs split by commas. 20102 is Container, 20104 Wire, 20210 Electronic Components, 20361 Iron Rod and 20362 Iron Parts. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作全光谱水培站（小）包裹所需的材料，写成「物品id:数量」，用逗号隔开。20102 是容器，20104 是铁丝，20210 是电器元件，20361 是铁棍，20362 是铁制零件。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "水耕栽培台（小）のパッケージの製作に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。20102は容器、20104は針金、20210は電子部品、20361は鉄の棒、20362は鉄製部品です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ素材）の場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.SmallStation.Returns": {
+      "en": "What a Hydroponic Station (Small) gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). none gives nothing back. A list gives back exactly what it names, and it can name any items. Up to 7 different items, up to 99 of each. If the list cannot be read or names an item that does not exist, the station gives back the ReturnPercent share instead, and LogOutput.log says why.",
+      "zh": "拆除全光谱水培站（小）时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 none 什么都不返还。写清单就照清单返还，可以是任何物品。最多 7 种物品，每种最多 99 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "水耕栽培台（小）を解体したときに戻る物です。書き方はMaterialsと同じです。空欄なら、DismantleのReturnPercentで決めた割合の素材が戻ります。noneなら何も戻りません。リストを書くとそのとおりの物が戻り、どんなアイテムでも指定できます。7種類まで、それぞれ99個まで。リストを読み取れない場合や存在しないアイテムがある場合は、代わりにReturnPercentの割合で戻り、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.SmallStation.ShopPrice": {
+      "en": "What the flowerpot shops ask for a Hydroponic Station (Small) before the disaster. The Plant Grow Box (Small) costs 25 there and the Hydroponic Station (Large) 150.",
+      "zh": "灾难前花盆商店卖全光谱水培站（小）的价格。植物灯培育箱（小）在那里卖 25，全光谱水培站（大）卖 150。",
+      "text": "災害前に植木鉢ショップで売られる水耕栽培台（小）の値段です。そこでは植物育成ボックス（小）が25、水耕栽培台（大）が150です。"
+    },
+    "HydroponicsExpanded.config.SmallStation.ShopStock": {
+      "en": "How many Hydroponic Station (Small)s each flowerpot shop has for sale before the disaster. These are the shops that sell the Plant Grow Box (Small). 0 takes them off the shelves. If a shop already has more than this, its stock drops to this number. Stations you already bought stay yours.",
+      "zh": "灾难前每家花盆商店有几台全光谱水培站（小）出售，也就是出售植物灯培育箱（小）的那些商店。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "災害前に各植木鉢ショップで売られる水耕栽培台（小）の数です。植物育成ボックス（小）を売っているショップが対象です。0なら売られません。ショップの在庫がこの数より多い場合は、この数まで減ります。購入済みの栽培台はなくなりません。"
+    },
+    "HydroponicsExpanded.config.SmallStation.UnlockLevel": {
+      "en": "The Planting level that unlocks the Hydroponic Station (Small)'s recipe. Getting the Hydroponic Station (Large)'s recipe, by its level or by the Hydroponic Cultivation talent, also unlocks this one, whatever your Planting level. At 0, only the Hydroponic Station (Large)'s recipe unlocks it. A save already at this level gets the recipe when it loads.",
+      "zh": "种植等级达到多少时解锁全光谱水培站（小）的配方。获得全光谱水培站（大）的配方后（无论是靠等级还是「无土栽培」天赋），不管种植等级多少都会一起解锁它。0 表示只随全光谱水培站（大）的配方解锁。已经达到这个等级的存档在读取时就会获得配方。",
+      "text": "水耕栽培台（小）のレシピが解放される栽培レベルです。レベルか才能「水耕栽培」で水耕栽培台（大）のレシピを手に入れると、栽培レベルに関係なくこちらも解放されます。0なら、水耕栽培台（大）のレシピでのみ解放されます。すでにこのレベルに達しているセーブデータでは、読み込んだときにレシピが手に入ります。"
+    },
+    "HydroponicsExpanded.config.GrowRack.Materials": {
+      "en": "What crafting a Grow Rack Package takes, written as item id:count pairs split by commas. 20106 is Wooden Plank, 20361 Iron Rod and 20104 Wire. Up to 7 different items, up to 99 of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.",
+      "zh": "制作立体种植架包裹所需的材料，写成「物品id:数量」，用逗号隔开。20106 是木板，20361 是铁棍，20104 是铁丝。最多 7 种物品，每种最多 99 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "栽培ラックのパッケージの製作に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。20106は木の板、20361は鉄の棒、20104は針金です。7種類まで、それぞれ99個まで。ゲームで使えないリスト（存在しないアイテム、染料、ほかのレシピと同じ素材）の場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRack.Returns": {
+      "en": "What a Grow Rack gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). none gives nothing back for the rack itself. Its upgrades always give back the ReturnPercent share of what they cost, on top of this. Up to 7 different items, up to 99 of each. If the list cannot be read or names an item that does not exist, the ReturnPercent share is used, and LogOutput.log says why.",
+      "zh": "拆除立体种植架时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 none 则种植架本身什么都不返还。已装的升级另外按 ReturnPercent 返还材料。最多 7 种物品，每种最多 99 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+      "text": "栽培ラックを解体したときに戻る物です。書き方はMaterialsと同じです。空欄なら、DismantleのReturnPercentで決めた割合の素材が戻ります。noneなら、ラック本体の分は何も戻りません。アップグレードの分は、これとは別に、かかった素材がいつもReturnPercentの割合で戻ります。7種類まで、それぞれ99個まで。リストを読み取れない場合や存在しないアイテムがある場合はReturnPercentの割合になり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRack.ShopPrice": {
+      "en": "What the flowerpot shops ask for a Grow Rack before the disaster. The Hydroponic Station (Large) costs 150 there.",
+      "zh": "灾难前花盆商店卖立体种植架的价格。全光谱水培站（大）在那里卖 150。",
+      "text": "災害前に植木鉢ショップで売られる栽培ラックの値段です。そこでは水耕栽培台（大）が150です。"
+    },
+    "HydroponicsExpanded.config.GrowRack.ShopStock": {
+      "en": "How many Grow Racks each flowerpot shop has for sale before the disaster. 0 takes them off the shelves. If a shop already has more than this, its stock drops to this number. Racks you already bought stay yours.",
+      "zh": "灾难前每家花盆商店有几个立体种植架出售。0 表示不卖。商店已有的存货比这个数多时，会减到这个数。已经买下的不受影响。",
+      "text": "災害前に各植木鉢ショップで売られる栽培ラックの数です。0なら売られません。ショップの在庫がこの数より多い場合は、この数まで減ります。購入済みのラックはなくなりません。"
+    },
+    "HydroponicsExpanded.config.GrowRack.UnlockLevel": {
+      "en": "The Planting level that unlocks the Grow Rack's recipe. At 0 the recipe never unlocks, so racks only come from the shops. A save already at this level gets the recipe when it loads.",
+      "zh": "种植等级达到多少时解锁立体种植架的配方。0 表示永不解锁，只能从商店购买。已经达到这个等级的存档在读取时就会获得配方。",
+      "text": "栽培ラックのレシピが解放される栽培レベルです。0ならレシピは解放されず、ショップでしか手に入りません。すでにこのレベルに達しているセーブデータでは、読み込んだときにレシピが手に入ります。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.SecondLayerMaterials": {
+      "en": "What the Second layer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「第二层」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「2段目」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.SecondLayerLevel": {
+      "en": "The Planting level the Second layer upgrade needs. 0 needs none.",
+      "zh": "升级「第二层」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「2段目」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.ThirdLayerMaterials": {
+      "en": "What the Third layer upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「第三层」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「3段目」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.ThirdLayerLevel": {
+      "en": "The Planting level the Third layer upgrade needs. 0 needs none.",
+      "zh": "升级「第三层」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「3段目」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.CompostMaterials": {
+      "en": "What the Compost upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「堆肥土」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「堆肥」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.CompostLevel": {
+      "en": "The Planting level the Compost upgrade needs. 0 needs none.",
+      "zh": "升级「堆肥土」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「堆肥」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.RichSoilMaterials": {
+      "en": "What the Rich soil upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「肥沃土壤」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「肥えた土」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.RichSoilLevel": {
+      "en": "The Planting level the Rich soil upgrade needs. 0 needs none.",
+      "zh": "升级「肥沃土壤」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「肥えた土」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.NutrientColumnMaterials": {
+      "en": "What the Nutrient column upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「营养液柱」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「養液タンク」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.NutrientColumnLevel": {
+      "en": "The Planting level the Nutrient column upgrade needs. 0 needs none.",
+      "zh": "升级「营养液柱」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「養液タンク」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.LightBarsMaterials": {
+      "en": "What the Light bars upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「灯管」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「バーライト」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.LightBarsLevel": {
+      "en": "The Planting level the Light bars upgrade needs. 0 needs none.",
+      "zh": "升级「灯管」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「バーライト」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.LedPanelsMaterials": {
+      "en": "What the LED panels upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「LED 植物灯板」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「LEDパネル」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.LedPanelsLevel": {
+      "en": "The Planting level the LED panels upgrade needs. 0 needs none.",
+      "zh": "升级「LED 植物灯板」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「LEDパネル」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.SprinklersMaterials": {
+      "en": "What the Pump and sprinklers upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「水泵与喷头」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「ポンプとスプリンクラー」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.SprinklersLevel": {
+      "en": "The Planting level the Pump and sprinklers upgrade needs. 0 needs none.",
+      "zh": "升级「水泵与喷头」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「ポンプとスプリンクラー」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.FanHeaterMaterials": {
+      "en": "What the Fan heater upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「暖风机」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「温風ヒーター」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.FanHeaterLevel": {
+      "en": "The Planting level the Fan heater upgrade needs. 0 needs none.",
+      "zh": "升级「暖风机」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「温風ヒーター」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.HeatedBedsMaterials": {
+      "en": "What the Heated beds upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「加热种植床」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「温熱栽培床」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.HeatedBedsLevel": {
+      "en": "The Planting level the Heated beds upgrade needs. 0 needs none.",
+      "zh": "升级「加热种植床」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「温熱栽培床」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.PestLampMaterials": {
+      "en": "What the Pest lamp upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「灭虫灯」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「害虫駆除ライト」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.PestLampLevel": {
+      "en": "The Planting level the Pest lamp upgrade needs. 0 needs none.",
+      "zh": "升级「灭虫灯」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「害虫駆除ライト」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.WeedingArmMaterials": {
+      "en": "What the Weeding arm upgrade costs, written as item id:count pairs split by commas. none makes it free. Up to 7 different items, up to 99 of each. A list the game cannot use falls back to the default, and LogOutput.log says why.",
+      "zh": "升级「除草机械臂」所需的材料，写成「物品id:数量」，用逗号隔开。写 none 表示免费。最多 7 种物品，每种最多 99 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
+      "text": "アップグレード「草取りアーム」に必要な素材です。アイテムid:個数の組をカンマで区切って書きます。noneなら無料です。7種類まで、それぞれ99個まで。ゲームで使えないリストの場合はデフォルトになり、理由はLogOutput.logに書かれます。"
+    },
+    "HydroponicsExpanded.config.GrowRackUpgrades.WeedingArmLevel": {
+      "en": "The Planting level the Weeding arm upgrade needs. 0 needs none.",
+      "zh": "升级「除草机械臂」需要的种植等级。0 表示没有要求。",
+      "text": "アップグレード「草取りアーム」に必要な栽培レベルです。0なら必要ありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.CompostGrowth": {
+      "en": "How much faster plants grow in a Grow Rack with Compost: 0.5 is 50% faster. It keeps working without power.",
+      "zh": "装有「堆肥土」的立体种植架里，植物生长加快多少：0.5 表示快一半。停电时依然有效。",
+      "text": "「堆肥」を付けた栽培ラックで、植物の成長がどれだけ速くなるかです。0.5なら50%速くなります。電力がなくても効果は続きます。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.RichSoilGrowth": {
+      "en": "How much faster plants grow in a Grow Rack with Rich soil: 0.5 is 50% faster. It keeps working without power.",
+      "zh": "装有「肥沃土壤」的立体种植架里，植物生长加快多少：0.5 表示快一半。停电时依然有效。",
+      "text": "「肥えた土」を付けた栽培ラックで、植物の成長がどれだけ速くなるかです。0.5なら50%速くなります。電力がなくても効果は続きます。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.NutrientColumnGrowth": {
+      "en": "How much faster plants grow in a Grow Rack with Nutrient column: 0.5 is 50% faster. Without power it drops to what Rich soil gives.",
+      "zh": "装有「营养液柱」的立体种植架里，植物生长加快多少：0.5 表示快一半。停电时降为肥沃土壤的加成。",
+      "text": "「養液タンク」を付けた栽培ラックで、植物の成長がどれだけ速くなるかです。0.5なら50%速くなります。電力がないと「肥えた土」と同じ効果まで下がります。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.LightBarsLight": {
+      "en": "How much light the Light bars give while the rack has power. No plant needs more than 2.",
+      "zh": "种植架通电时，「灯管」提供多少光照。没有植物需要超过 2。",
+      "text": "ラックに電力があるとき、「バーライト」が与える光の量です。2より多く必要な植物はありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.LedPanelsLight": {
+      "en": "How much light the LED panels give while the rack has power. No plant needs more than 2.",
+      "zh": "种植架通电时，「LED 植物灯板」提供多少光照。没有植物需要超过 2。",
+      "text": "ラックに電力があるとき、「LEDパネル」が与える光の量です。2より多く必要な植物はありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.FanHeaterHeat": {
+      "en": "How much heat the Fan heater gives while the rack has power. No plant needs more than 3.",
+      "zh": "种植架通电时，「暖风机」提供多少供暖。没有植物需要超过 3。",
+      "text": "ラックに電力があるとき、「温風ヒーター」が与える熱の量です。3より多く必要な植物はありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.HeatedBedsHeat": {
+      "en": "How much heat the Heated beds give while the rack has power. No plant needs more than 3.",
+      "zh": "种植架通电时，「加热种植床」提供多少供暖。没有植物需要超过 3。",
+      "text": "ラックに電力があるとき、「温熱栽培床」が与える熱の量です。3より多く必要な植物はありません。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.LightBarsPower": {
+      "en": "Power the Light bars upgrade draws for each layer. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「灯管」每层的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「バーライト」の1段あたりの消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.LedPanelsPower": {
+      "en": "Power the LED panels upgrade draws for each layer. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「LED 植物灯板」每层的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「LEDパネル」の1段あたりの消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.FanHeaterPower": {
+      "en": "Power the Fan heater upgrade draws. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「暖风机」的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「温風ヒーター」の消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.HeatedBedsPower": {
+      "en": "Power the Heated beds upgrade draws. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「加热种植床」的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「温熱栽培床」の消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.SprinklersPower": {
+      "en": "Power the Pump and sprinklers upgrade draws. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「水泵与喷头」的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「ポンプとスプリンクラー」の消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.PestLampPower": {
+      "en": "Power the Pest lamp upgrade draws. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「灭虫灯」的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「害虫駆除ライト」の消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.WeedingArmPower": {
+      "en": "Power the Weeding arm upgrade draws. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「除草机械臂」的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「草取りアーム」の消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.GrowRackStats.NutrientColumnPower": {
+      "en": "Power the Nutrient column upgrade draws. The Hydroponic Station (Large) draws 6 in all.",
+      "zh": "升级「营养液柱」的耗电量。全光谱水培站（大）总共耗电 6。",
+      "text": "アップグレード「養液タンク」の消費電力です。水耕栽培台（大）は合計で6を使います。"
+    },
+    "HydroponicsExpanded.config.Uninstall.UninstallPrep": {
+      "en": "Turn this on before you remove Hydroponics Expanded, then load your save. Every Small or Medium Hydroponic Station Package becomes the Plant Grow Box Package of the same size, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stations. Every Grow Rack Package becomes a Hydroponic Station (Large) Package, and Grow Racks you placed or packed are saved as Hydroponic Stations (Large) with their upgrades gone. Placed and packed Small and Medium stations are always saved as grow boxes, so they are already safe. The recipes of the Small and Medium stations and the Grow Rack are locked again. Then save the game, quit, and remove HydroponicsExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.",
+      "zh": "移除水培扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的每个小型或中型水培站包裹，都会变成同尺寸的植物灯培育箱包裹，商店也不再出售水培站。每个立体种植架包裹会变成全光谱水培站（大）包裹，已安装和已打包的立体种植架会保存为全光谱水培站（大），升级也会消失。已安装和已打包的小型、中型水培站本来就按植物灯培育箱保存，不受影响。小型、中型水培站和立体种植架的配方会重新上锁。然后存档、退出游戏，再删除 HydroponicsExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Hydroponics Expandedを外す前にオンにして、セーブデータを読み込んでください。バッグ、収納、床など、セーブデータ内のすべての小型と中型の水耕栽培台のパッケージが、同じサイズの植物育成ボックスのパッケージに変わり、ショップでは栽培台が売られなくなります。栽培ラックのパッケージはすべて水耕栽培台（大）のパッケージに変わり、設置または梱包した栽培ラックは、アップグレードなしの水耕栽培台（大）として保存されます。設置または梱包した小型と中型の栽培台は、いつも育成ボックスとして保存されているので、そのままで大丈夫です。小型と中型の栽培台、栽培ラックのレシピは再びロックされます。その後ゲームをセーブして終了し、HydroponicsExpanded.dllを削除してください。変わった物はLogOutput.logに書かれます。もう一度オフにしても、パッケージは元に戻りません。"
+    }
+  }
+}

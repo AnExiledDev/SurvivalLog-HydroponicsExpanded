@@ -42,6 +42,7 @@
     <EmbeddedResource Include="..\..\assets\GrowRack.glb" LogicalName="GrowRack.glb" />
     <EmbeddedResource Include="..\..\assets\UI_Item_Icon_GrowRack.png" LogicalName="UI_Item_Icon_GrowRack.png" />
     <EmbeddedResource Include="..\..\assets\rack-picture\*.png" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="translations\*.json" LogicalName="HydroponicsExpanded.translations.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- What the Mod Manager's Mods screen shows about this mod. -->

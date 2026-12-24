@@ -5,7 +5,7 @@ Required items: Exiled's Toolkit (3857695440) and Mod Manager (3857707463).
 Description (Steam BBCode):
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972][img]https://sldb.core-directive.com/media/steam/needs-bepinex.png?v=2[/img][/url]
 [img]https://sldb.core-directive.com/media/steam/save/3-remove-with-care.png?v=2[/img]
-[img]https://sldb.core-directive.com/media/steam/languages.png?v=1[/img]
+[img]https://sldb.core-directive.com/media/steam/languages-6.png?v=1[/img]
 [url=https://sldb.core-directive.com/mods/hydroponics-expanded/]This mod's page and the install guide in your language / 中文模组页面和安装教程 / 한국어 설치 가이드 / 日本語の導入ガイド / Как установить (на русском) / Guide d'installation en français[/url]
 
 [h2]Before you subscribe[/h2]
@@ -30,6 +30,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the
 [*][b]Pots that fit the crop:[/b] A medium or large plant gets one big pot, so it grows in the middle instead of over the bay walls.[/*]
 [*][b]Unlock, craft or buy:[/b] Planting level 3 unlocks the Small and level 4 the Medium. Craft them at the workbench, or buy them at flowerpot shops before the disaster.[/*]
 [*][b]Fully configurable:[/b] Power, growth boost, materials, refunds, shop price and stock, and what each upgrade costs and does. You can dye the stations too.[/*]
+[*][b]Six languages:[/b] English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The racks' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [h2]What it touches[/h2]
@@ -70,6 +71,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 [*][b]花盆随作物变化：[/b]中型和大型植物用一个大花盆，作物长在正中，不会压在隔板上。[/*]
 [*][b]解锁、制作或购买：[/b]种植等级 3 级解锁小型，4 级解锁中型。可以在工作台制作，也能在灾难前的花盆商店买到。[/*]
 [*][b]全部可调：[/b]耗电、生长加速、材料、拆除返还、商店价格和库存，以及每项升级的花费和效果都能设置。水培站还可以染色。[/*]
+[*][b]六种语言：[/b]英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。种植架的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [h2]会用到什么[/h2]

@@ -21,7 +21,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Lo
 [*][b]Settings[/b]: for the Small and Medium, you set their power, growth boost, materials, what they give back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a station would give back more than its recipe costs.[/*]
 [*][b]Dye them[/b]: craft a station in any of the game's 8 colours, or dye it later like other furniture. The orange frame takes the colour. The tubs, steel and water stay as they are. The Grow Rack comes in one colour.[/*]
 [*][b]Safe to remove[/b]: the game saves each station as the grow box of the same size, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. Station packages in bags and storage become grow box packages. Grow Racks become Hydroponic Stations (Large), and their upgrades are lost. Then save, quit and delete HydroponicsExpanded.dll.[/*]
-[*][b]English and Chinese[/b]: every name and description comes in both.[/*]
+[*][b]Six languages[/b]: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The racks' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
 [size=5]Default numbers[/size]
@@ -86,7 +86,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 [*][b]设置[/b]：小型和中型水培站的耗电、生长加速、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
 [*][b]可以染色[/b]：制作时可以选 8 种颜色中的任意一种，之后也能像其他家具一样再染色。橙色框架会变成所选颜色，水槽、钢件和水保持原样。立体种植架只有一种颜色，不能染色。[/*]
 [*][b]可以放心移除[/b]：游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的水培站包裹会变成植物灯培育箱包裹，立体种植架会变成全光谱水培站（大），升级会消失。然后存档、退出，再删除 HydroponicsExpanded.dll。[/*]
-[*][b]中英双语[/b]：所有名称和说明都有中文和英文。[/*]
+[*][b]六种语言[/b]：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。种植架的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以在 Exiled's Toolkit 的「Language」设置中选择法语后，只有本模组的设置会显示法语。[/*]
 [/list]
 
 [size=5]默认数值[/size]
