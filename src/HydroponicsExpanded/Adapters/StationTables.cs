@@ -228,15 +228,14 @@ internal sealed class StationTables
     };
 
     /// <summary>What the Grow Rack's rows are made from, kept for the mixes of upgrades that turn up later.</summary>
-    private sealed record RackRows(RackSettings Settings, IReadOnlyList<RackCost> Costs, int Price, int[] Back, int Percent, int[] Buttons, int? UpgradeButton);
+    private sealed record RackRows(RackSettings Settings, UpgradeCosts Costs, int Price, int[] Back, int Percent, int[] Buttons, int? UpgradeButton);
 
     /// <summary>Hands the rack's upgrades to Exiled's Toolkit and returns the rows of a rack with none.</summary>
     private IReadOnlyList<RowPlan> PlanRack(ConfigManager config, Tables tables, RackSettings settings, StationSettings wanted, int[] back)
     {
-        var costs = RackCost.All(settings, tables.Items!.ContainsKey);
+        var costs = new UpgradeCosts(Rack.Steps, settings.Steps, tables.Items!.ContainsKey);
 
-        for (var i = 0; i < costs.Count; i++)
-            if (costs[i].Problem is { } problem) _log($"Grow Rack upgrade {Rack.Steps[i].Name.En}: {problem.Log}, so it keeps its default materials");
+        foreach (var (upgrade, problem) in costs.Problems) _log($"Grow Rack upgrade {upgrade.Name.En}: {problem.Log}, so it keeps its default materials");
 
         var set = RackUpgrades.Set(settings, costs);
         var hasButton = FurnitureUpgrades.Register(set) && FurnitureUpgrades.WriteButton(config);

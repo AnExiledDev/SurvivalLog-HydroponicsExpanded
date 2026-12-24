@@ -1,3 +1,4 @@
+using ExiledToolkit;
 using HydroponicsExpanded.Core;
 using Xunit;
 
@@ -98,13 +99,13 @@ public class DyesTests
         var (materials, problem) = MaterialList.Choose("20102:2, 20366:1", StationRows.Medium, _ => true, _ => null, Array.Empty<(StationKind, IReadOnlyList<int>, bool)>());
 
         Assert.NotNull(problem);
-        Assert.Equal(MaterialList.Standard(StationRows.Medium.Defaults.Materials), materials);
+        Assert.Equal(ItemList.Standard(StationRows.Medium.Defaults.Materials), materials);
     }
 
     [Fact]
     public void NoStationsDefaultMaterialsHoldADye()
     {
-        foreach (var kind in StationRows.Stations) Assert.DoesNotContain(MaterialList.Standard(kind.Defaults.Materials), Dyes.IsDye);
+        foreach (var kind in StationRows.Stations) Assert.DoesNotContain(ItemList.Standard(kind.Defaults.Materials), Dyes.IsDye);
     }
 
     // The coloured icon is the plain one put through the dye shader: the orange frame takes the dye, and the rest of

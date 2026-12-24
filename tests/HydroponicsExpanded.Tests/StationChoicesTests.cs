@@ -1,3 +1,4 @@
+using ExiledToolkit;
 using HydroponicsExpanded.Core;
 using Xunit;
 
@@ -28,7 +29,7 @@ public class StationChoicesTests
             Assert.Equal("", StationChoices.Problem(choices, section, "Returns", false));
         });
         Assert.Equal("20102:1,20210:1", StationChoices.Blank(choices, "MediumStation", "Returns"));
-        Assert.Equal(MaterialList.Standard("20102:1, 20210:1"), choices[1].Back);
+        Assert.Equal(ItemList.Standard("20102:1, 20210:1"), choices[1].Back);
         Assert.Equal("Follows Return percent: 50% of the materials.", StationChoices.BlankNote(choices, "MediumStation", "Returns", false));
         Assert.Equal("按「Return percent」返还材料的 50%。", StationChoices.BlankNote(choices, "MediumStation", "Returns", true));
     }
@@ -50,7 +51,7 @@ public class StationChoicesTests
 
         Assert.StartsWith("These are the Hydroponic Station (Medium)'s default materials", StationChoices.Problem(clash, "SmallStation", "Materials", false));
         Assert.StartsWith("这是全光谱水培站（中）的默认材料", StationChoices.Problem(clash, "SmallStation", "Materials", true));
-        Assert.Equal(MaterialList.Standard(StationRows.Small.Defaults.Materials), clash[0].Materials);
+        Assert.Equal(ItemList.Standard(StationRows.Small.Defaults.Materials), clash[0].Materials);
     }
 
     [Fact]
@@ -91,7 +92,7 @@ public class StationChoicesTests
         var choices = StationChoices.Of(Settings((kind, s) => kind == StationRows.Small ? s with { Returns = "99999:1" } : s), id => id != 99999, NoStockRecipe);
 
         Assert.StartsWith("The game has no item 99999, so taking the station down gives back", StationChoices.Problem(choices, "SmallStation", "Returns", false));
-        Assert.Equal(MaterialList.Standard("20102:1, 20104:1"), choices[0].Back);
+        Assert.Equal(ItemList.Standard("20102:1, 20104:1"), choices[0].Back);
     }
 
     [Fact]

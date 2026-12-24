@@ -1,4 +1,5 @@
 using ExiledToolkit.Kit;
+using ExiledToolkit.Upgrades;
 using System.Linq;
 using BepInEx;
 using BepInEx.Configuration;
@@ -16,11 +17,11 @@ namespace HydroponicsExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.hydroponicsexpanded";
-    private const string Version = "0.2.1";
+    private const string Version = "0.2.2";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.48.0";
+    private const string ToolkitVersion = ">=0.49.0";
 
     public override void Load()
     {
@@ -90,7 +91,7 @@ public sealed class Plugin : BasePlugin
 
             tables.Tick(now);
             UninstallPrep.Tick(now);
-            RackModel.Animate();
+            RackModel.Placed.Animate();
         };
         AddComponent<StationTicker>();
         Log.LogInfo($"Hydroponics Expanded {Version} loaded");
@@ -110,7 +111,7 @@ public sealed class Plugin : BasePlugin
         var name = kind.Name;
         var chinese = kind.Title.Zh;
         var defaults = kind.Defaults;
-        var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={MaterialList.MostKinds}", $"ModManager.MaxCount={MaterialList.MostOfOne}" };
+        var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={ItemList.MostKinds}", $"ModManager.MaxCount={ItemList.MostOfOne}" };
 
         var power = Config.Bind(section, "PowerCost", defaults.PowerCost, new ConfigDescription(
             $"Power the {name} draws while it runs. The Hydroponic Station (Large) draws 6 and the {growBox} {growBoxPower}.\n" +
@@ -121,12 +122,12 @@ public sealed class Plugin : BasePlugin
             $"{chinese}通电时植物生长加快多少：0.5 表示快一半，和全光谱水培站（大）一样。{growBoxChinese}是 0.3。",
             new AcceptableValueRange<float>(0f, 5f)));
         var materials = Config.Bind(section, StationChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
-            $"What crafting a {name} Package takes, written as item id:count pairs split by commas. 20102 is Container, 20104 Wire, 20210 Electronic Components, 20361 Iron Rod and 20362 Iron Parts. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
-            $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。20102 是容器，20104 是铁丝，20210 是电器元件，20361 是铁棍，20362 是铁制零件。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+            $"What crafting a {name} Package takes, written as item id:count pairs split by commas. 20102 is Container, 20104 Wire, 20210 Electronic Components, 20361 Iron Rod and 20362 Iron Parts. Up to {ItemList.MostKinds} different items, up to {ItemList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
+            $"制作{chinese}包裹所需的材料，写成「物品id:数量」，用逗号隔开。20102 是容器，20104 是铁丝，20210 是电器元件，20361 是铁棍，20362 是铁制零件。最多 {ItemList.MostKinds} 种物品，每种最多 {ItemList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
             null, listTags.Append($"ModManager.Makes={kind.Ids.Item}").ToArray<object>()));
         var returns = Config.Bind(section, StationChoices.ReturnsKey, defaults.Returns, new ConfigDescription(
-            $"What a {name} gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). {MaterialList.NoItems} gives nothing back. A list gives back exactly what it names, and it can name any items. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. If the list cannot be read or names an item that does not exist, the station gives back the ReturnPercent share instead, and LogOutput.log says why.\n" +
-            $"拆除{chinese}时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 {MaterialList.NoItems} 什么都不返还。写清单就照清单返还，可以是任何物品。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+            $"What a {name} gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). {ItemList.None} gives nothing back. A list gives back exactly what it names, and it can name any items. Up to {ItemList.MostKinds} different items, up to {ItemList.MostOfOne} of each. If the list cannot be read or names an item that does not exist, the station gives back the ReturnPercent share instead, and LogOutput.log says why.\n" +
+            $"拆除{chinese}时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 {ItemList.None} 什么都不返还。写清单就照清单返还，可以是任何物品。最多 {ItemList.MostKinds} 种物品，每种最多 {ItemList.MostOfOne} 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
             null, listTags.Concat(new[] { "ModManager.AutoWhenBlank", $"ModManager.ReturnsOf={StationChoices.MaterialsKey}" }).ToArray<object>()));
         var price = Config.Bind(section, "ShopPrice", defaults.ShopPrice, new ConfigDescription(
             $"What the flowerpot shops ask for a {name} before the disaster. The {growBox} costs {growBoxPrice} there and the Hydroponic Station (Large) 150.\n" +
@@ -163,15 +164,15 @@ public sealed class Plugin : BasePlugin
     {
         var kind = Rack.Kind;
         var defaults = kind.Defaults;
-        var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={MaterialList.MostKinds}", $"ModManager.MaxCount={MaterialList.MostOfOne}" };
+        var listTags = new[] { "ModManager.Control=ItemCounts", $"ModManager.MaxKinds={ItemList.MostKinds}", $"ModManager.MaxCount={ItemList.MostOfOne}" };
 
         var materials = Config.Bind(kind.Section, StationChoices.MaterialsKey, defaults.Materials, new ConfigDescription(
-            $"What crafting a Grow Rack Package takes, written as item id:count pairs split by commas. 20106 is Wooden Plank, 20361 Iron Rod and 20104 Wire. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
-            $"制作立体种植架包裹所需的材料，写成「物品id:数量」，用逗号隔开。20106 是木板，20361 是铁棍，20104 是铁丝。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
+            $"What crafting a Grow Rack Package takes, written as item id:count pairs split by commas. 20106 is Wooden Plank, 20361 Iron Rod and 20104 Wire. Up to {ItemList.MostKinds} different items, up to {ItemList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
+            $"制作立体种植架包裹所需的材料，写成「物品id:数量」，用逗号隔开。20106 是木板，20361 是铁棍，20104 是铁丝。最多 {ItemList.MostKinds} 种物品，每种最多 {ItemList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
             null, listTags.Append($"ModManager.Makes={kind.Ids.Item}").ToArray<object>()));
         var returns = Config.Bind(kind.Section, StationChoices.ReturnsKey, defaults.Returns, new ConfigDescription(
-            $"What a Grow Rack gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). {MaterialList.NoItems} gives nothing back for the rack itself. Its upgrades always give back the ReturnPercent share of what they cost, on top of this. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. If the list cannot be read or names an item that does not exist, the ReturnPercent share is used, and LogOutput.log says why.\n" +
-            $"拆除立体种植架时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 {MaterialList.NoItems} 则种植架本身什么都不返还。已装的升级另外按 ReturnPercent 返还材料。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
+            $"What a Grow Rack gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). {ItemList.None} gives nothing back for the rack itself. Its upgrades always give back the ReturnPercent share of what they cost, on top of this. Up to {ItemList.MostKinds} different items, up to {ItemList.MostOfOne} of each. If the list cannot be read or names an item that does not exist, the ReturnPercent share is used, and LogOutput.log says why.\n" +
+            $"拆除立体种植架时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 {ItemList.None} 则种植架本身什么都不返还。已装的升级另外按 ReturnPercent 返还材料。最多 {ItemList.MostKinds} 种物品，每种最多 {ItemList.MostOfOne} 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
             null, listTags.Concat(new[] { "ModManager.AutoWhenBlank", $"ModManager.ReturnsOf={StationChoices.MaterialsKey}" }).ToArray<object>()));
         var price = Config.Bind(kind.Section, "ShopPrice", defaults.ShopPrice, new ConfigDescription(
             "What the flowerpot shops ask for a Grow Rack before the disaster. The Hydroponic Station (Large) costs 150 there.\n灾难前花盆商店卖立体种植架的价格。全光谱水培站（大）在那里卖 150。",
@@ -198,14 +199,7 @@ public sealed class Plugin : BasePlugin
             TableWakes.Wake();
         }, materials, returns, price, stock, _uninstallPrep!, _returnPercent!);
 
-        var costs = Rack.Steps.Select(step => (
-            Materials: Config.Bind(Rack.UpgradeSection, step.Setting + StationChoices.MaterialsKey, step.Materials, new ConfigDescription(
-                $"What the {step.Name.En} upgrade costs, written as item id:count pairs split by commas. {MaterialList.NoItems} makes it free. Up to {MaterialList.MostKinds} different items, up to {MaterialList.MostOfOne} of each. A list the game cannot use falls back to the default, and LogOutput.log says why.\n" +
-                $"升级「{step.Name.Zh}」所需的材料，写成「物品id:数量」，用逗号隔开。写 {MaterialList.NoItems} 表示免费。最多 {MaterialList.MostKinds} 种物品，每种最多 {MaterialList.MostOfOne} 个。游戏用不了的清单会改用默认值，原因写在 LogOutput.log 里。",
-                null, listTags.ToArray<object>())),
-            Level: Config.Bind(Rack.UpgradeSection, step.Setting + "Level", step.Level, new ConfigDescription(
-                $"The Planting level the {step.Name.En} upgrade needs. 0 needs none.\n升级「{step.Name.Zh}」需要的种植等级。0 表示没有要求。",
-                new AcceptableValueRange<int>(0, Unlocks.TopPlantingLevel))))).ToArray();
+        var costs = new UpgradeCostSettings(Config, Rack.UpgradeSection, Rack.Steps, RackSettingWords.Level, Unlocks.TopPlantingLevel);
 
         ConfigEntry<float> Growth(string key, Phrase name, float value, string note, string noteZh) => Config.Bind(Rack.StatsSection, key, value, new ConfigDescription(
             $"How much faster plants grow in a Grow Rack with {name.En}: 0.5 is 50% faster.{note}\n装有「{name.Zh}」的立体种植架里，植物生长加快多少：0.5 表示快一半。{noteZh}", new AcceptableValueRange<float>(0f, 5f)));
@@ -235,19 +229,19 @@ public sealed class Plugin : BasePlugin
 
         RackSettings ReadRack() => new()
         {
-            Steps = costs.Select(cost => new RackStepSettings(cost.Materials.Value, cost.Level.Value)).ToArray(),
+            Steps = costs.Read(),
             Growth = new[] { compost.Value, rich.Value, column.Value },
             Light = new[] { barLight.Value, panelLight.Value },
             Heat = new[] { fanHeat.Value, bedHeat.Value },
             Power = new RackPower(barPower.Value, panelPower.Value, fanPower.Value, bedPower.Value, waterPower.Value, pestPower.Value, armPower.Value, columnPower.Value),
         };
 
-        ModManagerAnswers.RackSettings = ReadRack;
+        ModManagerAnswers.UpgradeProblem = costs.Problem;
         LiveSettings.Watch(() =>
         {
             CurrentSettings.Rack = ReadRack();
             TableWakes.Wake();
-        }, costs.SelectMany(cost => new ConfigEntryBase[] { cost.Materials, cost.Level })
+        }, costs.Entries
             .Concat(new ConfigEntryBase[] { compost, rich, column, barLight, panelLight, fanHeat, bedHeat, barPower, panelPower, fanPower, bedPower, waterPower, pestPower, armPower, columnPower }).ToArray());
     }
 

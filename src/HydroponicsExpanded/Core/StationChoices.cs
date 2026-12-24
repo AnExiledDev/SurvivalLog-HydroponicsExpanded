@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit;
 using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
@@ -10,7 +11,7 @@ namespace HydroponicsExpanded.Core;
 /// be, what taking it down gives back and why the player's list could not be used, and the Return percent share of
 /// the materials, which a blank Returns gives back.
 /// </summary>
-public sealed record StationChoice(StationKind Kind, int[] Materials, MaterialProblem? MaterialsProblem, int[] Back, MaterialProblem? ReturnsProblem, int[] Share, int Percent);
+public sealed record StationChoice(StationKind Kind, int[] Materials, ItemListProblem? MaterialsProblem, int[] Back, ItemListProblem? ReturnsProblem, int[] Share, int Percent);
 
 /// <summary>
 /// Settles every station's materials and returns at once, in the order of <see cref="StationRows.All"/>, for the table
@@ -36,11 +37,11 @@ public static class StationChoices
 
             // The earlier stations' materials as chosen, and the later ones' defaults, which each may fall back to.
             var taken = chosen.Select(done => (done.Kind, (IReadOnlyList<int>)done.Materials, false))
-                .Concat(StationRows.All.Skip(i + 1).Select(later => (later, (IReadOnlyList<int>)MaterialList.Standard(later.Defaults.Materials), true)));
+                .Concat(StationRows.All.Skip(i + 1).Select(later => (later, (IReadOnlyList<int>)ItemList.Standard(later.Defaults.Materials), true)));
             var (materials, problem) = MaterialList.Choose(wanted.Materials, kind, isItem, recipeUsing, taken, recipeName);
             var (back, returnsProblem) = MaterialList.Returns(wanted.Returns, materials, wanted.ReturnPercent, isItem);
 
-            chosen.Add(new StationChoice(kind, materials, problem, back, returnsProblem, MaterialList.GivenBack(materials, wanted.ReturnPercent), wanted.ReturnPercent));
+            chosen.Add(new StationChoice(kind, materials, problem, back, returnsProblem, ItemList.GivenBack(materials, wanted.ReturnPercent), wanted.ReturnPercent));
         }
 
         return chosen;
@@ -56,7 +57,7 @@ public static class StationChoices
 
     /// <summary>What a blank Returns gives back now, written like the setting.</summary>
     public static string Blank(IReadOnlyList<StationChoice> choices, string section, string key) =>
-        key == ReturnsKey && Find(choices, section) is { } choice ? MaterialList.Pairs(choice.Share) : "";
+        key == ReturnsKey && Find(choices, section) is { } choice ? ItemList.Pairs(choice.Share) : "";
 
     public static string BlankNote(IReadOnlyList<StationChoice> choices, string section, string key, bool isChinese) =>
         key == ReturnsKey && Find(choices, section) is { } choice ? Texts.ReturnsNotes.Blank.Say(isChinese, choice.Percent) : "";

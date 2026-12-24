@@ -19,27 +19,10 @@ public static class ModManagerAnswers
     /// <summary>Each station's settings as the config holds them now, in the order of <see cref="StationRows.All"/>.</summary>
     internal static Func<IReadOnlyList<StationSettings>>? Settings { get; set; }
 
-    /// <summary>The Grow Rack's upgrades as the config holds them now.</summary>
-    internal static Func<RackSettings>? RackSettings { get; set; }
+    /// <summary>The same question about the Grow Rack's upgrade costs. Answers null for any other setting.</summary>
+    internal static Func<string, string, string?> UpgradeProblem { get; set; } = (_, _) => null;
 
-    public static string Problem(string section, string key) => section == Rack.UpgradeSection ? UpgradeProblem(key) : StationChoices.Problem(Choices(), section, key, GameLanguage.IsChinese());
-
-    /// <summary>Why an upgrade cannot use its materials list, or "" when it can.</summary>
-    private static string UpgradeProblem(string key)
-    {
-        for (var i = 0; i < Rack.Steps.Count; i++)
-        {
-            if (key != Rack.Steps[i].Setting + StationChoices.MaterialsKey) continue;
-
-            var items = GameSingleton.Existing<ConfigManager>()?._Config_Item_Dict;
-            Func<int, bool> isItem = items != null && items.Count > 0 ? items.ContainsKey : _ => true;
-            var settings = RackSettings?.Invoke() ?? CurrentSettings.Rack;
-
-            return RackCost.Of(settings.Steps[i].Materials, Rack.Steps[i], isItem).Problem?.Reason.Pick(GameLanguage.IsChinese()) ?? "";
-        }
-
-        return "";
-    }
+    public static string Problem(string section, string key) => UpgradeProblem(section, key) ?? StationChoices.Problem(Choices(), section, key, GameLanguage.IsChinese());
 
     public static string Blank(string section, string key) => StationChoices.Blank(Choices(), section, key);
 

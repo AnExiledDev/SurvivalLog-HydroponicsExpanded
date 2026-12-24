@@ -70,11 +70,11 @@ public static partial class Texts
         public static readonly Phrase Hot = new("Hot", "炎热");
         public static readonly Phrase CanHappen = new("Can happen", "可能出现");
         public static readonly Phrase Never = new("Never", "不会");
-
-        /// <summary>Under an upgrade's materials setting when the list can't be used. {0} is why, from <see cref="ListProblems"/>.</summary>
-        public static readonly Phrase Unreadable = new("The list cannot be read ({0}), so this upgrade keeps its default materials.", "这份清单无法读取（{0}），这项升级会改用默认材料。");
-
-        /// <summary>{0} is the item id.</summary>
-        public static readonly Phrase NoSuchItem = new("The game has no item {0}, so this upgrade keeps its default materials.", "游戏里没有物品 {0}，这项升级会改用默认材料。");
     }
+}
+
+/// <summary>Words that go into the descriptions of the Grow Rack's settings. The whole description is translated, so these are not on their own.</summary>
+public static class RackSettingWords
+{
+    public static readonly Phrase Level = new("Planting level", "种植等级");
 }

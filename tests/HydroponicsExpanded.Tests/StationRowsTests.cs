@@ -1,3 +1,4 @@
+using ExiledToolkit;
 using HydroponicsExpanded.Core;
 using Xunit;
 
@@ -7,7 +8,7 @@ public class StationRowsTests
 {
     private static StationKind Kind(string size) => StationRows.Stations.Single(kind => kind.Size == size);
 
-    private static StationPlan Plan(StationKind kind) => StationRows.Plan(kind, MaterialList.Standard(kind.Defaults.Materials), kind.Defaults);
+    private static StationPlan Plan(StationKind kind) => StationRows.Plan(kind, ItemList.Standard(kind.Defaults.Materials), kind.Defaults);
 
     private static RowPlan Row(StationPlan plan, Table table) => plan.Rows.Single(row => row.Table == table);
 
@@ -108,7 +109,7 @@ public class StationRowsTests
     [Fact]
     public void NoDefaultRecipeIsFiledUnderAnotherOnesKey()
     {
-        var keys = StationRows.Stations.Select(kind => StationRows.MaterialKey(MaterialList.Standard(kind.Defaults.Materials))).Append(StationRows.MaterialKey(LargeMaterials)).ToList();
+        var keys = StationRows.Stations.Select(kind => StationRows.MaterialKey(ItemList.Standard(kind.Defaults.Materials))).Append(StationRows.MaterialKey(LargeMaterials)).ToList();
 
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }
@@ -208,7 +209,7 @@ public class StationRowsTests
     public void AnotherRecipeWithTheSameMaterialsStopsTheWholeStation()
     {
         var kind = StationRows.Medium;
-        var ours = StationRows.MaterialKey(MaterialList.Standard(kind.Defaults.Materials));
+        var ours = StationRows.MaterialKey(ItemList.Standard(kind.Defaults.Materials));
         var problems = StationRows.Problems(Plan(kind), (table, id) => IsStock(kind, table, id) ? Slot.Stock : Slot.Empty, materials => StationRows.MaterialKey(materials) == ours ? 555 : null);
 
         Assert.Equal(new[] { "Recipe 555 already uses the same materials, so only one of the two could be crafted" }, problems);

@@ -1,3 +1,4 @@
+using ExiledToolkit;
 using ExiledToolkit.Upgrades;
 using HydroponicsExpanded.Core;
 using Xunit;
@@ -7,7 +8,7 @@ namespace HydroponicsExpanded.Tests;
 public sealed class RackTests
 {
     private static readonly RackSettings Settings = RackSettings.Defaults;
-    private static readonly IReadOnlyList<RackCost> Costs = RackCost.All(Settings, _ => true);
+    private static readonly UpgradeCosts Costs = new(Rack.Steps, Settings.Steps, _ => true);
 
     private static readonly UpgradeSet Set = new()
     {
@@ -18,7 +19,7 @@ public sealed class RackTests
         FirstPlantId = Rack.FirstRow,
         StockFurnitureId = Rack.Kind.Stock.Furniture,
         StockPlantId = Rack.Kind.Stock.Plant,
-        Tracks = Rack.Tracks(Settings, Costs),
+        Tracks = Rack.Tracks(Costs),
         Yours = Texts.Rack.Yours,
         Stats = levels => Rack.Stats(levels, Settings),
         WriteRows = _ => true,
@@ -131,28 +132,8 @@ public sealed class RackTests
     [Fact]
     public void Every_upgrade_can_be_paid_for_with_its_default_list()
     {
-        Assert.All(Costs, cost => Assert.Null(cost.Problem));
-        Assert.All(Costs, cost => Assert.NotEmpty(cost.Items));
-    }
-
-    [Fact]
-    public void A_list_that_cannot_be_read_costs_the_default_and_says_so()
-    {
-        var step = Rack.Steps[0];
-        var broken = RackCost.Of("planks", step, _ => true);
-
-        Assert.NotNull(broken.Problem);
-        Assert.Equal(RackCost.Of(step.Materials, step, _ => true).Materials, broken.Materials);
-        Assert.NotNull(RackCost.Of("99999999:1", step, id => id != 99999999).Problem);
-    }
-
-    [Fact]
-    public void An_upgrade_can_be_free()
-    {
-        var free = RackCost.Of(MaterialList.NoItems, Rack.Steps[0], _ => true);
-
-        Assert.Null(free.Problem);
-        Assert.Empty(free.Items);
+        Assert.Empty(Costs.Problems);
+        Assert.All(Costs.Costs, cost => Assert.NotEmpty(cost.Materials));
     }
 
     [Fact]

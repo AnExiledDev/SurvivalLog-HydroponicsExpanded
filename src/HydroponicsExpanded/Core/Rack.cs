@@ -63,7 +63,7 @@ public static class Rack
     };
 
     /// <summary>Every upgrade, track by track, each track in the order it is built.</summary>
-    public static readonly IReadOnlyList<RackStep> Steps = new RackStep[]
+    public static readonly IReadOnlyList<UpgradeOption> Steps = new UpgradeOption[]
     {
         new(Layers, "SecondLayer", Texts.Rack.SecondLayer, Texts.Rack.SecondLayerText, "20106:6, 20361:4, 20360:3", 2),
         new(Layers, "ThirdLayer", Texts.Rack.ThirdLayer, Texts.Rack.ThirdLayerText, "20106:8, 20361:6, 20373:4", 4),
@@ -92,17 +92,8 @@ public static class Rack
     };
 
     /// <summary>The upgrades with what each costs and needs now. The caller adds what only the game can answer.</summary>
-    public static IReadOnlyList<UpgradeTrack> Tracks(RackSettings settings, IReadOnlyList<RackCost> costs) =>
-        TrackList.Select(track => new UpgradeTrack(track.Id, track.Name, track.Icon, Steps
-            .Select((step, at) => (Step: step, At: at))
-            .Where(pair => pair.Step.Track == track.Id)
-            .Select(pair => new UpgradeStep(pair.Step.Name, pair.Step.Text)
-            {
-                Materials = costs[pair.At].Items,
-                Level = settings.Steps[pair.At].Level,
-                Needs = pair.Step.Need is { } need ? new[] { need } : Array.Empty<UpgradeNeed>(),
-            })
-            .ToArray())).ToArray();
+    public static IReadOnlyList<UpgradeTrack> Tracks(UpgradeCosts costs) =>
+        TrackList.Select(track => new UpgradeTrack(track.Id, track.Name, track.Icon, costs.Steps(track.Id))).ToArray();
 
     /// <summary>Layers of beds, 1 to 3.</summary>
     public static int LayerCount(UpgradeLevels levels) => levels[Layers] + 1;
@@ -170,7 +161,7 @@ public static class Rack
     /// <param name="percent">The share of each upgrade's materials that comes back too.</param>
     /// <param name="upgradeButton">The Upgrade button, or null while the game has no row for it. A furniture row that names a button the game lacks breaks its menu.</param>
     /// <param name="buttons">The Large Station's own buttons.</param>
-    public static IReadOnlyList<RowPlan> Rows(UpgradeLevels levels, RackSettings settings, IReadOnlyList<RackCost> costs, int price, IReadOnlyList<int> givenBack, int percent, IReadOnlyList<int> buttons, int? upgradeButton)
+    public static IReadOnlyList<RowPlan> Rows(UpgradeLevels levels, RackSettings settings, UpgradeCosts costs, int price, IReadOnlyList<int> givenBack, int percent, IReadOnlyList<int> buttons, int? upgradeButton)
     {
         var name = Kind.Lines.First(line => line.Key == Kind.Key("Name"));
         var des = Kind.Lines.First(line => line.Key == Kind.Key("Des"));
@@ -189,7 +180,7 @@ public static class Rack
                 new RowField("ResName", Kind.ResName),
                 new RowField("ICON", Kind.WebIcon),
                 new RowField("FurniturePrice", price),
-                new RowField("RemoveGet", givenBack.Concat(UpgradesGiveBack(levels, costs, percent)).ToArray()),
+                new RowField("RemoveGet", givenBack.Concat(costs.GivenBack(levels, percent)).ToArray()),
                 new RowField("FurnitureFunc", (upgradeButton is { } button ? buttons.Where(id => id != button).Append(button) : buttons).ToArray()),
                 // One entry in the encyclopedia is enough, for the rack with no upgrades.
                 new RowField("InCodex", levels.FurnitureId == FirstRow),
@@ -218,18 +209,6 @@ public static class Rack
         new RowField("WeedControl", isPowered && levels[Weeding] > 0 ? -1f : 0f),
         new RowField("DryControl", isPowered && levels[Water] > 0 ? -1f : 0f),
     });
-
-    /// <summary>The share of every upgrade on it that a rack gives back when it is taken down.</summary>
-    public static IReadOnlyList<int> UpgradesGiveBack(UpgradeLevels levels, IReadOnlyList<RackCost> costs, int percent)
-    {
-        var spent = Steps.Select((step, at) => (step.Track, At: at))
-            .GroupBy(pair => pair.Track)
-            .SelectMany(track => track.Take(levels[track.Key]))
-            .SelectMany(pair => costs[pair.At].Materials)
-            .ToArray();
-
-        return spent.Length == 0 ? spent : MaterialList.GivenBack(spent, percent);
-    }
 
     /// <summary>
     /// A growing plant's planting time after its growth time changed from <paramref name="before"/> to

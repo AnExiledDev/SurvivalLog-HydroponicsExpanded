@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using ExiledToolkit;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -33,7 +32,7 @@ internal static class RackUpgrades
     }
 
     /// <summary>The Grow Rack as Exiled's Toolkit needs it, with today's costs.</summary>
-    public static UpgradeSet Set(RackSettings settings, IReadOnlyList<RackCost> costs) => _set = new UpgradeSet
+    public static UpgradeSet Set(RackSettings settings, UpgradeCosts costs) => _set = new UpgradeSet
     {
         Guid = Plugin.Guid,
         Id = Rack.SetId,
@@ -42,7 +41,7 @@ internal static class RackUpgrades
         FirstPlantId = Rack.FirstRow,
         StockFurnitureId = Rack.Kind.Stock.Furniture,
         StockPlantId = Rack.Kind.Stock.Plant,
-        Tracks = Rack.Tracks(settings, costs),
+        Tracks = Rack.Tracks(costs),
         Level = () => GameSingleton.Existing<BattleLogicWorld>()?._ProficiencyManager?.GetLevel(ProficiencyType.Plant) ?? 0,
         LevelText = Texts.Rack.Level,
         Yours = Texts.Rack.Yours,
@@ -54,9 +53,6 @@ internal static class RackUpgrades
         SavesAsStock = () => UninstallPrep.IsOn,
     };
 
-    /// <summary>The upgrades of the rack on this furniture row, or null for other furniture.</summary>
-    public static UpgradeLevels? LevelsOf(int furnitureRow) => _set?.LevelsOf(furnitureRow);
-
     public static UpgradeSet? Upgrades => _set;
 
     public static UpgradeLevels? NoUpgrades => _set?.Base;
@@ -67,22 +63,12 @@ internal static class RackUpgrades
     public static void ForgetUnpowered() => Unpowered.Clear();
 
     /// <summary>Gives every placed rack all its upgrades for nothing.</summary>
-    public static string FinishAll()
+    public static string FinishAll() => FurnitureUpgrades.GiveAll(Rack.SetId) switch
     {
-        var furnitures = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAllFurnitures();
-
-        if (furnitures == null || _set == null) return "load a save first";
-
-        var full = _set.With(_set.Tracks.Select(track => new KeyValuePair<string, int>(track.Id, track.Steps.Count)));
-        var racks = new List<long>();
-
-        for (var i = 0; i < furnitures.Count; i++)
-            if (furnitures[i] is { } furniture && _set.LevelsOf(furniture._AgentConfigId_k__BackingField) != null) racks.Add(furniture.InstanceId);
-
-        if (racks.Count == 0) return "there is no Grow Rack here";
-
-        return $"{racks.Count(id => FurnitureUpgrades.Give(id, full))} of {racks.Count} Grow Racks upgraded";
-    }
+        null => "load a save first",
+        { Placed: 0 } => "there is no Grow Rack here",
+        var (upgraded, placed) => $"{upgraded} of {placed} Grow Racks upgraded",
+    };
 
     /// <summary>Brings the plant in a rack up to the rack's rows as they are now.</summary>
     public static void Refresh(PlantComponent plant)
@@ -93,7 +79,7 @@ internal static class RackUpgrades
 
     private static void Changed(long instanceId, UpgradeLevels before, UpgradeLevels after)
     {
-        RackModel.Refresh(instanceId, after);
+        RackModel.Placed.Refresh(instanceId, after);
 
         var agent = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(instanceId);
 

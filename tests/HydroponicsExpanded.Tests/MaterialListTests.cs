@@ -1,3 +1,4 @@
+using ExiledToolkit;
 using ExiledToolkit.Kit;
 using HydroponicsExpanded.Core;
 using Xunit;
@@ -9,7 +10,7 @@ public class MaterialListTests
     // The Small Station; its default is what a list that cannot be used falls back to.
     private static readonly StationKind Station = StationRows.Small;
 
-    private static readonly int[] Fallback = MaterialList.Standard(StationRows.Small.Defaults.Materials);
+    private static readonly int[] Fallback = ItemList.Standard(StationRows.Small.Defaults.Materials);
 
     private static bool AnyItem(int id) => true;
 
@@ -20,14 +21,14 @@ public class MaterialListTests
     [Fact]
     public void EachPairBecomesThatManyPiecesInOrder()
     {
-        Assert.True(MaterialList.TryParse("20004:4, 20104:2", out var materials, out _));
+        Assert.True(ItemList.TryParse("20004:4, 20104:2", out var materials, out _));
         Assert.Equal(new[] { 20004, 20004, 20004, 20004, 20104, 20104 }, materials);
     }
 
     [Fact]
     public void AnItemListedTwiceIsAddedUp()
     {
-        Assert.True(MaterialList.TryParse("20004:2; 20104:1, 20004:3", out var materials, out _));
+        Assert.True(ItemList.TryParse("20004:2; 20104:1, 20004:3", out var materials, out _));
         Assert.Equal(new[] { 20004, 20004, 20004, 20004, 20004, 20104 }, materials);
     }
 
@@ -43,7 +44,7 @@ public class MaterialListTests
     [InlineData("1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1")]
     public void AListTheRecipeCannotUseIsRefusedWithAReason(string text)
     {
-        Assert.False(MaterialList.TryParse(text, out var materials, out var problem));
+        Assert.False(ItemList.TryParse(text, out var materials, out var problem));
         Assert.Empty(materials);
         Assert.NotEmpty(problem.En);
         Assert.NotEmpty(problem.Zh);
@@ -52,7 +53,7 @@ public class MaterialListTests
     [Fact]
     public void SevenDifferentMaterialsAreAllowed()
     {
-        Assert.True(MaterialList.TryParse("1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1", out var materials, out _));
+        Assert.True(ItemList.TryParse("1:1, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1", out var materials, out _));
         Assert.Equal(7, materials.Length);
     }
 
@@ -132,16 +133,16 @@ public class MaterialListTests
     [InlineData("20312:2, 20004:9", 50, "20312:2,20004:9")]
     public void TakingAStationDownGivesBackWhatReturnsSays(string returns, int percent, string expected)
     {
-        var (back, problem) = MaterialList.Returns(returns, MaterialList.Standard("20004:5, 20104:3, 20210:3, 20373:1"), percent, AnyItem);
+        var (back, problem) = MaterialList.Returns(returns, ItemList.Standard("20004:5, 20104:3, 20210:3, 20373:1"), percent, AnyItem);
 
-        Assert.Equal(expected, MaterialList.Pairs(back));
+        Assert.Equal(expected, ItemList.Pairs(back));
         Assert.Null(problem);
     }
 
     [Fact]
     public void AReturnsListTheGameCannotUseGivesBackTheShareAndSaysWhy()
     {
-        var made = MaterialList.Standard("20004:4");
+        var made = ItemList.Standard("20004:4");
         var (unread, unreadWhy) = MaterialList.Returns("20004", made, 50, AnyItem);
         var (missing, missingWhy) = MaterialList.Returns("99999:1", made, 50, id => id != 99999);
 
@@ -155,7 +156,7 @@ public class MaterialListTests
     [Fact]
     public void ABrokenDefaultIsTheModsOwnMistakeAndThrows()
     {
-        Assert.Throws<ArgumentException>(() => MaterialList.Standard("20004"));
+        Assert.Throws<ArgumentException>(() => ItemList.Standard("20004"));
     }
 
     [Theory]
@@ -163,7 +164,7 @@ public class MaterialListTests
     [InlineData("Small")]
     public void EachStationsDefaultParses(string size)
     {
-        Assert.NotEmpty(MaterialList.Standard(StationRows.Stations.Single(kind => kind.Size == size).Defaults.Materials));
+        Assert.NotEmpty(ItemList.Standard(StationRows.Stations.Single(kind => kind.Size == size).Defaults.Materials));
     }
 
     // Taking a station down gives back about half of its materials by default, like the game's furniture: half of
@@ -174,7 +175,7 @@ public class MaterialListTests
     [InlineData("20004:5, 20104:3, 20210:3, 20373:1", "20004:3, 20104:2, 20210:1")]
     public void TakingAStationDownGivesBackAboutHalf(string made, string back)
     {
-        Assert.Equal(MaterialList.Standard(back), MaterialList.GivenBack(MaterialList.Standard(made)));
+        Assert.Equal(ItemList.Standard(back), ItemList.GivenBack(ItemList.Standard(made), MaterialList.DefaultReturnPercent));
     }
 
     // ReturnPercent: the player's share of the recipe comes back, rounded down per material, topped up to the total.
@@ -186,31 +187,31 @@ public class MaterialListTests
     [InlineData(100, "20004:5, 20104:3, 20210:3, 20373:1")]
     public void TakingAStationDownGivesBackTheSetShare(int percent, string back)
     {
-        var expected = back.Length == 0 ? new int[0] : MaterialList.Standard(back);
+        var expected = back.Length == 0 ? new int[0] : ItemList.Standard(back);
 
-        Assert.Equal(expected, MaterialList.GivenBack(MaterialList.Standard("20004:5, 20104:3, 20210:3, 20373:1"), percent));
+        Assert.Equal(expected, ItemList.GivenBack(ItemList.Standard("20004:5, 20104:3, 20210:3, 20373:1"), percent));
     }
 
     [Fact]
     public void AShareOutsideNoneToAllIsHeldToIt()
     {
-        var made = MaterialList.Standard("20004:5, 20104:3");
+        var made = ItemList.Standard("20004:5, 20104:3");
 
-        Assert.Equal(made, MaterialList.GivenBack(made, 250));
-        Assert.Empty(MaterialList.GivenBack(made, -10));
+        Assert.Equal(made, ItemList.GivenBack(made, 250));
+        Assert.Empty(ItemList.GivenBack(made, -10));
     }
 
     [Fact]
     public void ARecipeOfOnePieceStillGivesThatPieceBack()
     {
-        Assert.Equal(new[] { 20004 }, MaterialList.GivenBack(new[] { 20004 }));
+        Assert.Equal(new[] { 20004 }, ItemList.GivenBack(new[] { 20004 }, MaterialList.DefaultReturnPercent));
     }
 
     [Fact]
     public void NothingComesBackMoreThanItWentIn()
     {
         var materials = new[] { 1, 2, 3, 4, 5, 6, 7 };
-        var back = MaterialList.GivenBack(materials);
+        var back = ItemList.GivenBack(materials, MaterialList.DefaultReturnPercent);
 
         Assert.Equal(3, back.Length);
         Assert.Equal(back.Length, back.Distinct().Count());

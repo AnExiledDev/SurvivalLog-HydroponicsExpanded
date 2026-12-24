@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit;
 using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
@@ -196,7 +197,7 @@ public static class StationRows
                 new RowField("ICON", kind.WebIcon),
                 new RowField("FurniturePrice", settings.ShopPrice),
                 // What taking it down gives back. The copied row would give the grow box's parts.
-                new RowField("RemoveGet", (givenBack ?? MaterialList.GivenBack(materials, settings.ReturnPercent)).ToArray()),
+                new RowField("RemoveGet", (givenBack ?? ItemList.GivenBack(materials, settings.ReturnPercent)).ToArray()),
             }),
             // The Large Station's plant row: the light and heat it gives when powered, and the pests, weeds and dryness it
             // keeps off, with the grow box's plant count.

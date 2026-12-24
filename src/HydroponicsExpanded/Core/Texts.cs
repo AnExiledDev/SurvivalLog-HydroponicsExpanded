@@ -1,3 +1,4 @@
+using ExiledToolkit;
 using ExiledToolkit.Kit;
 
 namespace HydroponicsExpanded.Core;
@@ -46,30 +47,11 @@ public static partial class Texts
         public static readonly Phrase OchreRed = new("Ochre Red", "赭红");
     }
 
-    /// <summary>Why a list of item id:count pairs cannot be read. Each fills a slot in a line below.</summary>
-    public static class ListProblems
-    {
-        public static readonly Phrase Empty = new("it lists no materials", "清单里没有材料");
-
-        /// <summary>{0} is the pair as written.</summary>
-        public static readonly Phrase NotAPair = new("'{0}' is not written as item id:count", "「{0}」没有写成「物品编号:数量」");
-
-        /// <summary>{0} is the pair as written, {1} the most of one material.</summary>
-        public static readonly Phrase OutOfRange = new("'{0}' needs an item id above 0 and a count from 1 to {1}", "「{0}」的物品编号要大于 0，数量要在 1 到 {1} 之间");
-
-        /// <summary>{0} is the item id, {1} how many the list has in all, {2} the most of one material.</summary>
-        public static readonly Phrase TooManyOfOne = new("item {0} is listed {1} times, more than {2}", "物品 {0} 一共列了 {1} 个，超过了 {2} 个");
-
-        /// <summary>{0} is how many different materials the list has, {1} the most a recipe can show.</summary>
-        public static readonly Phrase TooManyKinds = new("it lists {0} different materials, more than the {1} a recipe can show", "清单里有 {0} 种材料，超过了配方能显示的 {1} 种");
-    }
-
-    /// <summary>Mod Manager's notes on a station's Materials setting when the station can't use the list.</summary>
     public static class MaterialsNotes
     {
         public static readonly Phrase Empty = new("The list is empty, so the station keeps its default materials.", "材料清单是空的，水培站会改用默认材料。");
 
-        /// <summary>{0} is why, from <see cref="ListProblems"/>.</summary>
+        /// <summary>{0} is why, from <see cref="ItemList"/>.</summary>
         public static readonly Phrase Unreadable = new("The list cannot be read ({0}), so the station keeps its default materials.", "这份清单无法读取（{0}），水培站会改用默认材料。");
 
         /// <summary>{0} is the item id.</summary>
@@ -102,7 +84,7 @@ public static partial class Texts
     /// <summary>Mod Manager's notes on a station's Returns setting.</summary>
     public static class ReturnsNotes
     {
-        /// <summary>{0} is why, from <see cref="ListProblems"/>.</summary>
+        /// <summary>{0} is why, from <see cref="ItemList"/>.</summary>
         public static readonly Phrase Unreadable = new("The list cannot be read ({0}), so taking the station down gives back its Return percent share.", "这份清单无法读取（{0}），拆除时改按「Return percent」返还。");
 
         /// <summary>{0} is the item id.</summary>
