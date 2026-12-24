@@ -186,9 +186,9 @@
       "text": "«Выращивание», уровень {0}"
     },
     "HydroponicsExpanded.Texts.Rack.Layers": {
-      "en": "Layers",
+      "en": "Rack layers",
       "zh": "层数",
-      "text": "Ярусы"
+      "text": "Ярусы стеллажа"
     },
     "HydroponicsExpanded.Texts.Rack.Soil": {
       "en": "Soil",
@@ -356,9 +356,9 @@
       "text": "Скорость роста"
     },
     "HydroponicsExpanded.Texts.Rack.Light": {
-      "en": "Light",
+      "en": "Light level",
       "zh": "光照",
-      "text": "Свет"
+      "text": "Сила света"
     },
     "HydroponicsExpanded.Texts.Rack.Warmth": {
       "en": "Heat",
@@ -403,12 +403,12 @@
     "HydroponicsExpanded.Texts.Rack.Medium": {
       "en": "Medium",
       "zh": "中",
-      "text": "Средне"
+      "text": "Средний"
     },
     "HydroponicsExpanded.Texts.Rack.Strong": {
       "en": "Strong",
       "zh": "强",
-      "text": "Сильно"
+      "text": "Сильный"
     },
     "HydroponicsExpanded.Texts.Rack.Warm": {
       "en": "Warm",

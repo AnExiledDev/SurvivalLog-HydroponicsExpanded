@@ -16,7 +16,7 @@ public static partial class Texts
         public static readonly Phrase Yours = new("Your rack", "你的种植架");
         public static readonly Phrase Level = new("Planting level {0}", "种植等级 {0}");
 
-        public static readonly Phrase Layers = new("Layers", "层数");
+        public static readonly Phrase Layers = new("Rack layers", "层数");
         public static readonly Phrase Soil = new("Soil", "土壤");
         public static readonly Phrase Lights = new("Grow lights", "生长灯");
         public static readonly Phrase Water = new("Watering", "灌溉");
@@ -52,7 +52,7 @@ public static partial class Texts
         public static readonly Phrase Room = new("Plant spaces", "种植格");
         public static readonly Phrase Large = new("Large plants", "大型植物");
         public static readonly Phrase Growth = new("Growth speed", "生长速度");
-        public static readonly Phrase Light = new("Light", "光照");
+        public static readonly Phrase Light = new("Light level", "光照");
         public static readonly Phrase Warmth = new("Heat", "供暖");
         public static readonly Phrase Power = new("Power", "用电");
         public static readonly Phrase Dry = new("Dry soil", "缺水");

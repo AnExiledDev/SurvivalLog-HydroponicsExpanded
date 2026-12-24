@@ -186,9 +186,9 @@
       "text": "Niveau de Culture {0}"
     },
     "HydroponicsExpanded.Texts.Rack.Layers": {
-      "en": "Layers",
+      "en": "Rack layers",
       "zh": "层数",
-      "text": "Niveaux"
+      "text": "Niveaux de l'étagère"
     },
     "HydroponicsExpanded.Texts.Rack.Soil": {
       "en": "Soil",
@@ -356,9 +356,9 @@
       "text": "Vitesse de croissance"
     },
     "HydroponicsExpanded.Texts.Rack.Light": {
-      "en": "Light",
+      "en": "Light level",
       "zh": "光照",
-      "text": "Lumière"
+      "text": "Force de la lumière"
     },
     "HydroponicsExpanded.Texts.Rack.Warmth": {
       "en": "Heat",
@@ -398,7 +398,7 @@
     "HydroponicsExpanded.Texts.Rack.None": {
       "en": "None",
       "zh": "无",
-      "text": "Aucun"
+      "text": "Aucune"
     },
     "HydroponicsExpanded.Texts.Rack.Medium": {
       "en": "Medium",

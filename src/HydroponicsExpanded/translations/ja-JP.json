@@ -186,9 +186,9 @@
       "text": "栽培レベル{0}"
     },
     "HydroponicsExpanded.Texts.Rack.Layers": {
-      "en": "Layers",
+      "en": "Rack layers",
       "zh": "层数",
-      "text": "段数"
+      "text": "ラックの段数"
     },
     "HydroponicsExpanded.Texts.Rack.Soil": {
       "en": "Soil",
@@ -356,9 +356,9 @@
       "text": "成長速度"
     },
     "HydroponicsExpanded.Texts.Rack.Light": {
-      "en": "Light",
+      "en": "Light level",
       "zh": "光照",
-      "text": "光"
+      "text": "光の強さ"
     },
     "HydroponicsExpanded.Texts.Rack.Warmth": {
       "en": "Heat",
@@ -408,7 +408,7 @@
     "HydroponicsExpanded.Texts.Rack.Strong": {
       "en": "Strong",
       "zh": "强",
-      "text": "強"
+      "text": "強い"
     },
     "HydroponicsExpanded.Texts.Rack.Warm": {
       "en": "Warm",

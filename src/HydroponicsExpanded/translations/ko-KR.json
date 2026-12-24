@@ -186,9 +186,9 @@
       "text": "재배 레벨 {0}"
     },
     "HydroponicsExpanded.Texts.Rack.Layers": {
-      "en": "Layers",
+      "en": "Rack layers",
       "zh": "层数",
-      "text": "층"
+      "text": "선반 층"
     },
     "HydroponicsExpanded.Texts.Rack.Soil": {
       "en": "Soil",
@@ -356,9 +356,9 @@
       "text": "성장 속도"
     },
     "HydroponicsExpanded.Texts.Rack.Light": {
-      "en": "Light",
+      "en": "Light level",
       "zh": "光照",
-      "text": "빛"
+      "text": "빛의 세기"
     },
     "HydroponicsExpanded.Texts.Rack.Warmth": {
       "en": "Heat",
@@ -403,7 +403,7 @@
     "HydroponicsExpanded.Texts.Rack.Medium": {
       "en": "Medium",
       "zh": "中",
-      "text": "보통"
+      "text": "중간"
     },
     "HydroponicsExpanded.Texts.Rack.Strong": {
       "en": "Strong",
