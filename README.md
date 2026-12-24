@@ -29,7 +29,7 @@ Each upgrade needs a Planting level and takes its materials when you buy it. The
 - The recipe unlocks at Planting level 1 and takes 8 Wooden Plank, 4 Iron Rod and 2 Wire. Three of the flowerpot shops sell it for 90 before the disaster.
 - In multiplayer, only the host can buy upgrades. Everyone sees them.
 
-The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The racks' names and descriptions follow the game's language pack. The game has no French pack, so French covers only the mod's settings, once you pick it in Exiled's Toolkit's `Language` setting.
+The mod comes in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The racks' names and descriptions follow the game's language pack. The game has no French pack, so in French the racks keep their English names. The upgrade screen and the settings show in French once you pick it in Exiled's Toolkit's `Language` setting.
 
 ## Getting them
 
