@@ -210,7 +210,8 @@ internal static class StationModel
 
         ours.layer = layer;
         ours.transform.SetParent(root, false);
-        ours.transform.localRotation = Quaternion.identity;
+        // Turned before anything is placed on it, so the spots, lights and collider all come out turned with it.
+        ours.transform.localRotation = Quaternion.Euler(0f, Facing.Yaw, 0f);
         ours.transform.localScale = new UnityEngine.Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
 
         var made = new List<MeshRenderer>();

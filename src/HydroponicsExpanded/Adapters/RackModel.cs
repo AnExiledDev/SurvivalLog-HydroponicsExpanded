@@ -78,7 +78,8 @@ internal static class RackModel
         var body = new GameObject(BodyName) { layer = layer };
 
         body.transform.SetParent(root, false);
-        body.transform.localRotation = Quaternion.identity;
+        // Turned before anything is placed on it, so the spots, lamps, moving parts and collider all come out turned with it.
+        body.transform.localRotation = Quaternion.Euler(0f, Facing.Yaw, 0f);
         body.transform.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
 
         var made = new List<MeshRenderer>();

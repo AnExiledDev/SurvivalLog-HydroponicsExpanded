@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- Fixed: the Hydroponic Stations and the Grow Rack faced the wall. They now face the room, and the ones you already placed turn around too.
+
 ## 0.2.3
 
 - Fixed: the game could freeze for a moment the first time you placed a station. The models are now made while your save loads, so the first load after you start the game takes a little longer.
