@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- Fixed: the game could freeze for a moment the first time you placed a station. The models are now made while your save loads, so the first load after you start the game takes a little longer.
+- Needs Exiled's Toolkit 0.50.0 or newer.
+
 ## 0.2.2
 
 - Made for Survival Log 1.2.24806. Needs Exiled's Toolkit 0.49.0 or newer.
