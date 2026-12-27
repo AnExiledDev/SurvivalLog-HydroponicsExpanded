@@ -29,7 +29,7 @@ The Grow Rack's package. Its power and growth come from its upgrades, in the two
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Materials` | `20106:8, 20361:4, 20104:2` | What crafting a Grow Rack Package takes: 8 Wooden Plank, 4 Iron Rod and 2 Wire. Written and checked like a station's `Materials`. |
+| `Materials` | `20106:6, 20361:3, 20104:2` | What crafting a Grow Rack Package takes: 6 Wooden Plank, 3 Iron Rod and 2 Wire. The workbench has room for 6 by 6 spaces, and a list that doesn't fit there can't be crafted. Written and checked like a station's `Materials`. |
 | `Returns` | blank | What a Grow Rack gives back when you take it down. Left blank, it gives back the share of its materials set by `ReturnPercent`. `none` gives nothing back for the rack itself. Its upgrades always give back the `ReturnPercent` share of what they cost, on top of this. |
 | `ShopPrice` | `90` | What the flowerpot shops ask for a Grow Rack before the disaster. Any value from `0` to `9999`. |
 | `ShopStock` | `2` | How many Grow Racks each of those shops has for sale before the disaster. `0` takes them off the shelves. Any value from `0` to `20`. |

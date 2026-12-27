@@ -59,7 +59,7 @@ public static class Rack
         Shops = new[] { 3, 6, 7 },
         Capacity = SpacesPerLayer,
         // Power and growth come from the upgrades, so the two here stay 0.
-        Defaults = new StationSettings(PowerCost: 0, GrowthBoost: 0f, Materials: "20106:8, 20361:4, 20104:2", ShopPrice: 90, ShopStock: 2),
+        Defaults = new StationSettings(PowerCost: 0, GrowthBoost: 0f, Materials: "20106:6, 20361:3, 20104:2", ShopPrice: 90, ShopStock: 2),
     };
 
     /// <summary>Every upgrade, track by track, each track in the order it is built.</summary>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5
+
+- Fixed: the Grow Rack's recipe didn't fit on the workbench, so you couldn't craft it. It now takes 6 Wooden Plank, 3 Iron Rod and 2 Wire.
+- If your settings still had the old recipe, they switch to the new one. A recipe you changed yourself stays as it is.
+
 ## 0.2.4
 
 - Fixed: the Hydroponic Stations and the Grow Rack faced the wall. They now face the room, and the ones you already placed turn around too.

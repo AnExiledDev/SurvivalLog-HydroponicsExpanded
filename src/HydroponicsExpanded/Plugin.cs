@@ -17,7 +17,7 @@ namespace HydroponicsExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.hydroponicsexpanded";
-    private const string Version = "0.2.4";
+    private const string Version = "0.2.5";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -170,6 +170,16 @@ public sealed class Plugin : BasePlugin
             $"What crafting a Grow Rack Package takes, written as item id:count pairs split by commas. 20106 is Wooden Plank, 20361 Iron Rod and 20104 Wire. Up to {ItemList.MostKinds} different items, up to {ItemList.MostOfOne} of each. A list the game cannot use (an unknown item, a dye, or the same materials as another recipe) falls back to the default, and LogOutput.log says why.\n" +
             $"制作立体种植架包裹所需的材料，写成「物品id:数量」，用逗号隔开。20106 是木板，20361 是铁棍，20104 是铁丝。最多 {ItemList.MostKinds} 种物品，每种最多 {ItemList.MostOfOne} 个。游戏用不了的清单（物品不存在、含有染料，或和别的配方材料相同）会改用默认值，原因写在 LogOutput.log 里。",
             null, listTags.Append($"ModManager.Makes={kind.Ids.Item}").ToArray<object>()));
+
+        // The old default did not fit on the workbench, and a saved value outlives a new default.
+        var moved = OldDefaults.Replace(materials.Value, OldDefaults.RackMaterials, defaults.Materials);
+
+        if (moved != materials.Value)
+        {
+            Log.LogInfo($"The Grow Rack's materials were the old default '{materials.Value}', which does not fit on the workbench. They are now the new default '{moved}'.");
+            materials.Value = moved;
+        }
+
         var returns = Config.Bind(kind.Section, StationChoices.ReturnsKey, defaults.Returns, new ConfigDescription(
             $"What a Grow Rack gives back when you take it down, written like Materials. Left blank, it gives back the share of its materials set by ReturnPercent (under Dismantle). {ItemList.None} gives nothing back for the rack itself. Its upgrades always give back the ReturnPercent share of what they cost, on top of this. Up to {ItemList.MostKinds} different items, up to {ItemList.MostOfOne} of each. If the list cannot be read or names an item that does not exist, the ReturnPercent share is used, and LogOutput.log says why.\n" +
             $"拆除立体种植架时返还的物品，写法和 Materials 一样。留空时按 Dismantle 下的 ReturnPercent 返还一部分材料。写 {ItemList.None} 则种植架本身什么都不返还。已装的升级另外按 ReturnPercent 返还材料。最多 {ItemList.MostKinds} 种物品，每种最多 {ItemList.MostOfOne} 个。清单无法读取或里面有不存在的物品时，会改按 ReturnPercent 返还，原因写在 LogOutput.log 里。",
