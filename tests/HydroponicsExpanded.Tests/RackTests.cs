@@ -35,6 +35,27 @@ public sealed class RackTests
     private static IReadOnlyList<RowPlan> Rows(UpgradeLevels levels, int? button = 990001, int percent = 50) =>
         Rack.Rows(levels, Settings, Costs, price: 90, givenBack: new[] { 20106 }, percent, buttons: new[] { 1610, 1611 }, button);
 
+    // A save that names an upgraded rack by its own id needs that mix's rows at load, or the game skips the rack.
+    [Fact]
+    public void A_save_naming_upgraded_racks_by_their_own_ids_asks_for_each_mix_once()
+    {
+        var lights = With((Rack.Lights, 1));
+        var layers = With((Rack.Layers, 2));
+        var saved = new[]
+        {
+            Rack.FirstRow, lights.FurnitureId, Rack.Kind.Stock.Furniture, layers.FurnitureId, lights.FurnitureId,
+            Rack.FirstRow + Set.Combinations, Rack.FirstRow - 1,
+        };
+
+        Assert.Equal(new[] { lights, layers }, Rack.UpgradedAmong(saved, Set));
+    }
+
+    [Fact]
+    public void A_save_with_only_plain_racks_needs_no_rows()
+    {
+        Assert.Empty(Rack.UpgradedAmong(new[] { Rack.FirstRow, Rack.Kind.Stock.Furniture, 0 }, Set));
+    }
+
     [Theory]
     [InlineData(0, 4)]
     [InlineData(1, 8)]

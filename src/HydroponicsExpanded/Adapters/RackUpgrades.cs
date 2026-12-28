@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ExiledToolkit;
 using ExiledToolkit.Game;
 using ExiledToolkit.Kit;
@@ -19,11 +20,18 @@ internal static class RackUpgrades
     private const string IfMissed = "a Grow Rack with electric upgrades loses its soil's growth boost while the power is out";
 
     private static readonly Dictionary<int, Config_FurniturePlant> Unpowered = new();
+    private static readonly HashSet<int> SavedByOwnId = new();
     private static UpgradeSet? _set;
     private static PatchKit? _hooks;
 
     /// <summary>Writes the furniture and plant rows of a mix of upgrades.</summary>
     public static Func<UpgradeLevels, bool> WriteRows { get; set; } = _ => false;
+
+    public static Action<string> Log { get; set; } = _ => { };
+
+    /// <summary>The mixes a loaded save named by their own ids. Their rows are written again with the others.</summary>
+    public static IEnumerable<UpgradeLevels> LoadedByOwnId =>
+        _set is { } set ? SavedByOwnId.Select(set.LevelsOf).OfType<UpgradeLevels>() : Enumerable.Empty<UpgradeLevels>();
 
     public static void Apply(PatchKit hooks)
     {
@@ -58,6 +66,30 @@ internal static class RackUpgrades
     public static UpgradeLevels? NoUpgrades => _set?.Base;
 
     public static bool IsRack(int plantRow) => _set?.LevelsOf(plantRow) != null;
+
+    /// <summary>
+    /// Writes the rows of the upgraded racks a save names by their own ids, before the game makes them. Exiled's
+    /// Toolkit saves a rack as the game furniture it stands for, so this should not happen. If it does, the game finds
+    /// no row for the rack, skips it, and the next save no longer has it.
+    /// </summary>
+    public static void WriteRowsFor(IEnumerable<int> savedFurnitureIds)
+    {
+        var furniture = GameSingleton.Existing<ConfigManager>()?._Config_Furniture_Dict;
+
+        if (_set is not { } set || furniture == null) return;
+
+        foreach (var levels in Rack.UpgradedAmong(savedFurnitureIds, set))
+        {
+            if (furniture.ContainsKey(levels.FurnitureId)) continue;
+
+            SavedByOwnId.Add(levels.FurnitureId);
+
+            var isWritten = WriteRows(levels);
+
+            Log($"The save has a Grow Rack with {levels} as furniture {levels.FurnitureId}, without the note Exiled's Toolkit saves it with. " +
+                (isWritten ? "Its rows were written, so it loads." : "Its rows could not be written, so the game skips it."));
+        }
+    }
 
     /// <summary>The rows for a rack without power are made again from the new numbers.</summary>
     public static void ForgetUnpowered() => Unpowered.Clear();

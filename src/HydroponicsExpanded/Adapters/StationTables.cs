@@ -257,7 +257,7 @@ internal sealed class StationTables
     /// <summary>Writes the rows again for every mix of upgrades the save has.</summary>
     private void WriteRacksInUse()
     {
-        foreach (var levels in FurnitureUpgrades.RowsInUse(Rack.SetId).Skip(1))
+        foreach (var levels in FurnitureUpgrades.RowsInUse(Rack.SetId).Skip(1).Concat(RackUpgrades.LoadedByOwnId).Distinct())
             if (!WriteRack(levels)) _log($"the rows of a Grow Rack with {levels} could not be written");
     }
 

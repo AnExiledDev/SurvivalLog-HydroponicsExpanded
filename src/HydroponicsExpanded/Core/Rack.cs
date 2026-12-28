@@ -100,6 +100,14 @@ public static class Rack
 
     public static int Capacity(UpgradeLevels levels) => LayerCount(levels) * SpacesPerLayer;
 
+    /// <summary>
+    /// The upgraded racks among the furniture ids a save names, each mix once. A save should name a rack by the game
+    /// furniture it stands for. One that names it by its own id needs that mix's rows before the game makes it, and
+    /// when a save first loads only the plain rack's rows are there.
+    /// </summary>
+    public static IReadOnlyList<UpgradeLevels> UpgradedAmong(IEnumerable<int> furnitureIds, UpgradeSet set) =>
+        furnitureIds.Select(set.LevelsOf).OfType<UpgradeLevels>().Where(levels => !levels.Equals(set.Base)).Distinct().ToList();
+
     private static float Pick(IReadOnlyList<float> values, int level) => level == 0 ? 0f : values[level - 1];
 
     private static int Pick(IReadOnlyList<int> values, int level) => level == 0 ? 0 : values[level - 1];

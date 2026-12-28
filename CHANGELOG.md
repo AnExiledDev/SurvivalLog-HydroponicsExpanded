@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- Fixed: an upgraded Grow Rack could be missing after you quit and loaded the save. When a save has an upgraded rack the game would skip, the mod now adds what the game needs to load it, and says so in the log.
+
 ## 0.2.5
 
 - Fixed: the Grow Rack's recipe didn't fit on the workbench, so you couldn't craft it. It now takes 6 Wooden Plank, 3 Iron Rod and 2 Wire.

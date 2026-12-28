@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using ExiledToolkit.Game;
@@ -76,6 +77,8 @@ internal static class SavePatches
         {
             if (__0 == null) return;
 
+            var furnitureIds = new List<int>();
+
             for (var i = 0; i < __0.Count; i++)
             {
                 var save = __0[i];
@@ -85,7 +88,13 @@ internal static class SavePatches
                 var fields = Read(save);
 
                 if (SaveTwin.FromStock(ref fields, StationRows.Stations)) Write(save, fields);
+
+                furnitureIds.Add(fields.AgentConfigId);
+
+                if (fields.IsBagFurniture) furnitureIds.Add(fields.BagFurnitureConfigId);
             }
+
+            RackUpgrades.WriteRowsFor(furnitureIds);
         }
         catch (Exception ex)
         {
