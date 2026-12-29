@@ -75,6 +75,9 @@ internal sealed class PlantedRack
 
     public string Drawn { get; set; } = "";
 
+    /// <summary>The crop icons over the rack, once there are any.</summary>
+    public RackIcons? Icons { get; set; }
+
     public int Second { get; set; } = int.MinValue;
 
     public int Row => Front.Plant.FurniturePlantConfigId;
@@ -140,6 +143,17 @@ internal static class RackPlantings
         return rack;
     }
 
+    public static bool Any => Racks.Count > 0;
+
+    public static IReadOnlyList<PlantedRack> All()
+    {
+        var racks = Racks.Values.ToList();
+
+        racks.ForEach(Follow);
+
+        return racks;
+    }
+
     public static bool IsKnown(long id) => Racks.ContainsKey(id);
 
     public static int CropSize(int crop) =>
@@ -184,6 +198,19 @@ internal static class RackPlantings
         return scope;
     }
 
+    /// <summary>Puts a planting on the rack only for the game to look at. The row keeps the whole rack's spaces.</summary>
+    public static Scope Show(PlantedRack rack, Planting bed)
+    {
+        var parts = rack.Furniture.agentComponentDictionary;
+        var key = Il2CppType.Of<PlantComponent>();
+        var scope = new Scope(rack, bed, parts[key].Cast<PlantComponent>(), null, 0);
+
+        parts[key] = bed.Plant;
+        _open++;
+
+        return scope;
+    }
+
     public static void Leave(Scope? scope)
     {
         if (scope == null) return;
@@ -191,7 +218,7 @@ internal static class RackPlantings
         _open--;
         scope.Rack.Furniture.agentComponentDictionary[Il2CppType.Of<PlantComponent>()] = scope.Before;
         if (scope.Row != null) scope.Row._Capacity_k__BackingField = scope.Capacity;
-        scope.Rack.NeedsLook = true;
+        if (scope.Row != null) scope.Rack.NeedsLook = true;
     }
 
     private static void InOrder(PlantedRack rack, IEnumerable<Planting> beds, Action<PlantComponent> act)
@@ -236,6 +263,7 @@ internal static class RackPlantings
             if (agents?.GetAgent(rack.Id) is not { } agent || agent.Pointer != rack.Furniture.Pointer)
             {
                 Racks.Remove(rack.Id);
+                RackIcons.Remove(rack);
                 continue;
             }
 
@@ -457,6 +485,8 @@ internal static class RackPlantings
             .Where(one => one.Path.Length > 0)
             .ToList();
         var picture = string.Join(";", plants);
+
+        RackIcons.Show(rack);
 
         if (!rack.NeedsDrawing && picture == rack.Drawn) return;
 

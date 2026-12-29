@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- New: the name bar over a Grow Rack shows a picture of every crop on it, with a number when there is more than one of the same crop.
+- Planting robots now plant on a Grow Rack that already has crops on it. They fill only the free spaces, with the seed you picked for a planter the size of the whole rack.
+- Robots now look at every crop on a rack for pests, weeds, dry soil and harvests. Before, they saw only one of them.
+- When there aren't enough seeds for all the free spaces on a rack, a robot plants the seeds you have.
+
 ## 0.3.0
 
 - New: a Grow Rack can hold a different crop in every space. Before, the whole rack had to be the same plant. Now you can grow one large plant and eight small ones side by side, or twelve different small ones.

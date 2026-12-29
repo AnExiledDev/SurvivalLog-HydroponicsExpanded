@@ -19,6 +19,9 @@ internal static class RackActions
 {
     private const string IfMissed = "some actions on a Grow Rack may reach only one of its crops";
 
+    // The game's action for a robot that plants.
+    private const int RobotSows = 9130;
+
     private static PatchKit? _hooks;
     private static Planting? _next;
 
@@ -105,7 +108,7 @@ internal static class RackActions
     private static void BeforeMenu(Furniture __instance, int __0, out RackPlantings.Scope? __state) =>
         __state = IsPlantAction(__0) ? Enter(__instance.InstanceId, rack => ForAction(rack, __0)) : null;
 
-    private static Planting? ForAction(PlantedRack rack, int action) => IsPlantAction(action) ? rack.For((BedAction)action) : null;
+    private static Planting? ForAction(PlantedRack rack, int action) => action == RobotSows ? rack.For(BedAction.OpenPlanting) : IsPlantAction(action) ? rack.For((BedAction)action) : null;
 
     private static bool IsPlantAction(int action) => action is >= (int)BedAction.OpenPlanting and <= (int)BedAction.Details;
 
@@ -222,7 +225,7 @@ internal static class RackActions
 
     // ---- Shared ----
 
-    private static long TargetOf(EffectBtArgs args) => args == null ? 0 : EffectBtArgsExtension.GetAttackerAndTarget(args).Item2?.TryCast<Furniture>()?.InstanceId ?? 0;
+    public static long TargetOf(EffectBtArgs args) => args == null ? 0 : EffectBtArgsExtension.GetAttackerAndTarget(args).Item2?.TryCast<Furniture>()?.InstanceId ?? 0;
 
     /// <summary>Puts a planting on the rack for as long as the game works on it. Null leaves the rack as it is, so the game gives its own reason when nothing fits.</summary>
     private static RackPlantings.Scope? Enter(long id, Func<PlantedRack, Planting?> pick)

@@ -17,7 +17,7 @@ namespace HydroponicsExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.hydroponicsexpanded";
-    private const string Version = "0.3.0";
+    private const string Version = "0.3.1";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -76,6 +76,7 @@ public sealed class Plugin : BasePlugin
         RackUpgrades.Apply(hooks);
         RackPlantings.Apply(hooks);
         RackActions.Apply(hooks);
+        RackRobots.Apply(hooks);
         RackBedSaves.Apply(hooks);
         RackPlantPages.Apply(hooks, message => Log.LogInfo(message));
         StationModel.Apply(hooks, message => Log.LogInfo(message));

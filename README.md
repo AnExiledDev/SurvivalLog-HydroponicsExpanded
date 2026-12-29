@@ -26,7 +26,8 @@ Each upgrade needs a Planting level and takes its materials when you buy it. The
 - The rack comes in one colour and can't be dyed.
 - Every space can hold a different crop. Pick a crop and how many to plant, then plant something else in the spaces that are left. A small plant takes 1 space, a medium one 2 and a large one 4.
 - When a rack has more than one crop, its details window has arrows to go from one to the next. "Remove Plant" removes only the crop you're looking at. Harvesting, curing and clearing dead plants does every crop that needs it at once.
-- Each crop grows, needs fertilizer and gets sick separately. The game's plant list shows one crop per rack, and robots only plant on an empty rack.
+- Each crop grows, needs fertilizer and gets sick separately. The name bar over the rack shows a picture of every crop on it. The game's plant list shows one crop per rack.
+- Planting robots look after every crop on a rack and plant in its free spaces. They use the seed you picked for a planter the size of the whole rack.
 - You can upgrade while something grows, and the crops keep the growth they have. You can plant on a new layer right away.
 - Packing or moving a rack keeps its upgrades. Taking it down gives back the `ReturnPercent` share of the rack and of every upgrade on it.
 - The recipe unlocks at Planting level 1 and takes 6 Wooden Plank, 3 Iron Rod and 2 Wire. Three of the flowerpot shops sell it for 90 before the disaster.
