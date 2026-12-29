@@ -40,7 +40,7 @@ internal sealed class RackIcons
         var icons = CropIcons.Of(rack.Beds.Where(bed => bed.State is BedState.Growing or BedState.Mature or BedState.Withered).Select(bed => (bed.Plant.PlantConfigId, bed.Count, bed.Spots)));
         var shows = string.Join(";", icons);
 
-        if (!rack.NeedsDrawing && shows == (rack.Icons?.Shows ?? "")) return;
+        if (!rack.NeedsDrawing && shows == (rack.Icons is { } now && now._root != null ? now.Shows : "")) return;
         if (BarOver(rack.Id) is not { _RectTransform_k__BackingField: { } root } bar || root == null) return;
         if (rack.Icons is { } old && old.Shows == shows && old.IsOn(root)) return;
 

@@ -33,13 +33,26 @@ public static class RobotWork
 
     /// <summary>
     /// How many free spaces to give a robot that looks for a planter to sow. The game asks by the kind of planter, so
-    /// racks of one kind share the answer. It is the fewest that still fit the crop, so the game doesn't skip a rack
-    /// for having too few seeds when they are enough for what is free. 0 when the crop fits on none.
+    /// racks of one kind share the answer. It is the fewest that still fit the crop, and never more than there are
+    /// seeds for, because the game skips a planter it can't fill. 0 when the crop fits on none.
     /// </summary>
-    public static int SpacesToOffer(IEnumerable<int> free, int size) => free.Where(spaces => spaces >= Math.Max(1, size)).DefaultIfEmpty(0).Min();
+    public static int SpacesToOffer(IEnumerable<int> free, int size, int seeds) =>
+        free.Where(spaces => spaces >= Math.Max(1, size)).Select(spaces => SpacesToSow(spaces, size, seeds)).DefaultIfEmpty(0).Min();
 
     /// <summary>How many of the free spaces a robot plants. With too few seeds for all of them it plants the seeds there are.</summary>
     public static int SpacesToSow(int free, int size, int seeds) => seeds < 1 ? free : Math.Min(free, Math.Min(seeds, free) * Math.Max(1, size));
+
+    /// <summary>
+    /// The planting a robot's seeds go to, or -1 when there is none. While the player's own seeds are on the way to the
+    /// free spaces, a robot that was already coming plants nothing.
+    /// </summary>
+    public static int BedToSow(IReadOnlyList<BedInfo> beds)
+    {
+        for (var i = 0; i < beds.Count; i++)
+            if (RackBeds.Fits(BedAction.OpenPlanting, beds[i]) && !IsTaken(BedAction.OpenPlanting, beds[i])) return i;
+
+        return -1;
+    }
 
     // The player has picked seeds for these spaces and is on the way.
     private static bool IsTaken(BedAction action, BedInfo bed) => action == BedAction.OpenPlanting && bed.HasPendingSeeds;

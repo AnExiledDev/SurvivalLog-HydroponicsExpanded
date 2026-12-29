@@ -37,9 +37,23 @@ public class RobotWorkTests
     [Fact]
     public void RacksOfOneKindAreOfferedWithTheFewestSpacesThatFitTheCrop()
     {
-        Assert.Equal(4, RobotWork.SpacesToOffer(new[] { 12, 2, 4, 7 }, size: 4));
-        Assert.Equal(2, RobotWork.SpacesToOffer(new[] { 12, 2, 4 }, size: 1));
-        Assert.Equal(0, RobotWork.SpacesToOffer(new[] { 1, 3 }, size: 4));
+        Assert.Equal(4, RobotWork.SpacesToOffer(new[] { 12, 2, 4, 7 }, size: 4, seeds: 20));
+        Assert.Equal(2, RobotWork.SpacesToOffer(new[] { 12, 2, 4 }, size: 1, seeds: 20));
+        Assert.Equal(0, RobotWork.SpacesToOffer(new[] { 1, 3 }, size: 4, seeds: 20));
+    }
+
+    [Theory]
+    [InlineData(8, 1, 3, 3)] // Three small seeds and eight free spaces.
+    [InlineData(12, 4, 2, 8)]
+    [InlineData(4, 4, 1, 4)]
+    [InlineData(8, 1, 0, 8)] // No seeds: the game says there's a shortage.
+    public void ARackIsNeverOfferedWithMoreSpacesThanThereAreSeedsFor(int free, int size, int seeds, int spaces) => Assert.Equal(spaces, RobotWork.SpacesToOffer(new[] { free }, size, seeds));
+
+    [Fact]
+    public void ARobotDoesNotPlantOverTheSeedsThePlayerPicked()
+    {
+        Assert.Equal(1, RobotWork.BedToSow(new[] { Healthy, Empty }));
+        Assert.Equal(-1, RobotWork.BedToSow(new[] { Healthy, Empty with { HasPendingSeeds = true } }));
     }
 
     [Theory]

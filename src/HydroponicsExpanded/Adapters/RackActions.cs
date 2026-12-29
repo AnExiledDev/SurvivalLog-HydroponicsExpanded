@@ -188,12 +188,17 @@ internal static class RackActions
 
     // ---- Windows ----
 
-    private static void BeforeStartPlanting(long __0, int __1, ref int __2, out RackPlantings.Scope? __state)
+    private static bool BeforeStartPlanting(long __0, int __1, ref int __2, out RackPlantings.Scope? __state)
     {
         __state = Enter(__0, rack => rack.For(BedAction.OpenPlanting));
 
+        if (__state is not { } scope) return true;
+
         // Another mod or a robot may have planted since the window counted, or count the whole rack itself.
-        if (__state is { } scope) __2 = Math.Min(__2, Math.Max(1, scope.Rack.Free / RackPlantings.CropSize(__1)));
+        __2 = Math.Min(__2, scope.Rack.Free / RackPlantings.CropSize(__1));
+
+        // With no room left for this crop there is nothing to walk over for.
+        return __2 > 0;
     }
 
     private static void BeforeFertilizerPicked(long __0, out RackPlantings.Scope? __state) => __state = Enter(__0, rack => AskedOr(rack, BedAction.Fertilize));

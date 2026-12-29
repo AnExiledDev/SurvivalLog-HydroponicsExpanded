@@ -176,6 +176,12 @@ internal static class RackPlantings
         return true;
     }
 
+    /// <summary>Looks a rack over now when something on it changed since the last frame.</summary>
+    public static void BringUpToDate(long id)
+    {
+        if (!IsScoped && Of(id) is { NeedsLook: true } rack) LookOver(rack);
+    }
+
     // ---- One planting at a time ----
 
     /// <summary>What <see cref="Enter"/> changed, for <see cref="Leave"/> to put back.</summary>
@@ -249,8 +255,9 @@ internal static class RackPlantings
         }
     }
 
-    // ---- Every second ----
+    // ---- Growing ----
 
+    /// <summary>Runs on each frame, for changes to show at once. The plants grow once each game second.</summary>
     public static void Tick()
     {
         if (Racks.Count == 0) return;

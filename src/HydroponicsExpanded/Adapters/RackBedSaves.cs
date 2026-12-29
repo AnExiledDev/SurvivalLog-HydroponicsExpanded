@@ -27,7 +27,7 @@ internal static class RackBedSaves
     {
         _hooks = hooks;
 
-        hooks.Patch(typeof(RackBedSaves), typeof(Furniture), "SaveGame", postfix: nameof(AddBeds), consequence: IfMissed);
+        hooks.Patch(typeof(RackBedSaves), typeof(Furniture), "SaveGame", prefix: nameof(BringUpToDate), postfix: nameof(AddBeds), consequence: IfMissed);
         hooks.Patch(typeof(RackBedSaves), typeof(AgentManager), "SaveGame", new[] { typeof(SaveChildData), typeof(int) }, postfix: nameof(AddBedsToKept), consequence: IfMissed);
         hooks.Patch(typeof(RackBedSaves), typeof(AgentManager), "DeduplicateAgentSavesForLoad", prefix: nameof(TakeBeds), consequence: IfMissed);
         hooks.Patch(typeof(RackBedSaves), typeof(PlantComponent), "LoadGame", postfix: nameof(HoldBeds), consequence: IfMissed);
@@ -45,6 +45,20 @@ internal static class RackBedSaves
 
         plant.LoadGame(save, new Il2CppSystem.Collections.Generic.Dictionary<long, long>());
         plant._FurniturePlantConfigId_k__BackingField = row;
+    }
+
+    /// <summary>A crop harvested a moment ago may still be the rack's own. The game saves that one, so the next takes its place first.</summary>
+    [HarmonyPriority(Priority.First)]
+    private static void BringUpToDate(Furniture __instance)
+    {
+        try
+        {
+            if (!Waiting.ContainsKey(__instance.InstanceId)) RackPlantings.BringUpToDate(__instance.InstanceId);
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("getting a Grow Rack ready to save", ex);
+        }
     }
 
     [HarmonyPriority(Priority.Last)]
