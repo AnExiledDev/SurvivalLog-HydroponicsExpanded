@@ -146,9 +146,9 @@
       "text": "栽培ラック"
     },
     "HydroponicsExpanded.Texts.Rack.Description": {
-      "en": "A wooden grow rack that starts with one bed. Use Upgrade on it to add more layers, lights, watering, heating and more. Every upgrade shows on the rack. The whole rack grows one crop at a time and has to be filled when you plant it.",
-      "zh": "木制种植架，一开始只有一层。对它使用「升级」，可以加装更多种植层、生长灯、灌溉、供暖等。每项升级都会显示在种植架上。整个种植架一次只能种一种作物，种植时需一次种满。",
-      "text": "栽培床1段から始まる木製の栽培ラックです。「アップグレード」で段、照明、水やり、暖房などを追加できます。アップグレードはすべてラックの見た目に反映されます。ラック全体で一度に育てられる作物は1種類で、植えるときはすべての場所を埋める必要があります。"
+      "en": "A wooden grow rack that starts with one bed. Use Upgrade on it to add more layers, lights, watering, heating and more. Every upgrade shows on the rack. You pick a crop and how many to plant, so different crops can share the rack.",
+      "zh": "木制种植架，一开始只有一层。对它使用「升级」，可以加装更多种植层、生长灯、灌溉、供暖等。每项升级都会显示在种植架上。种植时可选择作物和数量，不同作物可以种在同一个种植架上。",
+      "text": "栽培床1段から始まる木製の栽培ラックです。「アップグレード」で段、照明、水やり、暖房などを追加できます。アップグレードはすべてラックの見た目に反映されます。植えるときに作物と数を選べるので、1つのラックで違う作物を一緒に育てられます。"
     },
     "HydroponicsExpanded.Texts.Rack.Yours": {
       "en": "Your rack",
@@ -721,9 +721,44 @@
       "text": "アップグレード「養液タンク」の消費電力です。水耕栽培台（大）は合計で6を使います。"
     },
     "HydroponicsExpanded.config.Uninstall.UninstallPrep": {
-      "en": "Turn this on before you remove Hydroponics Expanded, then load your save. Every Small or Medium Hydroponic Station Package becomes the Plant Grow Box Package of the same size, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stations. Every Grow Rack Package becomes a Hydroponic Station (Large) Package, and Grow Racks you placed or packed are saved as Hydroponic Stations (Large) with their upgrades gone. Placed and packed Small and Medium stations are always saved as grow boxes, so they are already safe. The recipes of the Small and Medium stations and the Grow Rack are locked again. Then save the game, quit, and remove HydroponicsExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.",
-      "zh": "移除水培扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的每个小型或中型水培站包裹，都会变成同尺寸的植物灯培育箱包裹，商店也不再出售水培站。每个立体种植架包裹会变成全光谱水培站（大）包裹，已安装和已打包的立体种植架会保存为全光谱水培站（大），升级也会消失。已安装和已打包的小型、中型水培站本来就按植物灯培育箱保存，不受影响。小型、中型水培站和立体种植架的配方会重新上锁。然后存档、退出游戏，再删除 HydroponicsExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
-      "text": "Hydroponics Expandedを外す前にオンにして、セーブデータを読み込んでください。バッグ、収納、床など、セーブデータ内のすべての小型と中型の水耕栽培台のパッケージが、同じサイズの植物育成ボックスのパッケージに変わり、ショップでは栽培台が売られなくなります。栽培ラックのパッケージはすべて水耕栽培台（大）のパッケージに変わり、設置または梱包した栽培ラックは、アップグレードなしの水耕栽培台（大）として保存されます。設置または梱包した小型と中型の栽培台は、いつも育成ボックスとして保存されているので、そのままで大丈夫です。小型と中型の栽培台、栽培ラックのレシピは再びロックされます。その後ゲームをセーブして終了し、HydroponicsExpanded.dllを削除してください。変わった物はLogOutput.logに書かれます。もう一度オフにしても、パッケージは元に戻りません。"
+      "en": "Turn this on before you remove Hydroponics Expanded, then load your save. Every Small or Medium Hydroponic Station Package becomes the Plant Grow Box Package of the same size, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stations. Every Grow Rack Package becomes a Hydroponic Station (Large) Package, and Grow Racks you placed or packed are saved as Hydroponic Stations (Large) with their upgrades gone and only one of their crops, so harvest them before you save. Placed and packed Small and Medium stations are always saved as grow boxes, so they are already safe. The recipes of the Small and Medium stations and the Grow Rack are locked again. Then save the game, quit, and remove HydroponicsExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.",
+      "zh": "移除水培扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的每个小型或中型水培站包裹，都会变成同尺寸的植物灯培育箱包裹，商店也不再出售水培站。每个立体种植架包裹会变成全光谱水培站（大）包裹，已安装和已打包的立体种植架会保存为全光谱水培站（大），升级也会消失，而且只保留一种作物，请在存档前先收获。已安装和已打包的小型、中型水培站本来就按植物灯培育箱保存，不受影响。小型、中型水培站和立体种植架的配方会重新上锁。然后存档、退出游戏，再删除 HydroponicsExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。",
+      "text": "Hydroponics Expandedを外す前にオンにして、セーブデータを読み込んでください。バッグ、収納、床など、セーブデータ内のすべての小型と中型の水耕栽培台のパッケージが、同じサイズの植物育成ボックスのパッケージに変わり、ショップでは栽培台が売られなくなります。栽培ラックのパッケージはすべて水耕栽培台（大）のパッケージに変わり、設置または梱包した栽培ラックは、アップグレードなしの水耕栽培台（大）として保存されます。残る作物は1種類だけなので、セーブする前に収穫してください。設置または梱包した小型と中型の栽培台は、いつも育成ボックスとして保存されているので、そのままで大丈夫です。小型と中型の栽培台、栽培ラックのレシピは再びロックされます。その後ゲームをセーブして終了し、HydroponicsExpanded.dllを削除してください。変わった物はLogOutput.logに書かれます。もう一度オフにしても、パッケージは元に戻りません。"
+    },
+    "HydroponicsExpanded.Texts.Rack.Plants": {
+      "en": "Plants",
+      "zh": "种植数量",
+      "text": "植える数"
+    },
+    "HydroponicsExpanded.Texts.Rack.SpacesUsed": {
+      "en": "Uses {0} of {1} free spaces",
+      "zh": "占用 {0}/{1} 个空位",
+      "text": "空き{1}マス中{0}マスを使用"
+    },
+    "HydroponicsExpanded.Texts.Rack.Fewer": {
+      "en": "Plant fewer",
+      "zh": "少种一株",
+      "text": "1株減らす"
+    },
+    "HydroponicsExpanded.Texts.Rack.More": {
+      "en": "Plant more",
+      "zh": "多种一株",
+      "text": "1株増やす"
+    },
+    "HydroponicsExpanded.Texts.Rack.CropOf": {
+      "en": "Crop {0} of {1}",
+      "zh": "第 {0}/{1} 种作物",
+      "text": "作物 {0}/{1}"
+    },
+    "HydroponicsExpanded.Texts.Rack.LastCrop": {
+      "en": "Previous crop",
+      "zh": "上一种作物",
+      "text": "前の作物"
+    },
+    "HydroponicsExpanded.Texts.Rack.NextCrop": {
+      "en": "Next crop",
+      "zh": "下一种作物",
+      "text": "次の作物"
     }
   }
 }

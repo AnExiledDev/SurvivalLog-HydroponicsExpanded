@@ -13,6 +13,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Lo
 [*][b]A new Large[/b]: the game's Hydroponic Station (Large) gets a new model and icon that match the new stations. One setting gives it back its old look.[/*]
 [*][b]Pots that fit the crop[/b]: each station's pots change with what is planted. Small plants get a pot in every bay. A medium plant gets one big pot over two bays, and a large plant such as corn or watermelon gets one over all four, so the crop grows in the middle of its pot instead of over the bay walls. The grow lights hang high enough for the tallest crop each station takes, so the Large stands about 3.2 m tall.[/*]
 [*][b]The Grow Rack[/b]: a planter that starts as one bed of soil with 4 spaces. Click it and pick Upgrade to improve it. Each upgrade changes how it looks.[/*]
+[*][b]Mix your crops[/b]: every space on a rack can hold a different plant. Pick a crop and how many to plant, then fill the rest with something else.[/*]
 [*][b]12 upgrades[/b]: two more layers, for 12 spaces and room for three large plants. Three kinds of soil, up to 75% faster growth. Lights, heat, sprinklers, a pest lamp and an arm that pulls weeds. The upgrade screen shows what each one costs, what you have and what it changes.[/*]
 [*][b]Keep your upgrades[/b]: packing or moving a rack keeps them, and taking it down gives back a share of what they cost. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Unlocking[/b]: reaching a Planting level unlocks each recipe, by default level 3 for the Small and level 4 for the Medium. The Large still unlocks with the game's Hydroponic Cultivation talent, unless you give it a Planting level too. Once you have the Large's recipe, the Small and Medium unlock with it. If your save is already past a level, you get the recipe when it loads. You set each level.[/*]
@@ -20,7 +21,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station to Survival Lo
 [*][b]Shops[/b]: before the disaster, the flowerpot shops that sell a grow box also sell the station of the same size. By default each one has 2 for sale, the Small for 60 and the Medium for 100.[/*]
 [*][b]Settings[/b]: for the Small and Medium, you set their power, growth boost, materials, what they give back when taken down, shop price and shop stock, on the Mod Manager's Mods screen or in the config file. With Mod Manager 0.14.0 or newer you pick the materials from item cards, and the screen warns you if a station would give back more than its recipe costs.[/*]
 [*][b]Dye them[/b]: craft a station in any of the game's 8 colours, or dye it later like other furniture. The orange frame takes the colour. The tubs, steel and water stay as they are. The Grow Rack comes in one colour.[/*]
-[*][b]Safe to remove[/b]: the game saves each station as the grow box of the same size, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. Station packages in bags and storage become grow box packages. Grow Racks become Hydroponic Stations (Large), and their upgrades are lost. Then save, quit and delete HydroponicsExpanded.dll.[/*]
+[*][b]Safe to remove[/b]: the game saves each station as the grow box of the same size, so a save still loads without the mod. Before you remove it, turn on the UninstallPrep setting and load your save. Station packages in bags and storage become grow box packages. Grow Racks become Hydroponic Stations (Large). Their upgrades are lost and each keeps only one of its crops, so harvest them first. Then save, quit and delete HydroponicsExpanded.dll.[/*]
 [*][b]Six languages[/b]: English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The racks' names and descriptions follow the game's language pack. The game has no French pack, so in French the racks keep their English names. The upgrade screen and the settings show in French once you pick it in Exiled's Toolkit's Language setting.[/*]
 [/list]
 
@@ -41,7 +42,7 @@ When you change NewLook, a Large that's already placed only changes the next tim
 
 [size=5]Requirements[/size]
 [list]
-[*]Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
+[*]Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]. Install it first.[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.50.0 or newer. Hydroponics Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.[/*]
 [*]Optional: [url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]. With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each station's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.[/*]
@@ -78,6 +79,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 [*][b]新的大型水培站[/b]：游戏里的全光谱水培站（大）换上与新水培站相配的模型和图标。一个设置就能换回原来的样子。[/*]
 [*][b]花盆随作物变化[/b]：每台水培站的花盆会随种下的作物改变。小型植物每格一个花盆。中型植物用一个横跨两格的大花盆，玉米、西瓜这样的大型植物用一个横跨四格的大花盆，作物长在花盆正中，不会压在隔板上。植物灯挂得足够高，能容下每台水培站可种的最高作物，所以大型水培站高约 3.2 米。[/*]
 [*][b]立体种植架[/b]：一开始只有一层土床，4 个空位。点击它并选择「升级」就能改进，每次升级外观都会变化。[/*]
+[*][b]混种作物[/b]：种植架的每个空位都能种不同的植物。选好作物和数量，剩下的空位还可以种别的。[/*]
 [*][b]12 项升级[/b]：再加两层，共 12 个空位，可种三株大型植物。三种土壤，生长最多快 75%。还有生长灯、供暖、喷头、灭虫灯和除草机械臂。升级界面会显示每项的花费、你有多少材料和它带来的变化。[/*]
 [*][b]升级不会丢[/b]：打包或移动种植架会保留升级，拆除时返还一部分升级材料。多人游戏中只有房主能购买升级。[/*]
 [*][b]解锁[/b]：种植等级达到要求就会解锁配方，默认小型是 3 级，中型是 4 级。大型仍靠游戏的「无土栽培」天赋解锁，除非你也给它设一个种植等级。获得大型水培站的配方后，小型和中型也会一起解锁。如果存档已经超过某个等级，读取时就会获得对应配方。每个等级都由你设置。[/*]
@@ -85,7 +87,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 [*][b]商店[/b]：灾难前，出售植物灯培育箱的花盆商店也会出售同尺寸的水培站。默认每家各有 2 台，小型 60，中型 100。[/*]
 [*][b]设置[/b]：小型和中型水培站的耗电、生长加速、材料、拆除返还、商店价格和库存都由你决定，可以在 Mod Manager 的「模组」界面改，也可以改配置文件。用 Mod Manager 0.14.0 或更新版本时，材料用物品卡片来选，拆除返还比配方还值钱时界面会提醒你。[/*]
 [*][b]可以染色[/b]：制作时可以选 8 种颜色中的任意一种，之后也能像其他家具一样再染色。橙色框架会变成所选颜色，水槽、钢件和水保持原样。立体种植架只有一种颜色，不能染色。[/*]
-[*][b]可以放心移除[/b]：游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的水培站包裹会变成植物灯培育箱包裹，立体种植架会变成全光谱水培站（大），升级会消失。然后存档、退出，再删除 HydroponicsExpanded.dll。[/*]
+[*][b]可以放心移除[/b]：游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。移除前请先打开 UninstallPrep 设置并读取存档：背包和储物里的水培站包裹会变成植物灯培育箱包裹，立体种植架会变成全光谱水培站（大），升级会消失，而且只保留一种作物，请先收获。然后存档、退出，再删除 HydroponicsExpanded.dll。[/*]
 [*][b]六种语言[/b]：英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。种植架的名称和说明跟随游戏的翻译包。游戏没有法语翻译包，所以种植架的名称仍显示英文。在 Exiled's Toolkit 的「Language」设置中选择法语后，升级界面和设置会显示法语。[/*]
 [/list]
 
@@ -105,7 +107,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-Hydroponi
 
 [size=5]前置需求[/size]
 [list]
-[*]Survival Log 1.2.25264。游戏更新后，在模组更新前可能无法使用。[/*]
+[*]Survival Log 1.3.25706。游戏更新后，在模组更新前可能无法使用。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/12]BepInEx for Survival Log[/url]，请先安装。[/*]
 [*][url=https://www.nexusmods.com/survivallog/mods/61]Exiled's Toolkit[/url] 0.50.0 或更新版本。没有它本模组不会加载。它让在 Mod Manager 的「模组」界面改动的设置无需重启游戏即可生效。[/*]
 [*]可选：[url=https://www.nexusmods.com/survivallog/mods/73]Mod Manager[/url]。装了它，可以在游戏里它的「模组」界面修改每项设置，并看到每项的说明，不用打开配置文件。每种水培站的材料和拆除返还都显示为物品卡片，带物品图片和名称：从列表里挑物品、设好数量即可，不用查物品编号。[/*]

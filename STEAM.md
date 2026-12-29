@@ -14,7 +14,7 @@ Description (Steam BBCode):
 [*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.50.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe. Before you unsubscribe, read Uninstall below.[/*]
-[*]Made for Survival Log 1.2.25264. A game update can break it until the mod is updated.[/*]
+[*]Made for Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
 [/list]
 
 Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the game's Hydroponic Station (Large) a new look to match. It also adds the Grow Rack, a planter you upgrade with materials.
@@ -26,6 +26,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the
 [*][b]A new Large:[/b] A new model and icon that match. One setting brings the old look back.[/*]
 [*][b]Pots that fit the crop:[/b] A medium or large plant gets one big pot, so it grows in the middle instead of over the bay walls.[/*]
 [*][b]The Grow Rack:[/b] Starts as one bed of soil with 4 spaces. Click it and pick Upgrade to improve it. Each upgrade changes how it looks.[/*]
+[*][b]Mix your crops:[/b] Every space on a rack can hold a different plant. Pick a crop and how many to plant, then fill the rest with something else.[/*]
 [*][b]12 upgrades:[/b] Two more layers, better soil, lights, heat, sprinklers, a pest lamp and an arm that pulls weeds. A full rack has 12 spaces, enough for three large plants, and uses 15 power.[/*]
 [*][b]Keep your upgrades:[/b] Packing or moving a rack keeps them. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Unlock, craft or buy:[/b] Planting level 3 unlocks the Small and level 4 the Medium. Craft them at the workbench, or buy them at flowerpot shops before the disaster.[/*]
@@ -40,7 +41,7 @@ Nothing outside the game folder, no internet.
 The game saves each station as the grow box of the same size, so a save still loads without the mod. Station packages in bags and storage would be lost, so do this first:
 [olist]
 [*]Turn on UninstallPrep, on the Mods screen or in the config file.[/*]
-[*]Load your save. Every station package becomes the grow box package of the same size. Grow Racks become Hydroponic Stations (Large) and lose their upgrades.[/*]
+[*]Load your save. Every station package becomes the grow box package of the same size. Grow Racks become Hydroponic Stations (Large), lose their upgrades and keep only one crop each, so harvest them first.[/*]
 [*]Save. Do this for each save you want to keep, then quit and delete HydroponicsExpanded.dll from BepInEx\plugins.[/*]
 [/olist]
 
@@ -55,7 +56,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 [*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.50.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。取消订阅前，请先看下面的「卸载」。[/*]
-[*]适用于 Survival Log 1.2.25264。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
+[*]适用于 Survival Log 1.3.25706。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
 [/list]
 
 水培扩展新增小型和中型全光谱水培站，并给游戏里的全光谱水培站（大）换上与之相配的新模型。它还加入了立体种植架，一种可以用材料升级的种植设备。
@@ -67,6 +68,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 [*][b]新的大型水培站：[/b]换上相配的模型和图标。一个设置就能换回原来的样子。[/*]
 [*][b]花盆随作物变化：[/b]中型和大型植物用一个大花盆，作物长在正中，不会压在隔板上。[/*]
 [*][b]立体种植架：[/b]一开始只有一层土床，4 个空位。点击它并选择「升级」就能改进，每次升级外观都会变化。[/*]
+[*][b]混种作物：[/b]种植架的每个空位都能种不同的植物。选好作物和数量，剩下的空位还可以种别的。[/*]
 [*][b]12 项升级：[/b]再加两层，还有更好的土壤、生长灯、供暖、喷头、灭虫灯和除草机械臂。全部升级后有 12 个空位，可种三株大型植物，耗电 15。[/*]
 [*][b]升级不会丢：[/b]打包或移动种植架会保留升级。多人游戏中只有房主能购买升级。[/*]
 [*][b]解锁、制作或购买：[/b]种植等级 3 级解锁小型，4 级解锁中型。可以在工作台制作，也能在灾难前的花盆商店买到。[/*]
@@ -81,6 +83,6 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 游戏会把每台水培站存成同尺寸的植物灯培育箱，所以移除本模组后存档仍能读取。但背包和储物里的水培站包裹会丢失，所以请先这样做：
 [olist]
 [*]在「模组」界面或配置文件里打开 UninstallPrep。[/*]
-[*]读取存档。所有水培站包裹会变成同尺寸的植物灯培育箱包裹。立体种植架会变成全光谱水培站（大），升级会消失。[/*]
+[*]读取存档。所有水培站包裹会变成同尺寸的植物灯培育箱包裹。立体种植架会变成全光谱水培站（大），升级会消失，而且只保留一种作物，请先收获。[/*]
 [*]存档。每个想保留的存档都这样做一遍，然后退出游戏，从 BepInEx\plugins 中删除 HydroponicsExpanded.dll。[/*]
 [/olist]

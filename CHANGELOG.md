@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- New: a Grow Rack can hold a different crop in every space. Before, the whole rack had to be the same plant. Now you can grow one large plant and eight small ones side by side, or twelve different small ones.
+- New: when you plant on a Grow Rack, you pick how many to plant. You can plant in any free space while other crops are still growing.
+- New: when a rack has more than one crop, its details window has arrows to go from one crop to the next. "Remove Plant" removes only the crop you're looking at.
+- Harvesting, curing and clearing dead plants now does every crop on the rack that needs it, and you only pay the stamina once.
+- Before you remove the mod, harvest your racks. Without the mod, a rack keeps only one of its crops.
+- Fixed: a station or Grow Rack could be saved without its direction, and then faced the wrong way every time you loaded the save. It now turns back to the way its spot faces when the save loads.
+
 ## 0.2.6
 
 - Fixed: an upgraded Grow Rack could be missing after you quit and loaded the save. When a save has an upgraded rack the game would skip, the mod now adds what the game needs to load it, and says so in the log.

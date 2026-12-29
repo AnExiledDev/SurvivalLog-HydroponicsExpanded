@@ -17,7 +17,7 @@ namespace HydroponicsExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.hydroponicsexpanded";
-    private const string Version = "0.2.6";
+    private const string Version = "0.3.0";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -26,8 +26,8 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         _uninstallPrep = Config.Bind("Uninstall", "UninstallPrep", false,
-            "Turn this on before you remove Hydroponics Expanded, then load your save. Every Small or Medium Hydroponic Station Package becomes the Plant Grow Box Package of the same size, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stations. Every Grow Rack Package becomes a Hydroponic Station (Large) Package, and Grow Racks you placed or packed are saved as Hydroponic Stations (Large) with their upgrades gone. Placed and packed Small and Medium stations are always saved as grow boxes, so they are already safe. The recipes of the Small and Medium stations and the Grow Rack are locked again. Then save the game, quit, and remove HydroponicsExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.\n" +
-            "移除水培扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的每个小型或中型水培站包裹，都会变成同尺寸的植物灯培育箱包裹，商店也不再出售水培站。每个立体种植架包裹会变成全光谱水培站（大）包裹，已安装和已打包的立体种植架会保存为全光谱水培站（大），升级也会消失。已安装和已打包的小型、中型水培站本来就按植物灯培育箱保存，不受影响。小型、中型水培站和立体种植架的配方会重新上锁。然后存档、退出游戏，再删除 HydroponicsExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。");
+            "Turn this on before you remove Hydroponics Expanded, then load your save. Every Small or Medium Hydroponic Station Package becomes the Plant Grow Box Package of the same size, in your bags, in storage, on the floor and anywhere else in the save, and the shops stop selling the stations. Every Grow Rack Package becomes a Hydroponic Station (Large) Package, and Grow Racks you placed or packed are saved as Hydroponic Stations (Large) with their upgrades gone and only one of their crops, so harvest them before you save. Placed and packed Small and Medium stations are always saved as grow boxes, so they are already safe. The recipes of the Small and Medium stations and the Grow Rack are locked again. Then save the game, quit, and remove HydroponicsExpanded.dll. LogOutput.log lists what was changed. Turning this off again does not change the packages back.\n" +
+            "移除水培扩展模组之前请先打开此项，然后读取存档。背包、储物、地上以及存档里其他地方的每个小型或中型水培站包裹，都会变成同尺寸的植物灯培育箱包裹，商店也不再出售水培站。每个立体种植架包裹会变成全光谱水培站（大）包裹，已安装和已打包的立体种植架会保存为全光谱水培站（大），升级也会消失，而且只保留一种作物，请在存档前先收获。已安装和已打包的小型、中型水培站本来就按植物灯培育箱保存，不受影响。小型、中型水培站和立体种植架的配方会重新上锁。然后存档、退出游戏，再删除 HydroponicsExpanded.dll。改了哪些东西写在 LogOutput.log 里。再关掉此项，包裹也不会变回来。");
 
         var newLook = Config.Bind("LargeStation", "NewLook", true,
             "Gives the game's Hydroponic Station (Large) the same look as the Small and Medium ones. Turn it off to keep its old look. A change shows on stations you place or load after it, so load the save again to see it on stations already placed.\n" +
@@ -69,11 +69,15 @@ public sealed class Plugin : BasePlugin
         var hooks = new PatchKit(new Harmony(Guid), Warn);
         var iconPlaced = false;
 
-        SavePatches.Apply(hooks);
+        SavePatches.Apply(hooks, message => Log.LogInfo(message));
         RecipeTriggers.Apply(hooks);
         TableWakes.Apply(hooks);
         ShopStock.Apply(hooks);
         RackUpgrades.Apply(hooks);
+        RackPlantings.Apply(hooks);
+        RackActions.Apply(hooks);
+        RackBedSaves.Apply(hooks);
+        RackPlantPages.Apply(hooks, message => Log.LogInfo(message));
         StationModel.Apply(hooks, message => Log.LogInfo(message));
         RackModel.Apply(hooks, message => Log.LogError(message));
 
@@ -92,6 +96,8 @@ public sealed class Plugin : BasePlugin
 
             tables.Tick(now);
             UninstallPrep.Tick(now);
+            RackPlantings.Tick();
+            RackPlantPages.KeepInstalled(now);
             RackModel.Placed.Animate();
         };
         AddComponent<StationTicker>();

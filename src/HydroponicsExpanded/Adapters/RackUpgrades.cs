@@ -65,6 +65,12 @@ internal static class RackUpgrades
 
     public static UpgradeLevels? NoUpgrades => _set?.Base;
 
+    /// <summary>How many spaces a rack with this plant row has. The row itself can hold another number while the game works on one planting.</summary>
+    public static int CapacityOf(int plantRow) => _set?.LevelsOf(plantRow) is { } levels ? Rack.Capacity(levels) : 1;
+
+    public static Config_FurniturePlant? RowOf(int plantRow) =>
+        GameSingleton.Existing<ConfigManager>()?._Config_FurniturePlant_Dict is { } rows && rows.ContainsKey(plantRow) ? rows[plantRow] : null;
+
     public static bool IsRack(int plantRow) => _set?.LevelsOf(plantRow) != null;
 
     /// <summary>
@@ -102,8 +108,13 @@ internal static class RackUpgrades
         var (upgraded, placed) => $"{upgraded} of {placed} Grow Racks upgraded",
     };
 
-    /// <summary>Brings the plant in a rack up to the rack's rows as they are now.</summary>
+    /// <summary>Brings everything planted on a rack up to the rack's rows as they are now.</summary>
     public static void Refresh(PlantComponent plant)
+    {
+        if (!RackPlantings.ForEach(plant.ownerInstanceId, RefreshOne)) RefreshOne(plant);
+    }
+
+    private static void RefreshOne(PlantComponent plant)
     {
         Regrow(plant);
         plant.CheckEnvironmentAnomalies();
@@ -117,14 +128,21 @@ internal static class RackUpgrades
 
         if (agent == null || AgentTools.GetAgentComponent<PlantComponent>(agent) is not { } plant) return;
 
-        plant._FurniturePlantConfigId_k__BackingField = after.PlantId;
+        if (!RackPlantings.ForEach(instanceId, Upgrade)) Upgrade(plant);
 
-        // What the new part keeps away also goes from the plant there now.
-        if (IsNew(Rack.Water)) plant.ClearAnomaly(PlantAnomaly.Drought);
-        if (IsNew(Rack.Pests)) plant.ClearAnomaly(PlantAnomaly.Pest);
-        if (IsNew(Rack.Weeding)) plant.ClearAnomaly(PlantAnomaly.Weed);
+        RackPlantings.Redraw(instanceId);
 
-        Refresh(plant);
+        void Upgrade(PlantComponent plant)
+        {
+            plant._FurniturePlantConfigId_k__BackingField = after.PlantId;
+
+            // What the new part keeps away also goes from the plant there now.
+            if (IsNew(Rack.Water)) plant.ClearAnomaly(PlantAnomaly.Drought);
+            if (IsNew(Rack.Pests)) plant.ClearAnomaly(PlantAnomaly.Pest);
+            if (IsNew(Rack.Weeding)) plant.ClearAnomaly(PlantAnomaly.Weed);
+
+            RefreshOne(plant);
+        }
 
         bool IsNew(string track) => before[track] == 0 && after[track] > 0;
     }
@@ -183,6 +201,8 @@ internal static class RackUpgrades
                 Unpowered[__1.ID] = soil;
             }
 
+            // The row holds the spaces of the planting being worked on.
+            soil._Capacity_k__BackingField = __1.Capacity;
             __1 = soil;
         }
         catch (Exception ex)

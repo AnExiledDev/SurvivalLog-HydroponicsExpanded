@@ -24,7 +24,10 @@ Each upgrade needs a Planting level and takes its materials when you buy it. The
 
 - Tall crops are drawn smaller on the rack so they fit between the layers. They grow and harvest the same.
 - The rack comes in one colour and can't be dyed.
-- One rack holds one kind of plant at a time, like the game's other planters. You can upgrade while something grows, and the crop keeps the growth it has. New layers get plants the next time you plant.
+- Every space can hold a different crop. Pick a crop and how many to plant, then plant something else in the spaces that are left. A small plant takes 1 space, a medium one 2 and a large one 4.
+- When a rack has more than one crop, its details window has arrows to go from one to the next. "Remove Plant" removes only the crop you're looking at. Harvesting, curing and clearing dead plants does every crop that needs it at once.
+- Each crop grows, needs fertilizer and gets sick separately. The game's plant list shows one crop per rack, and robots only plant on an empty rack.
+- You can upgrade while something grows, and the crops keep the growth they have. You can plant on a new layer right away.
 - Packing or moving a rack keeps its upgrades. Taking it down gives back the `ReturnPercent` share of the rack and of every upgrade on it.
 - The recipe unlocks at Planting level 1 and takes 6 Wooden Plank, 3 Iron Rod and 2 Wire. Three of the flowerpot shops sell it for 90 before the disaster.
 - In multiplayer, only the host can buy upgrades. Everyone sees them.
@@ -53,7 +56,7 @@ Settings live in `BepInEx\config\com.dev.survivallog.hydroponicsexpanded.cfg`, c
 
 ## Save safety
 
-The game saves each station as the grow box of its size, and the mod turns it back into a station when the save loads. Without the mod, your stations become grow boxes and the save still loads. A Grow Rack is saved as a Hydroponic Station (Large), so it becomes one without the mod. The Large is a station the game already has, so nothing changes for it.
+The game saves each station as the grow box of its size, and the mod turns it back into a station when the save loads. Without the mod, your stations become grow boxes and the save still loads. A Grow Rack is saved as a Hydroponic Station (Large), so it becomes one without the mod. It then keeps only one of its crops, so harvest your racks before you remove the mod. The Large is a station the game already has, so nothing changes for it.
 
 ## Uninstall
 
@@ -61,13 +64,13 @@ A station package in a bag or in storage would be lost without the mod, so do th
 
 1. Turn on `UninstallPrep` (on the Mods screen, or in the config file while the game is closed).
 2. Load your save. Every station package, wherever it is, becomes the grow box package of the same size, a Grow Rack Package becomes a Hydroponic Station (Large) Package, and the shops stop selling them. Grow Racks lose their upgrades and are saved as Hydroponic Stations (Large). `BepInEx\LogOutput.log` says what was changed.
-3. Save the game. Do steps 2 and 3 for each save you want to keep, then quit.
+3. Harvest your Grow Racks, because each one keeps only one of its crops. Then save the game. Do steps 2 and 3 for each save you want to keep, then quit.
 
 Then delete `HydroponicsExpanded.dll` from the `BepInEx\plugins` folder. To remove its settings too, also delete `com.dev.survivallog.hydroponicsexpanded.cfg` from `BepInEx\config`.
 
 ## Requirements
 
-- Survival Log 1.2.25264.
+- Survival Log 1.3.25706.
 - BepInEx for Survival Log.
 - [Exiled's Toolkit](https://github.com/AnExiledDev/SurvivalLog-ExiledToolkit) 0.50.0 or newer. Hydroponics Expanded does not load without it. It applies settings changed on the Mod Manager's Mods screen without a restart.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file. Each station's materials and what it gives back when taken down show as item cards with the item's picture and name: pick an item from a list and set how many, with no item ids to look up.

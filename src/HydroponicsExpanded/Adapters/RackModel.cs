@@ -52,6 +52,7 @@ internal static class RackModel
 
     private static Task<Model>? _reading;
     private static float _nutrient;
+    private static bool _isDrawing;
 
     public static void Apply(PatchKit hooks, Action<string> logError)
     {
@@ -61,6 +62,7 @@ internal static class RackModel
         Placed.Apply(hooks, IfMissed);
         hooks.Patch(typeof(RackModel), typeof(AgentModel), "OnPlantCreateVisual", new[] { typeof(string), typeof(int) }, prefix: nameof(SetSpots), postfix: nameof(FitPlants), consequence: IfMissed);
         hooks.Patch(typeof(RackModel), typeof(AgentModel), "ClearPlantModels", prefix: nameof(ResizePlants), consequence: IfMissed);
+        hooks.Patch(typeof(RackModel), typeof(AgentModel), "ApplyMatureGlowToPlants", prefix: nameof(KeepGlow), consequence: IfMissed);
     }
 
     /// <summary>The model file, read in the background since the mod loaded.</summary>
@@ -296,10 +298,97 @@ internal static class RackModel
 
     // ---- Plants ----
 
-    /// <summary>Leaves only the spots the plants fill, so they stand on the lowest layers first.</summary>
-    private static void SetSpots(AgentModel __instance, string __0, int __1)
+    /// <summary>
+    /// Draws every crop on a rack. The game draws one crop on a planter, so it is asked once for each crop, with only
+    /// that crop's spots to plant on and an empty list of plants. The lists are put together again at the end, so the
+    /// game clears all of them when it clears the rack.
+    /// </summary>
+    public static void DrawPlants(AgentModel model, IReadOnlyList<DrawnPlants> plants)
     {
-        if (!Placed.IsBuilt || string.IsNullOrEmpty(__0)) return;
+        if (!Placed.IsBuilt) return;
+
+        Placed.Try(() =>
+        {
+            _isDrawing = true;
+
+            try
+            {
+                model.ApplyMatureGlowToPlants(false);
+                model._isMatureReady = false;
+                model.ClearPlantModels();
+
+                if (Placed.PieceOf(model) is not PlacedRack { Group: { } group, Parked: { } parked } rack)
+                {
+                    // The game shows its own planter here, which has room for one crop.
+                    if (plants.Count > 0) DrawOne(model, plants[0]);
+
+                    return;
+                }
+
+                var all = new Il2CppSystem.Collections.Generic.List<GameObject>();
+                var anchors = new Il2CppSystem.Collections.Generic.List<GameObject>();
+
+                try
+                {
+                    foreach (var one in plants)
+                    {
+                        Park(group, parked);
+
+                        for (var i = 0; i < rack.Spots.Length; i++)
+                            if ((one.Spots & (1 << i)) != 0) rack.Spots[i].SetParent(group, true);
+
+                        model._plantModels = new Il2CppSystem.Collections.Generic.List<GameObject>();
+                        model._dynamicAnchors = new Il2CppSystem.Collections.Generic.List<GameObject>();
+                        DrawOne(model, one);
+
+                        for (var i = 0; i < model._plantModels.Count; i++) all.Add(model._plantModels[i]);
+                        for (var i = 0; i < model._dynamicAnchors.Count; i++) anchors.Add(model._dynamicAnchors[i]);
+                    }
+                }
+                finally
+                {
+                    model._plantModels = all;
+                    model._dynamicAnchors = anchors;
+                    model._isMatureReady = plants.Any(one => one.IsRipe);
+                }
+            }
+            finally
+            {
+                _isDrawing = false;
+            }
+        });
+
+        static void DrawOne(AgentModel model, DrawnPlants one)
+        {
+            model._isMatureReady = one.IsRipe;
+            model.OnPlantCreateVisual(one.Path, one.Count);
+        }
+    }
+
+    // The game's anchors from the last crop are only gone at the end of the frame, and it would count them.
+    private static void Park(Transform group, Transform parked)
+    {
+        for (var c = group.childCount - 1; c >= 0; c--) group.GetChild(c).SetParent(parked, true);
+    }
+
+    /// <summary>A rack that is planted on is drawn on the next frame with all its crops, so the drawing the game does is skipped.</summary>
+    private static bool IsOurs(AgentModel model)
+    {
+        if (_isDrawing || !RackPlantings.IsKnown(model.logicInstanceId)) return false;
+
+        RackPlantings.Redraw(model.logicInstanceId);
+
+        return true;
+    }
+
+    private static bool KeepGlow(AgentModel __instance) => !IsOurs(__instance);
+
+    /// <summary>Leaves only the spots the plants fill, so they stand on the lowest layers first. For a rack nothing follows yet, like one in a preview.</summary>
+    private static bool SetSpots(AgentModel __instance, string __0, int __1)
+    {
+        if (!Placed.IsBuilt || _isDrawing) return true;
+        if (IsOurs(__instance)) return false;
+        if (string.IsNullOrEmpty(__0)) return true;
 
         Placed.Try(() =>
         {
@@ -307,11 +396,12 @@ internal static class RackModel
 
             var used = RackParts.SpotsUsed(__1, CropSize(__instance, __0), Rack.Capacity(levels));
 
-            // The game's anchors from the last crop are only gone at the end of the frame, and it would count them.
-            for (var c = group.childCount - 1; c >= 0; c--) group.GetChild(c).SetParent(parked, true);
+            Park(group, parked);
 
             for (var i = 0; i < used && i < rack.Spots.Length; i++) rack.Spots[i].SetParent(group, true);
         });
+
+        return true;
     }
 
     private static int CropSize(AgentModel model, string path)
@@ -331,7 +421,8 @@ internal static class RackModel
     /// <summary>Draws tall crops smaller, so they fit between the layers.</summary>
     private static void FitPlants(AgentModel __instance)
     {
-        if (!Placed.IsBuilt) return;
+        // The game drew nothing when its drawing was skipped.
+        if (!Placed.IsBuilt || (!_isDrawing && RackPlantings.IsKnown(__instance.logicInstanceId))) return;
 
         Placed.Try(() =>
         {

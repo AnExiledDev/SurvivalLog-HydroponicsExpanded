@@ -10,8 +10,17 @@ public static partial class Texts
         public static readonly Phrase Name = new("Grow Rack", "立体种植架");
 
         public static readonly Phrase Description = new(
-            "A wooden grow rack that starts with one bed. Use Upgrade on it to add more layers, lights, watering, heating and more. Every upgrade shows on the rack. The whole rack grows one crop at a time and has to be filled when you plant it.",
-            "木制种植架，一开始只有一层。对它使用「升级」，可以加装更多种植层、生长灯、灌溉、供暖等。每项升级都会显示在种植架上。整个种植架一次只能种一种作物，种植时需一次种满。");
+            "A wooden grow rack that starts with one bed. Use Upgrade on it to add more layers, lights, watering, heating and more. Every upgrade shows on the rack. You pick a crop and how many to plant, so different crops can share the rack.",
+            "木制种植架，一开始只有一层。对它使用「升级」，可以加装更多种植层、生长灯、灌溉、供暖等。每项升级都会显示在种植架上。种植时可选择作物和数量，不同作物可以种在同一个种植架上。");
+
+        // In the game's planting and details windows.
+        public static readonly Phrase Plants = new("Plants", "种植数量");
+        public static readonly Phrase SpacesUsed = new("Uses {0} of {1} free spaces", "占用 {0}/{1} 个空位");
+        public static readonly Phrase Fewer = new("Plant fewer", "少种一株");
+        public static readonly Phrase More = new("Plant more", "多种一株");
+        public static readonly Phrase CropOf = new("Crop {0} of {1}", "第 {0}/{1} 种作物");
+        public static readonly Phrase LastCrop = new("Previous crop", "上一种作物");
+        public static readonly Phrase NextCrop = new("Next crop", "下一种作物");
 
         public static readonly Phrase Yours = new("Your rack", "你的种植架");
         public static readonly Phrase Level = new("Planting level {0}", "种植等级 {0}");

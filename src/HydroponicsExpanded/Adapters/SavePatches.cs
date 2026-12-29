@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
 using ExiledToolkit.Game;
 using HydroponicsExpanded.Core;
+using Numerics = System.Numerics;
 using Il2CppAgentSaves = Il2CppSystem.Collections.Generic.List<GameCore.HotUpdate.AgentSave>;
 
 namespace HydroponicsExpanded.Adapters;
@@ -21,11 +23,16 @@ internal static class SavePatches
 {
     private const string IfMissed = "stations may not save as grow boxes";
 
-    private static PatchKit? _hooks;
+    /// <summary>AgentSave.SlotPosType for a piece on a building spot.</summary>
+    private const int SpotSlot = 2;
 
-    public static void Apply(PatchKit hooks)
+    private static PatchKit? _hooks;
+    private static Action<string> _log = _ => { };
+
+    public static void Apply(PatchKit hooks, Action<string> log)
     {
         _hooks = hooks;
+        _log = log;
 
         hooks.Patch(typeof(SavePatches), typeof(Furniture), "SaveGame", postfix: nameof(SaveAsStock), consequence: IfMissed);
         hooks.Patch(typeof(SavePatches), typeof(BagFurniture), "SaveGame", postfix: nameof(SaveAsStock), consequence: IfMissed);
@@ -91,6 +98,8 @@ internal static class SavePatches
 
                 furnitureIds.Add(fields.AgentConfigId);
 
+                if (!fields.IsBagFurniture && IsOurs(fields.AgentConfigId)) TurnToItsSpot(save);
+
                 if (fields.IsBagFurniture) furnitureIds.Add(fields.BagFurnitureConfigId);
             }
 
@@ -99,6 +108,32 @@ internal static class SavePatches
         catch (Exception ex)
         {
             _hooks?.Fail("loading a grow box back as a station", ex);
+        }
+    }
+
+    /// <summary>A station, a Grow Rack, or the Large Station: a rack saves as one, and it can wear our model.</summary>
+    private static bool IsOurs(int furniture) =>
+        furniture == Rack.Kind.Stock.Furniture || RackUpgrades.IsRack(furniture) || StationRows.Stations.Any(kind => kind.Ids.Furniture == furniture);
+
+    /// <summary>Turns a planter that was saved with no turn the way its spot faces. The game reads the turn after this.</summary>
+    private static void TurnToItsSpot(AgentSave save)
+    {
+        // A failure here must not stop the rest of the save from getting its stations back.
+        try
+        {
+            if (save.SlotPosType != SpotSlot || string.IsNullOrEmpty(save.SlotPosPoint)) return;
+            if (GameSingleton.Existing<ConfigManager>()?.TryGetSlotPose(save.SlotPosPoint, out var spot, out var turn) != true) return;
+
+            float[]? position = save.Position, rotation = save.Rotation;
+
+            if (LostTurn.Fix(position, rotation, new Numerics.Vector3(spot.x, spot.y, spot.z), new Numerics.Quaternion(turn.x, turn.y, turn.z, turn.w)) is not { } right) return;
+
+            save.Rotation = right;
+            _log($"the planter on {save.SlotPosPoint} was saved without its direction, so it now faces the way its spot does");
+        }
+        catch (Exception ex)
+        {
+            _hooks?.Fail("turning a planter the way its spot faces", ex);
         }
     }
 
