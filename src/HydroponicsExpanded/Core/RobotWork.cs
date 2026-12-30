@@ -7,6 +7,9 @@ namespace HydroponicsExpanded.Core;
 /// <summary>Something a planting robot could do on a Grow Rack: the planting, and what the player's action for it is.</summary>
 public readonly record struct RobotJob(int Bed, BedAction Action);
 
+/// <summary>What the player picked for robots to plant on one planter. The mode is a number from the game: 0 the robot's preset, 1 the last crop, 2 a picked seed, 3 nothing.</summary>
+public readonly record struct AutoSow(int Mode, int Seed, int Fertilizer);
+
 /// <summary>What a planting robot does on a Grow Rack with several crops.</summary>
 public static class RobotWork
 {
@@ -32,12 +35,22 @@ public static class RobotWork
     }
 
     /// <summary>
-    /// How many free spaces to give a robot that looks for a planter to sow. The game asks by the kind of planter, so
-    /// racks of one kind share the answer. It is the fewest that still fit the crop, and never more than there are
-    /// seeds for, because the game skips a planter it can't fill. 0 when the crop fits on none.
+    /// How many free spaces to give a robot that looks for a planter to sow. Never more than there are seeds for,
+    /// because the game skips a planter it can't fill. 0 when the crop doesn't fit.
     /// </summary>
-    public static int SpacesToOffer(IEnumerable<int> free, int size, int seeds) =>
-        free.Where(spaces => spaces >= Math.Max(1, size)).Select(spaces => SpacesToSow(spaces, size, seeds)).DefaultIfEmpty(0).Min();
+    public static int SpacesToOffer(int free, int size, int seeds) => free >= Math.Max(1, size) ? SpacesToSow(free, size, seeds) : 0;
+
+    /// <summary>
+    /// The setting a rack has now. The game changes it on one planting only, so the one that differs from what the rack
+    /// had is the new one.
+    /// </summary>
+    public static T Newest<T>(T had, IEnumerable<T> beds) where T : struct, IEquatable<T>
+    {
+        foreach (var bed in beds)
+            if (!bed.Equals(had)) return bed;
+
+        return had;
+    }
 
     /// <summary>How many of the free spaces a robot plants. With too few seeds for all of them it plants the seeds there are.</summary>
     public static int SpacesToSow(int free, int size, int seeds) => seeds < 1 ? free : Math.Min(free, Math.Min(seeds, free) * Math.Max(1, size));

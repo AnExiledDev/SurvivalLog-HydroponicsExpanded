@@ -39,6 +39,8 @@ internal sealed class Planting
 
     public BedSpaces Spaces => new(Size, Count, Spots);
 
+    public AutoSow AutoSow => new((int)Plant.AutoSowMode, Plant.AutoSowSeedId, Plant.AutoSowFertId);
+
     private bool WantsFertilizer => State == BedState.Growing && !Plant.RejectsFertilizer() && (Plant.FertItemConfigId <= 0 || Plant.NeedsDailyFertilizer());
 }
 
@@ -51,6 +53,8 @@ internal sealed class PlantedRack
         Furniture = furniture;
         Beds = new List<Planting> { first };
         Front = first;
+        AutoSow = first.AutoSow;
+        LastCrop = first.Plant.LastCropPlantId;
     }
 
     public long Id { get; }
@@ -60,6 +64,12 @@ internal sealed class PlantedRack
     public List<Planting> Beds { get; }
 
     public Planting Front { get; set; }
+
+    /// <summary>What robots plant here. The game keeps it on one planting, and here it goes for the whole rack.</summary>
+    public AutoSow AutoSow { get; set; }
+
+    /// <summary>The crop that was planted here last, for robots set to plant the same again.</summary>
+    public int LastCrop { get; set; }
 
     /// <summary>The planting whose fertilizer or tilling window was opened last.</summary>
     public Planting? Asked { get; set; }
@@ -180,6 +190,21 @@ internal static class RackPlantings
     public static void BringUpToDate(long id)
     {
         if (!IsScoped && Of(id) is { NeedsLook: true } rack) LookOver(rack);
+    }
+
+    /// <summary>Gives every planting on a rack what the player last picked for robots to plant there.</summary>
+    public static void ShareAutoSow(PlantedRack rack)
+    {
+        rack.AutoSow = RobotWork.Newest(rack.AutoSow, rack.Beds.Select(bed => bed.AutoSow));
+        rack.LastCrop = RobotWork.Newest(rack.LastCrop, rack.Beds.Select(bed => bed.Plant.LastCropPlantId));
+
+        foreach (var bed in rack.Beds) GiveAutoSow(rack, bed.Plant);
+    }
+
+    private static void GiveAutoSow(PlantedRack rack, PlantComponent plant)
+    {
+        plant.SetAutoSow((PotAutoSowMode)rack.AutoSow.Mode, rack.AutoSow.Seed, rack.AutoSow.Fertilizer);
+        plant.LastCropPlantId = rack.LastCrop;
     }
 
     // ---- One planting at a time ----
@@ -340,6 +365,7 @@ internal static class RackPlantings
     private static void LookOver(PlantedRack rack)
     {
         rack.NeedsLook = false;
+        ShareAutoSow(rack);
 
         var isRipe = false;
 
@@ -437,6 +463,7 @@ internal static class RackPlantings
         plant.ownerInstanceId = rack.Front.Plant.ownerInstanceId;
         plant.showInstanceId = Hidden(rack.Front.Plant.showInstanceId);
         plant.OnInit(rack.Row);
+        GiveAutoSow(rack, plant);
 
         return plant;
     }
@@ -479,6 +506,8 @@ internal static class RackPlantings
         rack.Beds.Clear();
         rack.Beds.Add(new Planting(plant));
         rack.Front = rack.Beds[0];
+        rack.AutoSow = rack.Front.AutoSow;
+        rack.LastCrop = plant.LastCropPlantId;
         rack.Asked = rack.Shown = null;
         rack.IsNew = rack.NeedsLook = rack.NeedsDrawing = true;
     }
@@ -569,6 +598,7 @@ internal static class RackPlantings
             var bed = new Planting(Make(rack));
 
             RackBedSaves.Fill(bed.Plant, one.Numbers, rack.Row);
+            GiveAutoSow(rack, bed.Plant);
             bed.Last = bed.State;
             Place(bed, one);
             rack.Beds.Add(bed);

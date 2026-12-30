@@ -17,16 +17,19 @@ internal static class RackRobots
 {
     private const string IfMissed = "robots may only plant on an empty Grow Rack";
 
-    // The spaces to answer with for each kind of rack while a robot looks for work.
-    private static readonly Dictionary<int, int> Offered = new();
+    // The spaces to answer with for each rack while a robot looks for work, by the rack's id.
+    private static readonly Dictionary<long, int> Offered = new();
     private static PatchKit? _hooks;
     private static int _sowingOn;
+    private static long _askedAbout;
 
     public static void Apply(PatchKit hooks)
     {
         _hooks = hooks;
         hooks.Patch(typeof(RackRobots), typeof(PlantChoreManager), "TryPick", prefix: nameof(BeforeLooking), finalizer: nameof(AfterLooking), consequence: IfMissed);
         hooks.Patch(typeof(RackRobots), typeof(RobotSowRules), "TryGetPotTier", postfix: nameof(CountFree), consequence: IfMissed);
+        hooks.Patch(typeof(RackRobots), typeof(RobotSowRules), "ResolvePotSow", postfix: nameof(NoteRack), consequence: IfMissed);
+        hooks.Patch(typeof(RackRobots), typeof(RobotSowRules), "TryResolveSeed", prefix: nameof(CountOffered), consequence: IfMissed);
         hooks.Patch(typeof(RackRobots), typeof(AE_RobotSowPlant), "Run", prefix: nameof(BeforeSowing), finalizer: nameof(AfterSowing), consequence: IfMissed);
     }
 
@@ -42,28 +45,19 @@ internal static class RackRobots
 
         try
         {
-            var spaces = new List<(int Kind, int Spaces, int Seed)>();
-
             foreach (var rack in RackPlantings.All())
             {
-                var tier = RobotSowRules.TierOfCapacity(rack.Capacity);
-                var seed = RobotSowRules.GetPreset(ref __0, tier);
+                var seed = SeedFor(rack, RobotSowRules.GetPreset(ref __0, RobotSowRules.TierOfCapacity(rack.Capacity)));
+                var size = SizeOf(seed);
                 var beds = rack.Beds.Select(bed => bed.Info).ToList();
 
-                if (JobFor(rack, RobotWork.JobsOn(beds, __0.HarvestOn, __0.SowUnlocked), SizeOf(seed)) is not { } job) continue;
+                if (JobFor(rack, RobotWork.JobsOn(beds, __0.HarvestOn, __0.SowUnlocked), seed > 0 ? size : null) is not { } job) continue;
 
                 var bed = rack.Beds[job.Bed];
 
                 // A robot that harvests or tills can plant right after, in the spaces it just cleared too.
-                if (job.Action is BedAction.OpenPlanting or BedAction.Harvest or BedAction.Till) spaces.Add((rack.Furniture.AgentConfigId, rack.Free + bed.Spaces.Taken, seed));
+                if (job.Action is BedAction.OpenPlanting or BedAction.Harvest or BedAction.Till) Offered[rack.Id] = RobotWork.SpacesToOffer(rack.Free + bed.Spaces.Taken, size, InStock(rack, seed));
                 if (bed != rack.Front) shown.Add(RackPlantings.Show(rack, bed));
-            }
-
-            foreach (var kind in spaces.GroupBy(one => one.Kind))
-            {
-                var seed = kind.First().Seed;
-
-                Offered[kind.Key] = RobotWork.SpacesToOffer(kind.Select(one => one.Spaces), SizeOf(seed), InStock(seed));
             }
         }
         catch (Exception ex)
@@ -75,14 +69,15 @@ internal static class RackRobots
     private static void AfterLooking(List<RackPlantings.Scope>? __state)
     {
         Offered.Clear();
+        _askedAbout = 0;
 
         if (__state == null) return;
 
         foreach (var scope in __state) Leave(scope);
     }
 
-    /// <summary>The first job the game lets a robot do now, so a rack isn't stuck on one it can't, like weeds with no way to pull them.</summary>
-    private static RobotJob? JobFor(PlantedRack rack, IReadOnlyList<RobotJob> jobs, int size)
+    /// <summary>The first job the game lets a robot do now, so a rack isn't stuck on one it can't, like weeds with no way to pull them. The size is null when there is nothing for robots to plant here.</summary>
+    private static RobotJob? JobFor(PlantedRack rack, IReadOnlyList<RobotJob> jobs, int? size)
     {
         for (var i = 0; i < jobs.Count; i++)
         {
@@ -106,9 +101,9 @@ internal static class RackRobots
             if (RackPlantings.Of(RackActions.TargetOf(__0)) is not { } rack || RobotWork.BedToSow(rack.Beds.Select(one => one.Info).ToList()) is not (>= 0 and var at)) return;
 
             var capacity = rack.Capacity;
-            var seed = SeedOf(__0.OwnerId, RobotSowRules.TierOfCapacity(capacity));
+            var seed = SeedFor(rack, PresetOf(__0.OwnerId, RobotSowRules.TierOfCapacity(capacity)));
 
-            __state = RackPlantings.Enter(rack, rack.Beds[at], RobotWork.SpacesToSow(rack.Free, SizeOf(seed), InStock(seed)));
+            __state = RackPlantings.Enter(rack, rack.Beds[at], RobotWork.SpacesToSow(rack.Free, SizeOf(seed), InStock(rack, seed)));
             _sowingOn = capacity;
         }
         catch (Exception ex)
@@ -124,20 +119,40 @@ internal static class RackRobots
     }
 
     /// <summary>The robot's seed settings go by the size of the whole rack. What it plants goes by the free spaces.</summary>
-    private static void CountFree(int __0, ref int __1, ref int __2)
+    private static void CountFree(ref int __1)
     {
         if (_sowingOn > 0) __1 = RobotSowRules.TierOfCapacity(_sowingOn);
-        else if (Offered.Count > 0 && Offered.TryGetValue(__0, out var spaces)) __2 = spaces;
+    }
+
+    // While a robot looks for work, the game asks which seed a planter gets and right after that how many fit.
+    private static void NoteRack(PlantComponent __0)
+    {
+        if (Offered.Count > 0) _askedAbout = __0?.ownerInstanceId ?? 0;
+    }
+
+    private static void CountOffered(ref int __1)
+    {
+        if (Offered.Count > 0 && Offered.TryGetValue(_askedAbout, out var spaces)) __1 = spaces;
     }
 
     // ---- Shared ----
 
-    private static int SeedOf(long robot, int tier) =>
+    /// <summary>The seed robots plant on a rack: the one picked for the rack, or else the robot's own. 0 when they plant nothing there.</summary>
+    private static int SeedFor(PlantedRack rack, int preset)
+    {
+        RackPlantings.ShareAutoSow(rack);
+        RobotSowRules.ResolvePotSow(rack.Front.Plant, preset, 0, out var seed, out _);
+
+        return seed;
+    }
+
+    private static int PresetOf(long robot, int tier) =>
         GameSingleton.Existing<BattleLogicWorld>()?._AgentManager?.GetAgent(robot) is { } agent && AgentTools.GetAgentComponent<RobotComponent>(agent) is { } settings ? settings.GetSowPreset(tier) : 0;
 
-    /// <summary>How many of a seed the robots can take, counted the way the game does.</summary>
-    private static int InStock(int seed) =>
-        seed > 0 ? GameSingleton.Existing<BattleLogicWorld>()?._ItemManager?.GetCostableItemCount(RobotSowRules.GetSowPoolOwnerId(), seed) ?? 0 : 0;
+    /// <summary>How many of a seed the robots can take, counted the way the game does: from storage, and from the ground beside the rack.</summary>
+    private static int InStock(PlantedRack rack, int seed) => seed > 0
+        ? (GameSingleton.Existing<BattleLogicWorld>()?._ItemManager?.GetCostableItemCount(RobotSowRules.GetSowPoolOwnerId(), seed) ?? 0) + RobotSowRules.CountSeedsBesidePot(rack.Furniture, seed)
+        : 0;
 
     private static int SizeOf(int seed) =>
         GameSingleton.Existing<ConfigManager>()?._Config_Item_Dict is { } items && items.ContainsKey(seed) ? RackPlantings.CropSize(items[seed].Plant) : 1;
