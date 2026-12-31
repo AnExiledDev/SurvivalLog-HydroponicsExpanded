@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- New: all three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.
+- Needs Exiled's Toolkit 0.55.0 or newer.
+
 ## 0.3.3
 
 - Works with game version 1.3.26018.

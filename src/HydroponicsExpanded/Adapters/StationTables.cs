@@ -452,6 +452,8 @@ internal sealed class StationTables
         station.ResName = look.ResName;
         station.ICON = look.Icon;
         package.WebIcon = look.WebIcon;
+        // The Christmas look goes with the new look's model only.
+        ChristmasLooks.Refresh();
         _log(isNewLook ? "the Hydroponic Station (Large) has the new look" : "the Hydroponic Station (Large) has the game's look");
     }
 

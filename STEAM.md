@@ -11,7 +11,7 @@ Description (Steam BBCode):
 [h2]Before you subscribe[/h2]
 [list]
 [*]This is a BepInEx mod. Install BepInEx 6 first with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857711972]this guide[/url]. The game's mod menu can't load it.[/*]
-[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.50.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
+[*]It also needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.55.0 or later and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 or later. Mod Manager also lets you change the settings in game.[/*]
 [*]BepInEx mods can do anything on your PC, and nobody checks them. Only install mods from authors you trust.[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] installs this mod when you subscribe and removes it when you unsubscribe. Before you unsubscribe, read Uninstall below.[/*]
 [*]Made for Survival Log 1.3.25706. A game update can break it until the mod is updated.[/*]
@@ -31,6 +31,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the
 [*][b]Keep your upgrades:[/b] Packing or moving a rack keeps them. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Unlock, craft or buy:[/b] Planting level 3 unlocks the Small and level 4 the Medium. Craft them at the workbench, or buy them at flowerpot shops before the disaster.[/*]
 [*][b]Fully configurable:[/b] Power, growth boost, materials, refunds, shop price and stock, and what each upgrade costs and does. You can dye the stations too.[/*]
+[*][b]Christmas looks:[/b] All three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.[/*]
 [*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. The last five are machine translations.[/*]
 [/list]
 
@@ -53,7 +54,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 [h2]简体中文[/h2]
 [list]
 [*]这是一个 BepInEx 模组。请先按[url=https://sldb.core-directive.com/zh/mods/install/]这篇教程[/url]安装 BepInEx 6。游戏的模组菜单无法加载它。[/*]
-[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.50.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
+[*]还需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857695440]Exiled's Toolkit[/url] 0.55.0 或更高版本和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 0.22.1 或更高版本。Mod Manager 还可以让你在游戏里修改设置。[/*]
 [*]BepInEx 模组能在你的电脑上做任何事，且无人审核。只安装你信任的作者的模组。[/*]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857707463]Mod Manager[/url] 会在你订阅时自动安装本模组，取消订阅时自动移除。取消订阅前，请先看下面的「卸载」。[/*]
 [*]适用于 Survival Log 1.3.25706。游戏更新后模组可能暂时失效，直到模组更新为止。[/*]
@@ -73,6 +74,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 [*][b]升级不会丢：[/b]打包或移动种植架会保留升级。多人游戏中只有房主能购买升级。[/*]
 [*][b]解锁、制作或购买：[/b]种植等级 3 级解锁小型，4 级解锁中型。可以在工作台制作，也能在灾难前的花盆商店买到。[/*]
 [*][b]全部可调：[/b]耗电、生长加速、材料、拆除返还、商店价格和库存，以及每项升级的花费和效果都能设置。水培站还可以染色。[/*]
+[*][b]圣诞外观：[/b]三种全光谱水培站和立体种植架都有圣诞外观，用法和游戏里的圣诞外观一样：在规划模式的「装修」页签里选择。需要游戏的免费 DLC「生存日志：末日也要过圣诞」，并在存档里领取「圣诞家具外观」。[/*]
 [*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文，后五种是机器翻译。[/*]
 [/list]
 

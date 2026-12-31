@@ -59,9 +59,9 @@ internal static class StationModel
     private static readonly IReadOnlyDictionary<string, Numerics.Vector3> Movers = SeatSizes.Select(size => SeatsPrefix + size).Append(LightsName)
         .ToDictionary(name => name, _ => Numerics.Vector3.UnitY);
 
-    private static readonly Look[] Looks = StationRows.Stations.Select(kind => new Look(kind.Name, kind.ResName, kind.StockPrefab, kind.ModelFile))
-        .Append(new Look("Hydroponic Station (Large)", StationRows.LargeResName, StationRows.LargeStockPrefab, StationRows.LargeModelFile))
-        .Append(new Look(Rack.Kind.Name, Rack.Kind.ResName, Rack.Kind.StockPrefab, Rack.Kind.ModelFile))
+    private static readonly Look[] Looks = StationRows.Stations.Select(kind => new Look(kind.Name, kind.Ids.Furniture, kind.ResName, kind.StockPrefab, kind.ModelFile))
+        .Append(new Look("Hydroponic Station (Large)", StationRows.LargeFurniture, StationRows.LargeResName, StationRows.LargeStockPrefab, StationRows.LargeModelFile))
+        .Append(new Look(Rack.Kind.Name, Rack.Kind.Ids.Furniture, Rack.Kind.ResName, Rack.Kind.StockPrefab, Rack.Kind.ModelFile))
         .ToArray();
 
     private static Action<string> _log = _ => { };
@@ -76,6 +76,8 @@ internal static class StationModel
         _log = log;
 
         foreach (var look in Looks) look.Build = ModelBuilds.Add("Hydroponics Expanded", look.Name, () => Template(look));
+
+        foreach (var look in Looks) ChristmasLooks.Add("Hydroponics Expanded", look.Name, look.Furniture, look.ResName, () => Resource(look.ModelFile.Replace(".glb", "_Xmas.glb")));
 
         hooks.Patch(typeof(StationModel), typeof(BattleResource), "LoadOfficialPrefab", new[] { typeof(string) }, prefix: nameof(GiveOurModel), consequence: ifMissed);
         hooks.Patch(typeof(StationModel), typeof(PreLoaderDataExtension), "AddChild", prefix: nameof(SkipPreloadingOurModel), consequence: ifMissed);
@@ -626,9 +628,10 @@ internal static class StationModel
     /// <summary>One station's model: where the game asks for it, the stock prefab it is built on, and the copy once built.</summary>
     private sealed class Look
     {
-        public Look(string name, string resName, string stockPrefab, string modelFile)
+        public Look(string name, int furniture, string resName, string stockPrefab, string modelFile)
         {
             Name = name;
+            Furniture = furniture;
             ResName = resName;
             ModelFile = modelFile;
             Path = Folder + resName;
@@ -636,6 +639,8 @@ internal static class StationModel
         }
 
         public string Name { get; }
+
+        public int Furniture { get; }
 
         public string ResName { get; }
 
