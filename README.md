@@ -33,7 +33,7 @@ Each upgrade needs a Planting level and takes its materials when you buy it. The
 - The recipe unlocks at Planting level 1 and takes 6 Wooden Plank, 3 Iron Rod and 2 Wire. Three of the flowerpot shops sell it for 90 before the disaster.
 - In multiplayer, only the host can buy upgrades. Everyone sees them.
 
-All three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save. The large station needs `NewLook` on for it, which is the default.
+All three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save. With `NewLook` off, the Large gets the game's Christmas water tank look instead.
 
 The mod comes in English, Chinese, Korean, Japanese, Russian, French and Spanish. Korean, Japanese, Russian, French and Spanish are machine translations. The racks' names and descriptions follow the game's language pack. The game has no French pack, so in French the racks keep their English names. The upgrade screen and the settings show in French once you pick it in Exiled's Toolkit's `Language` setting.
 

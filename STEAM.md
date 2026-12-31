@@ -31,7 +31,7 @@ Hydroponics Expanded adds a Small and a Medium Hydroponic Station, and gives the
 [*][b]Keep your upgrades:[/b] Packing or moving a rack keeps them. In multiplayer, only the host can buy upgrades.[/*]
 [*][b]Unlock, craft or buy:[/b] Planting level 3 unlocks the Small and level 4 the Medium. Craft them at the workbench, or buy them at flowerpot shops before the disaster.[/*]
 [*][b]Fully configurable:[/b] Power, growth boost, materials, refunds, shop price and stock, and what each upgrade costs and does. You can dye the stations too.[/*]
-[*][b]Christmas looks:[/b] All three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.[/*]
+[*][b]Christmas looks:[/b] All three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save. With NewLook off, the Large gets the game's Christmas water tank look instead.[/*]
 [*][b]Seven languages:[/b] English, Chinese, Korean, Japanese, Russian, French and Spanish. The last five are machine translations.[/*]
 [/list]
 
@@ -74,7 +74,7 @@ For bugs, send BepInEx\LogOutput.log and BepInEx\hydroponics-expanded.log.
 [*][b]升级不会丢：[/b]打包或移动种植架会保留升级。多人游戏中只有房主能购买升级。[/*]
 [*][b]解锁、制作或购买：[/b]种植等级 3 级解锁小型，4 级解锁中型。可以在工作台制作，也能在灾难前的花盆商店买到。[/*]
 [*][b]全部可调：[/b]耗电、生长加速、材料、拆除返还、商店价格和库存，以及每项升级的花费和效果都能设置。水培站还可以染色。[/*]
-[*][b]圣诞外观：[/b]三种全光谱水培站和立体种植架都有圣诞外观，用法和游戏里的圣诞外观一样：在规划模式的「装修」页签里选择。需要游戏的免费 DLC「生存日志：末日也要过圣诞」，并在存档里领取「圣诞家具外观」。[/*]
+[*][b]圣诞外观：[/b]三种全光谱水培站和立体种植架都有圣诞外观，用法和游戏里的圣诞外观一样：在规划模式的「装修」页签里选择。需要游戏的免费 DLC「生存日志：末日也要过圣诞」，并在存档里领取「圣诞家具外观」。关闭 NewLook 后，大型水培站用的是游戏原来的圣诞水箱外观。[/*]
 [*][b]七种语言：[/b]英文、中文、韩文、日文、俄文、法文和西班牙文，后五种是机器翻译。[/*]
 [/list]
 
