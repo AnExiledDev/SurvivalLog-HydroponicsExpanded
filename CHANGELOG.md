@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.3.2
+## 0.3.3
 
 - Works with game version 1.3.26018.
 - The game's new Automatic Replanting setting now works on a Grow Rack. What you pick goes for the whole rack, whatever is growing on it. Robots plant nothing there when you pick not to replant.
 - Robots now count the seeds on the ground next to a rack, like they do for other planters.
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 
 ## 0.3.1
 
