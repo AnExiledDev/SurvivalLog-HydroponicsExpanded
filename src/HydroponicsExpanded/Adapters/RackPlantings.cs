@@ -10,6 +10,7 @@ using GameCore.HotUpdate.Battle.Show;
 using GameCore.Scripts;
 using HydroponicsExpanded.Core;
 using Il2CppInterop.Runtime;
+using UnityEngine;
 
 namespace HydroponicsExpanded.Adapters;
 
@@ -81,6 +82,12 @@ internal sealed class PlantedRack
 
     public bool NeedsLook { get; set; } = true;
 
+    /// <summary>The plants grew since the rack was last looked over, and nothing else happened to it.</summary>
+    public bool HasGrown { get; set; }
+
+    /// <summary>The real time a rack that only grew is looked over again.</summary>
+    public float NextLook { get; set; }
+
     public bool NeedsDrawing { get; set; } = true;
 
     public string Drawn { get; set; } = "";
@@ -123,7 +130,12 @@ internal static class RackPlantings
 {
     private const string IfMissed = "a Grow Rack may only hold one crop at a time";
 
+    private const float SecondsBetweenLooks = 0.25f;
+
     private static readonly Dictionary<long, PlantedRack> Racks = new();
+
+    // Tick goes over a copy, since it takes gone racks out as it goes. The copy is kept so no list is made each frame.
+    private static readonly List<PlantedRack> Ticking = new();
     private static PatchKit? _hooks;
     private static bool _isBusy;
 
@@ -189,7 +201,7 @@ internal static class RackPlantings
     /// <summary>Looks a rack over now when something on it changed since the last frame.</summary>
     public static void BringUpToDate(long id)
     {
-        if (!IsScoped && Of(id) is { NeedsLook: true } rack) LookOver(rack);
+        if (!IsScoped && Of(id) is { } rack && (rack.NeedsLook || rack.HasGrown)) LookOver(rack);
     }
 
     /// <summary>Gives every planting on a rack what the player last picked for robots to plant there.</summary>
@@ -289,7 +301,10 @@ internal static class RackPlantings
 
         var agents = GameSingleton.Existing<BattleLogicWorld>()?._AgentManager;
 
-        foreach (var rack in Racks.Values.ToList())
+        Ticking.Clear();
+        Ticking.AddRange(Racks.Values);
+
+        foreach (var rack in Ticking)
         {
             // The game hands a component to another planter once its furniture is gone.
             if (agents?.GetAgent(rack.Id) is not { } agent || agent.Pointer != rack.Furniture.Pointer)
@@ -307,9 +322,15 @@ internal static class RackPlantings
 
                 if (now != rack.Second)
                 {
+                    var wasDue = rack.NeedsLook;
+
                     rack.Second = now;
                     InOrder(rack, rack.Beds.Where(bed => bed.State is BedState.Growing or BedState.Mature).ToList(), plant => Grow(plant, now, plant.Pointer == rack.Front.Plant.Pointer));
-                    rack.NeedsLook = true;
+
+                    // A game second passes on nearly every frame, and looking a rack over is a lot of work. Growing alone
+                    // can wait a moment for it. A crop that changed state, or a rack that isn't drawn yet, can't.
+                    rack.HasGrown = true;
+                    rack.NeedsLook = wasDue || rack.NeedsDrawing || HasNewState(rack) || Time.unscaledTime >= rack.NextLook;
                 }
 
                 if (rack.NeedsLook) LookOver(rack);
@@ -319,6 +340,16 @@ internal static class RackPlantings
                 _hooks?.Fail("growing the plants on a Grow Rack", ex);
             }
         }
+    }
+
+    private static bool HasNewState(PlantedRack rack)
+    {
+        foreach (var bed in rack.Beds)
+        {
+            if (bed.State != bed.Last) return true;
+        }
+
+        return false;
     }
 
     /// <summary>What the game's growing and mature states do on each update.</summary>
@@ -364,7 +395,8 @@ internal static class RackPlantings
 
     private static void LookOver(PlantedRack rack)
     {
-        rack.NeedsLook = false;
+        rack.NeedsLook = rack.HasGrown = false;
+        rack.NextLook = Time.unscaledTime + SecondsBetweenLooks;
         ShareAutoSow(rack);
 
         var isRipe = false;

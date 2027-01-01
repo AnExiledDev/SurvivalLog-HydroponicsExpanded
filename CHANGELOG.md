@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Grow Racks with something growing on them do a lot less work every frame. Crops grow the same as before.
+
 ## 0.4.0
 
 - New: all three Hydroponic Stations and the Grow Rack each have a Christmas look. It works like the Christmas looks in the game: pick it in the Renovation tab of Planning Mode. You need the game's free Christmas DLC, Survival Log: Christmas at World's End, and to claim its Christmas Furniture Skins in your save.

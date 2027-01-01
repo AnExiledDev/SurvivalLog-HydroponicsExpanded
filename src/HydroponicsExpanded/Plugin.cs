@@ -17,7 +17,7 @@ namespace HydroponicsExpanded;
 public sealed class Plugin : BasePlugin
 {
     internal const string Guid = "com.dev.survivallog.hydroponicsexpanded";
-    private const string Version = "0.4.0";
+    private const string Version = "0.4.1";
 
     /// <summary>Exiled's Toolkit: applies each setting as soon as it changes, and reads the game's singletons safely.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
@@ -85,6 +85,10 @@ public sealed class Plugin : BasePlugin
         StationTicker.Log = message => Log.LogError(message);
         UninstallPrep.Log = message => Log.LogInfo(message);
         RackUpgrades.Log = message => Log.LogWarning(message);
+
+        // Made once here: a lambda written inside the ticker would be a new object every frame.
+        System.Action<string> logIconNews = message => Log.LogInfo(message);
+
         StationTicker.Check = now =>
         {
             if (!iconPlaced)
@@ -93,7 +97,7 @@ public sealed class Plugin : BasePlugin
                 StationIcon.Place();
             }
 
-            StationIcon.Report(message => Log.LogInfo(message));
+            StationIcon.Report(logIconNews);
 
             tables.Tick(now);
             UninstallPrep.Tick(now);
